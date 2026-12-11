@@ -1,0 +1,129 @@
+import "server-only";
+
+import type { DbContext, Transaction } from "@gauss/db";
+import {
+	awardAchievementTx,
+	countCompletedTracksTx,
+	countCorrectAttemptsByChallengeTypeTx,
+	countDailyChallengesCompletedTx,
+	countDuelWinsTx,
+	getBestEstimationAccuracyTx,
+	getSkillStatesForSelectionTx,
+	listAchievementCatalogTx,
+	listEarnedAchievementCodesTx,
+	withDbContext,
+} from "@gauss/db";
+import { SKILLS_BY_AREA, type SkillArea } from "@gauss/generators";
+import { db } from "../db";
+
+export interface AchievementEvaluationContext {
+	placementCompletedAt: Date | null;
+	currentStreakDays: number;
+	league: "bronze" | "prata" | "ouro";
+}
+
+const LEAGUE_ORDER: Record<"bronze" | "prata" | "ouro", number> = {
+	bronze: 0,
+	prata: 1,
+	ouro: 2,
+};
+
+async function meetsCriteria(
+	tx: Transaction,
+	ctx: DbContext,
+	criteria: Record<string, unknown>,
+	context: AchievementEvaluationContext,
+): Promise<boolean> {
+	switch (criteria.type) {
+		case "placement_completed":
+			return context.placementCompletedAt !== null;
+
+		case "tracks_completed":
+			return (
+				(await countCompletedTracksTx(tx, ctx)) >= Number(criteria.count ?? 0)
+			);
+
+		case "streak_days":
+			return context.currentStreakDays >= Number(criteria.days ?? 0);
+
+		case "area_mastery": {
+			const area = criteria.area as SkillArea;
+			const skillIds = SKILLS_BY_AREA[area] ?? [];
+			if (skillIds.length === 0) {
+				return false;
+			}
+			const states = await getSkillStatesForSelectionTx(tx, ctx);
+			const masteryById = new Map(
+				states.map((state) => [state.skillId, state.mastery]),
+			);
+			const minMastery = Number(criteria.minMastery ?? 1);
+			return skillIds.every(
+				(skillId) => (masteryById.get(skillId) ?? 0) >= minMastery,
+			);
+		}
+
+		case "daily_completed":
+			return (
+				(await countDailyChallengesCompletedTx(tx, ctx)) >=
+				Number(criteria.count ?? 0)
+			);
+
+		case "duel_wins":
+			return (await countDuelWinsTx(tx, ctx)) >= Number(criteria.count ?? 0);
+
+		case "estimation_accuracy": {
+			const best = await getBestEstimationAccuracyTx(tx, ctx);
+			return best !== null && best >= Number(criteria.minAccuracy ?? 1);
+		}
+
+		case "challenge_type_correct":
+			return (
+				(await countCorrectAttemptsByChallengeTypeTx(tx, ctx, {
+					challengeType: String(criteria.challengeType),
+				})) >= Number(criteria.count ?? 0)
+			);
+
+		case "league": {
+			const target = criteria.league as "bronze" | "prata" | "ouro";
+			return LEAGUE_ORDER[context.league] >= (LEAGUE_ORDER[target] ?? 0);
+		}
+
+		default:
+			return false;
+	}
+}
+
+export async function checkAndAwardAchievementsTx(
+	tx: Transaction,
+	ctx: DbContext,
+	context: AchievementEvaluationContext,
+): Promise<string[]> {
+	const catalog = await listAchievementCatalogTx(tx);
+	const earned = await listEarnedAchievementCodesTx(tx, ctx);
+	const unlocked: string[] = [];
+
+	for (const item of catalog) {
+		if (earned.has(item.code)) {
+			continue;
+		}
+		if (await meetsCriteria(tx, ctx, item.criteria, context)) {
+			const awarded = await awardAchievementTx(tx, ctx, item.code);
+			if (awarded) {
+				unlocked.push(item.code);
+			}
+		}
+	}
+
+	return unlocked;
+}
+
+export async function listAchievements(ctx: DbContext) {
+	return withDbContext(db, ctx, async (tx) => {
+		const catalog = await listAchievementCatalogTx(tx);
+		const earned = await listEarnedAchievementCodesTx(tx, ctx);
+		return catalog.map((item) => ({
+			...item,
+			earned: earned.has(item.code),
+		}));
+	});
+}

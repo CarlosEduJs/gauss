@@ -1,0 +1,3 @@
+{
+	"extends": "@gauss/config/tsconfig.base.json"
+}

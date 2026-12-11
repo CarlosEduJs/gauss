@@ -1,0 +1,44 @@
+{
+	"name": "web",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"dev": "next dev --port 3001",
+		"build": "next build",
+		"check-types": "tsc --noEmit",
+		"start": "next start",
+		"test": "bun test",
+		"env:generate": "varlock codegen"
+	},
+	"dependencies": {
+		"@gauss/auth": "workspace:*",
+		"@gauss/db": "workspace:*",
+		"@gauss/generators": "workspace:*",
+		"@gauss/ui": "workspace:*",
+		"@swc/helpers": "^0.5.24",
+		"@tanstack/react-form": "^1.33.5",
+		"@varlock/nextjs-integration": "2.0.1",
+		"babel-plugin-react-compiler": "^1.0.0",
+		"better-auth": "catalog:",
+		"drizzle-orm": "catalog:",
+		"evlog": "catalog:",
+		"lucide-react": "catalog:",
+		"next": "^16.4.6",
+		"next-themes": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"server-only": "^0.0.1",
+		"sonner": "catalog:",
+		"varlock": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@gauss/config": "workspace:*",
+		"@tailwindcss/postcss": "catalog:",
+		"@types/node": "^26.6.6",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"tailwindcss": "catalog:",
+		"typescript": "catalog:"
+	}
+}

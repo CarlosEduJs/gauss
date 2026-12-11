@@ -1,0 +1,1008 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "01230a67-17b5-4461-8df3-cb72b82bd91a",
+  "prevIds": [
+    "1710283a-cc80-4ece-a4d5-81640a3c94bf"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "daily_challenge_result",
+        "daily_challenge_result_challenge_score_idx"
+      ],
+      "writes": [
+        "s|idx|public.daily_challenge_result_challenge_score_idx",
+        "n|idx|public.daily_challenge_result_challenge_score_idx",
+        "e|idx|public.daily_challenge_result_challenge_score_idx",
+        "n|rel|public.daily_challenge_result_challenge_score_idx"
+      ],
+      "reads": [
+        "e|tbl|public.daily_challenge_result",
+        "n|sch|public",
+        "e|col|public.daily_challenge_result.daily_challenge_id",
+        "e|col|public.daily_challenge_result.score"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "exercise_attempt",
+        "exercise_attempt_generatorId_level_idx"
+      ],
+      "writes": [
+        "s|idx|public.exercise_attempt_generatorId_level_idx",
+        "n|idx|public.exercise_attempt_generatorId_level_idx",
+        "e|idx|public.exercise_attempt_generatorId_level_idx",
+        "n|rel|public.exercise_attempt_generatorId_level_idx"
+      ],
+      "reads": [
+        "e|tbl|public.exercise_attempt",
+        "n|sch|public",
+        "e|col|public.exercise_attempt.generator_id",
+        "e|col|public.exercise_attempt.level"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "skill_state",
+        "skill_state_userId_idx"
+      ],
+      "writes": [
+        "s|idx|public.skill_state_userId_idx",
+        "n|idx|public.skill_state_userId_idx",
+        "e|idx|public.skill_state_userId_idx",
+        "n|rel|public.skill_state_userId_idx"
+      ],
+      "reads": [
+        "e|tbl|public.skill_state",
+        "n|sch|public",
+        "e|col|public.skill_state.user_id"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "account",
+        "account_providerId_accountId_unique"
+      ],
+      "writes": [
+        "s|idx|public.account_providerId_accountId_unique",
+        "n|idx|public.account_providerId_accountId_unique",
+        "e|idx|public.account_providerId_accountId_unique",
+        "n|rel|public.account_providerId_accountId_unique"
+      ],
+      "reads": [
+        "n|tbl|public.account",
+        "n|sch|public",
+        "n|col|public.account.provider_id",
+        "n|col|public.account.account_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "session",
+        "session_expiresAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.session_expiresAt_idx",
+        "n|idx|public.session_expiresAt_idx",
+        "e|idx|public.session_expiresAt_idx",
+        "n|rel|public.session_expiresAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.session",
+        "n|sch|public",
+        "n|col|public.session.expires_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "daily_challenge_result",
+        "daily_challenge_result_challenge_rank_idx"
+      ],
+      "writes": [
+        "s|idx|public.daily_challenge_result_challenge_rank_idx",
+        "n|idx|public.daily_challenge_result_challenge_rank_idx",
+        "e|idx|public.daily_challenge_result_challenge_rank_idx",
+        "n|rel|public.daily_challenge_result_challenge_rank_idx"
+      ],
+      "reads": [
+        "n|tbl|public.daily_challenge_result",
+        "n|sch|public",
+        "n|col|public.daily_challenge_result.daily_challenge_id",
+        "n|col|public.daily_challenge_result.score",
+        "n|col|public.daily_challenge_result.total_time_ms"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "duel",
+        "duel_status_createdAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.duel_status_createdAt_idx",
+        "n|idx|public.duel_status_createdAt_idx",
+        "e|idx|public.duel_status_createdAt_idx",
+        "n|rel|public.duel_status_createdAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.duel",
+        "n|sch|public",
+        "n|col|public.duel.status",
+        "n|col|public.duel.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "duel_participant",
+        "duel_participant_duel_rank_idx"
+      ],
+      "writes": [
+        "s|idx|public.duel_participant_duel_rank_idx",
+        "n|idx|public.duel_participant_duel_rank_idx",
+        "e|idx|public.duel_participant_duel_rank_idx",
+        "n|rel|public.duel_participant_duel_rank_idx"
+      ],
+      "reads": [
+        "n|tbl|public.duel_participant",
+        "n|sch|public",
+        "n|col|public.duel_participant.duel_id",
+        "n|col|public.duel_participant.score",
+        "n|col|public.duel_participant.total_time_ms"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "exercise_attempt",
+        "exercise_attempt_gameSessionId_sequenceIndex_unique"
+      ],
+      "writes": [
+        "s|idx|public.exercise_attempt_gameSessionId_sequenceIndex_unique",
+        "n|idx|public.exercise_attempt_gameSessionId_sequenceIndex_unique",
+        "e|idx|public.exercise_attempt_gameSessionId_sequenceIndex_unique",
+        "n|rel|public.exercise_attempt_gameSessionId_sequenceIndex_unique"
+      ],
+      "reads": [
+        "n|tbl|public.exercise_attempt",
+        "n|sch|public",
+        "n|col|public.exercise_attempt.game_session_id",
+        "n|col|public.exercise_attempt.sequence_index"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "exercise_attempt",
+        "exercise_attempt_userId_generatorId_createdAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.exercise_attempt_userId_generatorId_createdAt_idx",
+        "n|idx|public.exercise_attempt_userId_generatorId_createdAt_idx",
+        "e|idx|public.exercise_attempt_userId_generatorId_createdAt_idx",
+        "n|rel|public.exercise_attempt_userId_generatorId_createdAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.exercise_attempt",
+        "n|sch|public",
+        "n|col|public.exercise_attempt.user_id",
+        "n|col|public.exercise_attempt.generator_id",
+        "n|col|public.exercise_attempt.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "exercise_attempt",
+        "exercise_attempt_skillId_createdAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.exercise_attempt_skillId_createdAt_idx",
+        "n|idx|public.exercise_attempt_skillId_createdAt_idx",
+        "e|idx|public.exercise_attempt_skillId_createdAt_idx",
+        "n|rel|public.exercise_attempt_skillId_createdAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.exercise_attempt",
+        "n|sch|public",
+        "n|col|public.exercise_attempt.skill_id",
+        "n|col|public.exercise_attempt.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "exercise_attempt",
+        "exercise_attempt_generatorId_level_createdAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.exercise_attempt_generatorId_level_createdAt_idx",
+        "n|idx|public.exercise_attempt_generatorId_level_createdAt_idx",
+        "e|idx|public.exercise_attempt_generatorId_level_createdAt_idx",
+        "n|rel|public.exercise_attempt_generatorId_level_createdAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.exercise_attempt",
+        "n|sch|public",
+        "n|col|public.exercise_attempt.generator_id",
+        "n|col|public.exercise_attempt.level",
+        "n|col|public.exercise_attempt.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "game_session",
+        "game_session_userId_mode_status_idx"
+      ],
+      "writes": [
+        "s|idx|public.game_session_userId_mode_status_idx",
+        "n|idx|public.game_session_userId_mode_status_idx",
+        "e|idx|public.game_session_userId_mode_status_idx",
+        "n|rel|public.game_session_userId_mode_status_idx"
+      ],
+      "reads": [
+        "n|tbl|public.game_session",
+        "n|sch|public",
+        "n|col|public.game_session.user_id",
+        "n|col|public.game_session.mode",
+        "n|col|public.game_session.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "game_session",
+        "game_session_groupId_startedAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.game_session_groupId_startedAt_idx",
+        "n|idx|public.game_session_groupId_startedAt_idx",
+        "e|idx|public.game_session_groupId_startedAt_idx",
+        "n|rel|public.game_session_groupId_startedAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.game_session",
+        "n|sch|public",
+        "n|col|public.game_session.study_group_id",
+        "n|col|public.game_session.started_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "group_member",
+        "group_member_studyGroupId_role_idx"
+      ],
+      "writes": [
+        "s|idx|public.group_member_studyGroupId_role_idx",
+        "n|idx|public.group_member_studyGroupId_role_idx",
+        "e|idx|public.group_member_studyGroupId_role_idx",
+        "n|rel|public.group_member_studyGroupId_role_idx"
+      ],
+      "reads": [
+        "n|tbl|public.group_member",
+        "n|sch|public",
+        "n|col|public.group_member.study_group_id",
+        "n|col|public.group_member.role"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "study_group",
+        "study_group_visibility_idx"
+      ],
+      "writes": [
+        "s|idx|public.study_group_visibility_idx",
+        "n|idx|public.study_group_visibility_idx",
+        "e|idx|public.study_group_visibility_idx",
+        "n|rel|public.study_group_visibility_idx"
+      ],
+      "reads": [
+        "n|tbl|public.study_group",
+        "n|sch|public",
+        "n|col|public.study_group.visibility"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "player_profile",
+        "player_profile_league_points_idx"
+      ],
+      "writes": [
+        "s|idx|public.player_profile_league_points_idx",
+        "n|idx|public.player_profile_league_points_idx",
+        "e|idx|public.player_profile_league_points_idx",
+        "n|rel|public.player_profile_league_points_idx"
+      ],
+      "reads": [
+        "n|tbl|public.player_profile",
+        "n|sch|public",
+        "n|col|public.player_profile.league",
+        "n|col|public.player_profile.total_points"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "player_profile",
+        "player_profile_totalPoints_idx"
+      ],
+      "writes": [
+        "s|idx|public.player_profile_totalPoints_idx",
+        "n|idx|public.player_profile_totalPoints_idx",
+        "e|idx|public.player_profile_totalPoints_idx",
+        "n|rel|public.player_profile_totalPoints_idx"
+      ],
+      "reads": [
+        "n|tbl|public.player_profile",
+        "n|sch|public",
+        "n|col|public.player_profile.total_points"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "skill_state",
+        "skill_state_userId_weakSpot_partial_idx"
+      ],
+      "writes": [
+        "s|idx|public.skill_state_userId_weakSpot_partial_idx",
+        "n|idx|public.skill_state_userId_weakSpot_partial_idx",
+        "e|idx|public.skill_state_userId_weakSpot_partial_idx",
+        "n|rel|public.skill_state_userId_weakSpot_partial_idx"
+      ],
+      "reads": [
+        "n|tbl|public.skill_state",
+        "n|sch|public",
+        "n|col|public.skill_state.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "skill_state",
+        "skill_state_userId_roundsUntilReview_idx"
+      ],
+      "writes": [
+        "s|idx|public.skill_state_userId_roundsUntilReview_idx",
+        "n|idx|public.skill_state_userId_roundsUntilReview_idx",
+        "e|idx|public.skill_state_userId_roundsUntilReview_idx",
+        "n|rel|public.skill_state_userId_roundsUntilReview_idx"
+      ],
+      "reads": [
+        "n|tbl|public.skill_state",
+        "n|sch|public",
+        "n|col|public.skill_state.user_id",
+        "n|col|public.skill_state.rounds_until_review"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "skill_state",
+        "skill_state_skillId_idx"
+      ],
+      "writes": [
+        "s|idx|public.skill_state_skillId_idx",
+        "n|idx|public.skill_state_skillId_idx",
+        "e|idx|public.skill_state_skillId_idx",
+        "n|rel|public.skill_state_skillId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.skill_state",
+        "n|sch|public",
+        "n|col|public.skill_state.skill_id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "account",
+        "name": "account_providerId_accountId_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "provider_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "account_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "session",
+        "name": "session_expiresAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "expires_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "daily_challenge_result",
+        "name": "daily_challenge_result_challenge_rank_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "daily_challenge_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "score",
+            "isExpression": false,
+            "asc": false,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "total_time_ms",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "duel",
+        "name": "duel_status_createdAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": false,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "duel_participant",
+        "name": "duel_participant_duel_rank_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "duel_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "score",
+            "isExpression": false,
+            "asc": false,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "total_time_ms",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "exercise_attempt",
+        "name": "exercise_attempt_gameSessionId_sequenceIndex_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "game_session_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sequence_index",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "exercise_attempt",
+        "name": "exercise_attempt_userId_generatorId_createdAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "generator_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": false,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "exercise_attempt",
+        "name": "exercise_attempt_skillId_createdAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "skill_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": false,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "exercise_attempt",
+        "name": "exercise_attempt_generatorId_level_createdAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "generator_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "level",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": false,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "game_session",
+        "name": "game_session_userId_mode_status_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "mode",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "game_session",
+        "name": "game_session_groupId_startedAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "study_group_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "started_at",
+            "isExpression": false,
+            "asc": false,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "group_member",
+        "name": "group_member_studyGroupId_role_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "study_group_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "role",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "study_group",
+        "name": "study_group_visibility_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "visibility",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": "\"visibility\" = 'public'",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_profile",
+        "name": "player_profile_league_points_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "league",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "total_points",
+            "isExpression": false,
+            "asc": false,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_profile",
+        "name": "player_profile_totalPoints_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "total_points",
+            "isExpression": false,
+            "asc": false,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "skill_state",
+        "name": "skill_state_userId_weakSpot_partial_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": "\"weak_spot\"",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "skill_state",
+        "name": "skill_state_userId_roundsUntilReview_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "rounds_until_review",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "skill_state",
+        "name": "skill_state_skillId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "skill_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"daily_challenge_result_challenge_score_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"exercise_attempt_generatorId_level_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"skill_state_userId_idx\"]"
+    }
+  ]
+}

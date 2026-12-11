@@ -1,0 +1,5276 @@
+{
+	"type": "base",
+	"version": "10",
+	"dialect": "postgres",
+	"id": "4d591766-739e-4a9b-b327-0911e6645f53",
+	"prevIds": ["00000000-0000-0000-0000-000000000000"],
+	"footprints": [
+		{
+			"statementType": "create_enum",
+			"statementTarget": ["enum", "public", "answer_type"],
+			"writes": [
+				"s|enum|public.answer_type",
+				"n|enum|public.answer_type",
+				"e|enum|public.answer_type",
+				"n|type|public.answer_type"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_enum",
+			"statementTarget": ["enum", "public", "challenge_type"],
+			"writes": [
+				"s|enum|public.challenge_type",
+				"n|enum|public.challenge_type",
+				"e|enum|public.challenge_type",
+				"n|type|public.challenge_type"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_enum",
+			"statementTarget": ["enum", "public", "duel_status"],
+			"writes": [
+				"s|enum|public.duel_status",
+				"n|enum|public.duel_status",
+				"e|enum|public.duel_status",
+				"n|type|public.duel_status"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_enum",
+			"statementTarget": ["enum", "public", "game_mode"],
+			"writes": [
+				"s|enum|public.game_mode",
+				"n|enum|public.game_mode",
+				"e|enum|public.game_mode",
+				"n|type|public.game_mode"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_enum",
+			"statementTarget": ["enum", "public", "game_status"],
+			"writes": [
+				"s|enum|public.game_status",
+				"n|enum|public.game_status",
+				"e|enum|public.game_status",
+				"n|type|public.game_status"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_enum",
+			"statementTarget": ["enum", "public", "group_role"],
+			"writes": [
+				"s|enum|public.group_role",
+				"n|enum|public.group_role",
+				"e|enum|public.group_role",
+				"n|type|public.group_role"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_enum",
+			"statementTarget": ["enum", "public", "group_visibility"],
+			"writes": [
+				"s|enum|public.group_visibility",
+				"n|enum|public.group_visibility",
+				"e|enum|public.group_visibility",
+				"n|type|public.group_visibility"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_enum",
+			"statementTarget": ["enum", "public", "league"],
+			"writes": [
+				"s|enum|public.league",
+				"n|enum|public.league",
+				"e|enum|public.league",
+				"n|type|public.league"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_enum",
+			"statementTarget": ["enum", "public", "level"],
+			"writes": [
+				"s|enum|public.level",
+				"n|enum|public.level",
+				"e|enum|public.level",
+				"n|type|public.level"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_enum",
+			"statementTarget": ["enum", "public", "track_step_kind"],
+			"writes": [
+				"s|enum|public.track_step_kind",
+				"n|enum|public.track_step_kind",
+				"e|enum|public.track_step_kind",
+				"n|type|public.track_step_kind"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_enum",
+			"statementTarget": ["enum", "public", "user_role"],
+			"writes": [
+				"s|enum|public.user_role",
+				"n|enum|public.user_role",
+				"e|enum|public.user_role",
+				"n|type|public.user_role"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "achievement"],
+			"writes": [
+				"s|tbl|public.achievement",
+				"n|tbl|public.achievement",
+				"e|tbl|public.achievement",
+				"n|rel|public.achievement",
+				"n|type|public.achievement",
+				"n|rel|public.achievement_pkey"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "user_achievement"],
+			"writes": [
+				"s|tbl|public.user_achievement",
+				"n|tbl|public.user_achievement",
+				"e|tbl|public.user_achievement",
+				"n|rel|public.user_achievement",
+				"n|type|public.user_achievement",
+				"n|rel|public.user_achievement_pkey"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "account"],
+			"writes": [
+				"s|tbl|public.account",
+				"n|tbl|public.account",
+				"e|tbl|public.account",
+				"n|rel|public.account",
+				"n|type|public.account",
+				"n|rel|public.account_pkey"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "session"],
+			"writes": [
+				"s|tbl|public.session",
+				"n|tbl|public.session",
+				"e|tbl|public.session",
+				"n|rel|public.session",
+				"n|type|public.session",
+				"n|rel|public.session_pkey",
+				"n|rel|public.session_token_key"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "user"],
+			"writes": [
+				"s|tbl|public.user",
+				"n|tbl|public.user",
+				"e|tbl|public.user",
+				"n|rel|public.user",
+				"n|type|public.user",
+				"n|rel|public.user_pkey",
+				"n|rel|public.user_email_key",
+				"n|rel|public.user_handle_key"
+			],
+			"reads": ["n|sch|public", "n|enum|public.user_role"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "verification"],
+			"writes": [
+				"s|tbl|public.verification",
+				"n|tbl|public.verification",
+				"e|tbl|public.verification",
+				"n|rel|public.verification",
+				"n|type|public.verification",
+				"n|rel|public.verification_pkey"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "generator_stat"],
+			"writes": [
+				"s|tbl|public.generator_stat",
+				"n|tbl|public.generator_stat",
+				"e|tbl|public.generator_stat",
+				"n|rel|public.generator_stat",
+				"n|type|public.generator_stat",
+				"n|rel|public.generator_stat_pkey"
+			],
+			"reads": ["n|sch|public", "n|enum|public.level"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "daily_challenge"],
+			"writes": [
+				"s|tbl|public.daily_challenge",
+				"n|tbl|public.daily_challenge",
+				"e|tbl|public.daily_challenge",
+				"n|rel|public.daily_challenge",
+				"n|type|public.daily_challenge",
+				"n|rel|public.daily_challenge_pkey",
+				"n|rel|public.daily_challenge_challenge_date_key"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "daily_challenge_result"],
+			"writes": [
+				"s|tbl|public.daily_challenge_result",
+				"n|tbl|public.daily_challenge_result",
+				"e|tbl|public.daily_challenge_result",
+				"n|rel|public.daily_challenge_result",
+				"n|type|public.daily_challenge_result",
+				"n|rel|public.daily_challenge_result_pkey",
+				"n|rel|public.daily_challenge_result_game_session_id_key"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "duel"],
+			"writes": [
+				"s|tbl|public.duel",
+				"n|tbl|public.duel",
+				"e|tbl|public.duel",
+				"n|rel|public.duel",
+				"n|type|public.duel",
+				"n|rel|public.duel_pkey"
+			],
+			"reads": ["n|sch|public", "n|enum|public.duel_status"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "duel_participant"],
+			"writes": [
+				"s|tbl|public.duel_participant",
+				"n|tbl|public.duel_participant",
+				"e|tbl|public.duel_participant",
+				"n|rel|public.duel_participant",
+				"n|type|public.duel_participant",
+				"n|rel|public.duel_participant_pkey",
+				"n|rel|public.duel_participant_game_session_id_key"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "exercise_attempt"],
+			"writes": [
+				"s|tbl|public.exercise_attempt",
+				"n|tbl|public.exercise_attempt",
+				"e|tbl|public.exercise_attempt",
+				"n|rel|public.exercise_attempt",
+				"n|type|public.exercise_attempt",
+				"n|rel|public.exercise_attempt_pkey"
+			],
+			"reads": [
+				"n|sch|public",
+				"n|enum|public.challenge_type",
+				"n|enum|public.level",
+				"n|enum|public.answer_type"
+			]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "game_session"],
+			"writes": [
+				"s|tbl|public.game_session",
+				"n|tbl|public.game_session",
+				"e|tbl|public.game_session",
+				"n|rel|public.game_session",
+				"n|type|public.game_session",
+				"n|rel|public.game_session_pkey"
+			],
+			"reads": [
+				"n|sch|public",
+				"n|enum|public.game_mode",
+				"n|enum|public.game_status"
+			]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "group_member"],
+			"writes": [
+				"s|tbl|public.group_member",
+				"n|tbl|public.group_member",
+				"e|tbl|public.group_member",
+				"n|rel|public.group_member",
+				"n|type|public.group_member",
+				"n|rel|public.group_member_pkey"
+			],
+			"reads": ["n|sch|public", "n|enum|public.group_role"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "study_group"],
+			"writes": [
+				"s|tbl|public.study_group",
+				"n|tbl|public.study_group",
+				"e|tbl|public.study_group",
+				"n|rel|public.study_group",
+				"n|type|public.study_group",
+				"n|rel|public.study_group_pkey",
+				"n|rel|public.study_group_slug_key",
+				"n|rel|public.study_group_invite_code_key"
+			],
+			"reads": ["n|sch|public", "n|enum|public.group_visibility"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "player_profile"],
+			"writes": [
+				"s|tbl|public.player_profile",
+				"n|tbl|public.player_profile",
+				"e|tbl|public.player_profile",
+				"n|rel|public.player_profile",
+				"n|type|public.player_profile",
+				"n|rel|public.player_profile_pkey"
+			],
+			"reads": ["n|sch|public", "n|enum|public.league"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "skill_state"],
+			"writes": [
+				"s|tbl|public.skill_state",
+				"n|tbl|public.skill_state",
+				"e|tbl|public.skill_state",
+				"n|rel|public.skill_state",
+				"n|type|public.skill_state",
+				"n|rel|public.skill_state_pkey"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "track"],
+			"writes": [
+				"s|tbl|public.track",
+				"n|tbl|public.track",
+				"e|tbl|public.track",
+				"n|rel|public.track",
+				"n|type|public.track",
+				"n|rel|public.track_pkey",
+				"n|rel|public.track_slug_key"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "track_step"],
+			"writes": [
+				"s|tbl|public.track_step",
+				"n|tbl|public.track_step",
+				"e|tbl|public.track_step",
+				"n|rel|public.track_step",
+				"n|type|public.track_step",
+				"n|rel|public.track_step_pkey"
+			],
+			"reads": [
+				"n|sch|public",
+				"n|enum|public.track_step_kind",
+				"n|enum|public.level"
+			]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "user_track_progress"],
+			"writes": [
+				"s|tbl|public.user_track_progress",
+				"n|tbl|public.user_track_progress",
+				"e|tbl|public.user_track_progress",
+				"n|rel|public.user_track_progress",
+				"n|type|public.user_track_progress",
+				"n|rel|public.user_track_progress_pkey"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"user_achievement",
+				"user_achievement_achievementCode_idx"
+			],
+			"writes": [
+				"s|idx|public.user_achievement_achievementCode_idx",
+				"n|idx|public.user_achievement_achievementCode_idx",
+				"e|idx|public.user_achievement_achievementCode_idx",
+				"n|rel|public.user_achievement_achievementCode_idx"
+			],
+			"reads": [
+				"n|tbl|public.user_achievement",
+				"n|sch|public",
+				"n|col|public.user_achievement.achievement_code"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": ["index", "public", "account", "account_userId_idx"],
+			"writes": [
+				"s|idx|public.account_userId_idx",
+				"n|idx|public.account_userId_idx",
+				"e|idx|public.account_userId_idx",
+				"n|rel|public.account_userId_idx"
+			],
+			"reads": [
+				"n|tbl|public.account",
+				"n|sch|public",
+				"n|col|public.account.user_id"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": ["index", "public", "session", "session_userId_idx"],
+			"writes": [
+				"s|idx|public.session_userId_idx",
+				"n|idx|public.session_userId_idx",
+				"e|idx|public.session_userId_idx",
+				"n|rel|public.session_userId_idx"
+			],
+			"reads": [
+				"n|tbl|public.session",
+				"n|sch|public",
+				"n|col|public.session.user_id"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"verification",
+				"verification_identifier_idx"
+			],
+			"writes": [
+				"s|idx|public.verification_identifier_idx",
+				"n|idx|public.verification_identifier_idx",
+				"e|idx|public.verification_identifier_idx",
+				"n|rel|public.verification_identifier_idx"
+			],
+			"reads": [
+				"n|tbl|public.verification",
+				"n|sch|public",
+				"n|col|public.verification.identifier"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"daily_challenge_result",
+				"daily_challenge_result_challenge_score_idx"
+			],
+			"writes": [
+				"s|idx|public.daily_challenge_result_challenge_score_idx",
+				"n|idx|public.daily_challenge_result_challenge_score_idx",
+				"e|idx|public.daily_challenge_result_challenge_score_idx",
+				"n|rel|public.daily_challenge_result_challenge_score_idx"
+			],
+			"reads": [
+				"n|tbl|public.daily_challenge_result",
+				"n|sch|public",
+				"n|col|public.daily_challenge_result.daily_challenge_id",
+				"n|col|public.daily_challenge_result.score"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"daily_challenge_result",
+				"daily_challenge_result_userId_idx"
+			],
+			"writes": [
+				"s|idx|public.daily_challenge_result_userId_idx",
+				"n|idx|public.daily_challenge_result_userId_idx",
+				"e|idx|public.daily_challenge_result_userId_idx",
+				"n|rel|public.daily_challenge_result_userId_idx"
+			],
+			"reads": [
+				"n|tbl|public.daily_challenge_result",
+				"n|sch|public",
+				"n|col|public.daily_challenge_result.user_id"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": ["index", "public", "duel", "duel_hostId_idx"],
+			"writes": [
+				"s|idx|public.duel_hostId_idx",
+				"n|idx|public.duel_hostId_idx",
+				"e|idx|public.duel_hostId_idx",
+				"n|rel|public.duel_hostId_idx"
+			],
+			"reads": [
+				"n|tbl|public.duel",
+				"n|sch|public",
+				"n|col|public.duel.host_id"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"duel_participant",
+				"duel_participant_userId_idx"
+			],
+			"writes": [
+				"s|idx|public.duel_participant_userId_idx",
+				"n|idx|public.duel_participant_userId_idx",
+				"e|idx|public.duel_participant_userId_idx",
+				"n|rel|public.duel_participant_userId_idx"
+			],
+			"reads": [
+				"n|tbl|public.duel_participant",
+				"n|sch|public",
+				"n|col|public.duel_participant.user_id"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"exercise_attempt",
+				"exercise_attempt_userId_createdAt_idx"
+			],
+			"writes": [
+				"s|idx|public.exercise_attempt_userId_createdAt_idx",
+				"n|idx|public.exercise_attempt_userId_createdAt_idx",
+				"e|idx|public.exercise_attempt_userId_createdAt_idx",
+				"n|rel|public.exercise_attempt_userId_createdAt_idx"
+			],
+			"reads": [
+				"n|tbl|public.exercise_attempt",
+				"n|sch|public",
+				"n|col|public.exercise_attempt.user_id",
+				"n|col|public.exercise_attempt.created_at"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"exercise_attempt",
+				"exercise_attempt_userId_skillId_createdAt_idx"
+			],
+			"writes": [
+				"s|idx|public.exercise_attempt_userId_skillId_createdAt_idx",
+				"n|idx|public.exercise_attempt_userId_skillId_createdAt_idx",
+				"e|idx|public.exercise_attempt_userId_skillId_createdAt_idx",
+				"n|rel|public.exercise_attempt_userId_skillId_createdAt_idx"
+			],
+			"reads": [
+				"n|tbl|public.exercise_attempt",
+				"n|sch|public",
+				"n|col|public.exercise_attempt.user_id",
+				"n|col|public.exercise_attempt.skill_id",
+				"n|col|public.exercise_attempt.created_at"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"exercise_attempt",
+				"exercise_attempt_gameSessionId_idx"
+			],
+			"writes": [
+				"s|idx|public.exercise_attempt_gameSessionId_idx",
+				"n|idx|public.exercise_attempt_gameSessionId_idx",
+				"e|idx|public.exercise_attempt_gameSessionId_idx",
+				"n|rel|public.exercise_attempt_gameSessionId_idx"
+			],
+			"reads": [
+				"n|tbl|public.exercise_attempt",
+				"n|sch|public",
+				"n|col|public.exercise_attempt.game_session_id"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"exercise_attempt",
+				"exercise_attempt_generatorId_level_idx"
+			],
+			"writes": [
+				"s|idx|public.exercise_attempt_generatorId_level_idx",
+				"n|idx|public.exercise_attempt_generatorId_level_idx",
+				"e|idx|public.exercise_attempt_generatorId_level_idx",
+				"n|rel|public.exercise_attempt_generatorId_level_idx"
+			],
+			"reads": [
+				"n|tbl|public.exercise_attempt",
+				"n|sch|public",
+				"n|col|public.exercise_attempt.generator_id",
+				"n|col|public.exercise_attempt.level"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"game_session",
+				"game_session_userId_startedAt_idx"
+			],
+			"writes": [
+				"s|idx|public.game_session_userId_startedAt_idx",
+				"n|idx|public.game_session_userId_startedAt_idx",
+				"e|idx|public.game_session_userId_startedAt_idx",
+				"n|rel|public.game_session_userId_startedAt_idx"
+			],
+			"reads": [
+				"n|tbl|public.game_session",
+				"n|sch|public",
+				"n|col|public.game_session.user_id",
+				"n|col|public.game_session.started_at"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"game_session",
+				"game_session_studyGroupId_idx"
+			],
+			"writes": [
+				"s|idx|public.game_session_studyGroupId_idx",
+				"n|idx|public.game_session_studyGroupId_idx",
+				"e|idx|public.game_session_studyGroupId_idx",
+				"n|rel|public.game_session_studyGroupId_idx"
+			],
+			"reads": [
+				"n|tbl|public.game_session",
+				"n|sch|public",
+				"n|col|public.game_session.study_group_id"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"game_session",
+				"game_session_dailyChallengeId_idx"
+			],
+			"writes": [
+				"s|idx|public.game_session_dailyChallengeId_idx",
+				"n|idx|public.game_session_dailyChallengeId_idx",
+				"e|idx|public.game_session_dailyChallengeId_idx",
+				"n|rel|public.game_session_dailyChallengeId_idx"
+			],
+			"reads": [
+				"n|tbl|public.game_session",
+				"n|sch|public",
+				"n|col|public.game_session.daily_challenge_id"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"game_session",
+				"game_session_duelId_idx"
+			],
+			"writes": [
+				"s|idx|public.game_session_duelId_idx",
+				"n|idx|public.game_session_duelId_idx",
+				"e|idx|public.game_session_duelId_idx",
+				"n|rel|public.game_session_duelId_idx"
+			],
+			"reads": [
+				"n|tbl|public.game_session",
+				"n|sch|public",
+				"n|col|public.game_session.duel_id"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"group_member",
+				"group_member_userId_idx"
+			],
+			"writes": [
+				"s|idx|public.group_member_userId_idx",
+				"n|idx|public.group_member_userId_idx",
+				"e|idx|public.group_member_userId_idx",
+				"n|rel|public.group_member_userId_idx"
+			],
+			"reads": [
+				"n|tbl|public.group_member",
+				"n|sch|public",
+				"n|col|public.group_member.user_id"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"study_group",
+				"study_group_ownerId_idx"
+			],
+			"writes": [
+				"s|idx|public.study_group_ownerId_idx",
+				"n|idx|public.study_group_ownerId_idx",
+				"e|idx|public.study_group_ownerId_idx",
+				"n|rel|public.study_group_ownerId_idx"
+			],
+			"reads": [
+				"n|tbl|public.study_group",
+				"n|sch|public",
+				"n|col|public.study_group.owner_id"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"skill_state",
+				"skill_state_userId_idx"
+			],
+			"writes": [
+				"s|idx|public.skill_state_userId_idx",
+				"n|idx|public.skill_state_userId_idx",
+				"e|idx|public.skill_state_userId_idx",
+				"n|rel|public.skill_state_userId_idx"
+			],
+			"reads": [
+				"n|tbl|public.skill_state",
+				"n|sch|public",
+				"n|col|public.skill_state.user_id"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": ["index", "public", "track", "track_skillId_idx"],
+			"writes": [
+				"s|idx|public.track_skillId_idx",
+				"n|idx|public.track_skillId_idx",
+				"e|idx|public.track_skillId_idx",
+				"n|rel|public.track_skillId_idx"
+			],
+			"reads": [
+				"n|tbl|public.track",
+				"n|sch|public",
+				"n|col|public.track.skill_id"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"track",
+				"track_published_order_idx"
+			],
+			"writes": [
+				"s|idx|public.track_published_order_idx",
+				"n|idx|public.track_published_order_idx",
+				"e|idx|public.track_published_order_idx",
+				"n|rel|public.track_published_order_idx"
+			],
+			"reads": [
+				"n|tbl|public.track",
+				"n|sch|public",
+				"n|col|public.track.published",
+				"n|col|public.track.order_index"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"track_step",
+				"track_step_track_step_unique"
+			],
+			"writes": [
+				"s|idx|public.track_step_track_step_unique",
+				"n|idx|public.track_step_track_step_unique",
+				"e|idx|public.track_step_track_step_unique",
+				"n|rel|public.track_step_track_step_unique"
+			],
+			"reads": [
+				"n|tbl|public.track_step",
+				"n|sch|public",
+				"n|col|public.track_step.track_id",
+				"n|col|public.track_step.step_index"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"track_step",
+				"track_step_skillId_idx"
+			],
+			"writes": [
+				"s|idx|public.track_step_skillId_idx",
+				"n|idx|public.track_step_skillId_idx",
+				"e|idx|public.track_step_skillId_idx",
+				"n|rel|public.track_step_skillId_idx"
+			],
+			"reads": [
+				"n|tbl|public.track_step",
+				"n|sch|public",
+				"n|col|public.track_step.skill_id"
+			]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"user_track_progress",
+				"user_track_progress_trackId_idx"
+			],
+			"writes": [
+				"s|idx|public.user_track_progress_trackId_idx",
+				"n|idx|public.user_track_progress_trackId_idx",
+				"e|idx|public.user_track_progress_trackId_idx",
+				"n|rel|public.user_track_progress_trackId_idx"
+			],
+			"reads": [
+				"n|tbl|public.user_track_progress",
+				"n|sch|public",
+				"n|col|public.user_track_progress.track_id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "user_achievement"],
+			"writes": [
+				"s|fk|public.user_achievement.user_achievement_user_id_user_id_fkey",
+				"n|fk|public.user_achievement.user_achievement_user_id_user_id_fkey",
+				"e|fk|public.user_achievement.user_achievement_user_id_user_id_fkey",
+				"n|con|public.user_achievement.user_achievement_user_id_user_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.user_achievement",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.user_achievement.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "user_achievement"],
+			"writes": [
+				"s|fk|public.user_achievement.user_achievement_achievement_code_achievement_code_fkey",
+				"n|fk|public.user_achievement.user_achievement_achievement_code_achievement_code_fkey",
+				"e|fk|public.user_achievement.user_achievement_achievement_code_achievement_code_fkey",
+				"n|con|public.user_achievement.user_achievement_achievement_code_achievement_code_fkey"
+			],
+			"reads": [
+				"n|tbl|public.user_achievement",
+				"n|sch|public",
+				"n|tbl|public.achievement",
+				"n|sch|public",
+				"n|col|public.user_achievement.achievement_code",
+				"n|col|public.achievement.code",
+				"e|uniqueness|public.achievement.code"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "account"],
+			"writes": [
+				"s|fk|public.account.account_user_id_user_id_fkey",
+				"n|fk|public.account.account_user_id_user_id_fkey",
+				"e|fk|public.account.account_user_id_user_id_fkey",
+				"n|con|public.account.account_user_id_user_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.account",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.account.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "session"],
+			"writes": [
+				"s|fk|public.session.session_user_id_user_id_fkey",
+				"n|fk|public.session.session_user_id_user_id_fkey",
+				"e|fk|public.session.session_user_id_user_id_fkey",
+				"n|con|public.session.session_user_id_user_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.session",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.session.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "daily_challenge_result"],
+			"writes": [
+				"s|fk|public.daily_challenge_result.daily_challenge_result_EhjqWXAiYf5T_fkey",
+				"n|fk|public.daily_challenge_result.daily_challenge_result_EhjqWXAiYf5T_fkey",
+				"e|fk|public.daily_challenge_result.daily_challenge_result_EhjqWXAiYf5T_fkey",
+				"n|con|public.daily_challenge_result.daily_challenge_result_EhjqWXAiYf5T_fkey"
+			],
+			"reads": [
+				"n|tbl|public.daily_challenge_result",
+				"n|sch|public",
+				"n|tbl|public.daily_challenge",
+				"n|sch|public",
+				"n|col|public.daily_challenge_result.daily_challenge_id",
+				"n|col|public.daily_challenge.id",
+				"e|uniqueness|public.daily_challenge.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "daily_challenge_result"],
+			"writes": [
+				"s|fk|public.daily_challenge_result.daily_challenge_result_user_id_user_id_fkey",
+				"n|fk|public.daily_challenge_result.daily_challenge_result_user_id_user_id_fkey",
+				"e|fk|public.daily_challenge_result.daily_challenge_result_user_id_user_id_fkey",
+				"n|con|public.daily_challenge_result.daily_challenge_result_user_id_user_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.daily_challenge_result",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.daily_challenge_result.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "daily_challenge_result"],
+			"writes": [
+				"s|fk|public.daily_challenge_result.daily_challenge_result_game_session_id_game_session_id_fkey",
+				"n|fk|public.daily_challenge_result.daily_challenge_result_game_session_id_game_session_id_fkey",
+				"e|fk|public.daily_challenge_result.daily_challenge_result_game_session_id_game_session_id_fkey",
+				"n|con|public.daily_challenge_result.daily_challenge_result_game_session_id_game_session_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.daily_challenge_result",
+				"n|sch|public",
+				"n|tbl|public.game_session",
+				"n|sch|public",
+				"n|col|public.daily_challenge_result.game_session_id",
+				"n|col|public.game_session.id",
+				"e|uniqueness|public.game_session.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "duel"],
+			"writes": [
+				"s|fk|public.duel.duel_host_id_user_id_fkey",
+				"n|fk|public.duel.duel_host_id_user_id_fkey",
+				"e|fk|public.duel.duel_host_id_user_id_fkey",
+				"n|con|public.duel.duel_host_id_user_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.duel",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.duel.host_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "duel_participant"],
+			"writes": [
+				"s|fk|public.duel_participant.duel_participant_duel_id_duel_id_fkey",
+				"n|fk|public.duel_participant.duel_participant_duel_id_duel_id_fkey",
+				"e|fk|public.duel_participant.duel_participant_duel_id_duel_id_fkey",
+				"n|con|public.duel_participant.duel_participant_duel_id_duel_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.duel_participant",
+				"n|sch|public",
+				"n|tbl|public.duel",
+				"n|sch|public",
+				"n|col|public.duel_participant.duel_id",
+				"n|col|public.duel.id",
+				"e|uniqueness|public.duel.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "duel_participant"],
+			"writes": [
+				"s|fk|public.duel_participant.duel_participant_user_id_user_id_fkey",
+				"n|fk|public.duel_participant.duel_participant_user_id_user_id_fkey",
+				"e|fk|public.duel_participant.duel_participant_user_id_user_id_fkey",
+				"n|con|public.duel_participant.duel_participant_user_id_user_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.duel_participant",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.duel_participant.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "duel_participant"],
+			"writes": [
+				"s|fk|public.duel_participant.duel_participant_game_session_id_game_session_id_fkey",
+				"n|fk|public.duel_participant.duel_participant_game_session_id_game_session_id_fkey",
+				"e|fk|public.duel_participant.duel_participant_game_session_id_game_session_id_fkey",
+				"n|con|public.duel_participant.duel_participant_game_session_id_game_session_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.duel_participant",
+				"n|sch|public",
+				"n|tbl|public.game_session",
+				"n|sch|public",
+				"n|col|public.duel_participant.game_session_id",
+				"n|col|public.game_session.id",
+				"e|uniqueness|public.game_session.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "exercise_attempt"],
+			"writes": [
+				"s|fk|public.exercise_attempt.exercise_attempt_user_id_user_id_fkey",
+				"n|fk|public.exercise_attempt.exercise_attempt_user_id_user_id_fkey",
+				"e|fk|public.exercise_attempt.exercise_attempt_user_id_user_id_fkey",
+				"n|con|public.exercise_attempt.exercise_attempt_user_id_user_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.exercise_attempt",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.exercise_attempt.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "exercise_attempt"],
+			"writes": [
+				"s|fk|public.exercise_attempt.exercise_attempt_game_session_id_game_session_id_fkey",
+				"n|fk|public.exercise_attempt.exercise_attempt_game_session_id_game_session_id_fkey",
+				"e|fk|public.exercise_attempt.exercise_attempt_game_session_id_game_session_id_fkey",
+				"n|con|public.exercise_attempt.exercise_attempt_game_session_id_game_session_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.exercise_attempt",
+				"n|sch|public",
+				"n|tbl|public.game_session",
+				"n|sch|public",
+				"n|col|public.exercise_attempt.game_session_id",
+				"n|col|public.game_session.id",
+				"e|uniqueness|public.game_session.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "game_session"],
+			"writes": [
+				"s|fk|public.game_session.game_session_user_id_user_id_fkey",
+				"n|fk|public.game_session.game_session_user_id_user_id_fkey",
+				"e|fk|public.game_session.game_session_user_id_user_id_fkey",
+				"n|con|public.game_session.game_session_user_id_user_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.game_session",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.game_session.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "game_session"],
+			"writes": [
+				"s|fk|public.game_session.game_session_study_group_id_study_group_id_fkey",
+				"n|fk|public.game_session.game_session_study_group_id_study_group_id_fkey",
+				"e|fk|public.game_session.game_session_study_group_id_study_group_id_fkey",
+				"n|con|public.game_session.game_session_study_group_id_study_group_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.game_session",
+				"n|sch|public",
+				"n|tbl|public.study_group",
+				"n|sch|public",
+				"n|col|public.game_session.study_group_id",
+				"n|col|public.study_group.id",
+				"e|uniqueness|public.study_group.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "game_session"],
+			"writes": [
+				"s|fk|public.game_session.game_session_daily_challenge_id_daily_challenge_id_fkey",
+				"n|fk|public.game_session.game_session_daily_challenge_id_daily_challenge_id_fkey",
+				"e|fk|public.game_session.game_session_daily_challenge_id_daily_challenge_id_fkey",
+				"n|con|public.game_session.game_session_daily_challenge_id_daily_challenge_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.game_session",
+				"n|sch|public",
+				"n|tbl|public.daily_challenge",
+				"n|sch|public",
+				"n|col|public.game_session.daily_challenge_id",
+				"n|col|public.daily_challenge.id",
+				"e|uniqueness|public.daily_challenge.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "game_session"],
+			"writes": [
+				"s|fk|public.game_session.game_session_duel_id_duel_id_fkey",
+				"n|fk|public.game_session.game_session_duel_id_duel_id_fkey",
+				"e|fk|public.game_session.game_session_duel_id_duel_id_fkey",
+				"n|con|public.game_session.game_session_duel_id_duel_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.game_session",
+				"n|sch|public",
+				"n|tbl|public.duel",
+				"n|sch|public",
+				"n|col|public.game_session.duel_id",
+				"n|col|public.duel.id",
+				"e|uniqueness|public.duel.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "group_member"],
+			"writes": [
+				"s|fk|public.group_member.group_member_study_group_id_study_group_id_fkey",
+				"n|fk|public.group_member.group_member_study_group_id_study_group_id_fkey",
+				"e|fk|public.group_member.group_member_study_group_id_study_group_id_fkey",
+				"n|con|public.group_member.group_member_study_group_id_study_group_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.group_member",
+				"n|sch|public",
+				"n|tbl|public.study_group",
+				"n|sch|public",
+				"n|col|public.group_member.study_group_id",
+				"n|col|public.study_group.id",
+				"e|uniqueness|public.study_group.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "group_member"],
+			"writes": [
+				"s|fk|public.group_member.group_member_user_id_user_id_fkey",
+				"n|fk|public.group_member.group_member_user_id_user_id_fkey",
+				"e|fk|public.group_member.group_member_user_id_user_id_fkey",
+				"n|con|public.group_member.group_member_user_id_user_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.group_member",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.group_member.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "study_group"],
+			"writes": [
+				"s|fk|public.study_group.study_group_owner_id_user_id_fkey",
+				"n|fk|public.study_group.study_group_owner_id_user_id_fkey",
+				"e|fk|public.study_group.study_group_owner_id_user_id_fkey",
+				"n|con|public.study_group.study_group_owner_id_user_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.study_group",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.study_group.owner_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "player_profile"],
+			"writes": [
+				"s|fk|public.player_profile.player_profile_user_id_user_id_fkey",
+				"n|fk|public.player_profile.player_profile_user_id_user_id_fkey",
+				"e|fk|public.player_profile.player_profile_user_id_user_id_fkey",
+				"n|con|public.player_profile.player_profile_user_id_user_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.player_profile",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.player_profile.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "skill_state"],
+			"writes": [
+				"s|fk|public.skill_state.skill_state_user_id_user_id_fkey",
+				"n|fk|public.skill_state.skill_state_user_id_user_id_fkey",
+				"e|fk|public.skill_state.skill_state_user_id_user_id_fkey",
+				"n|con|public.skill_state.skill_state_user_id_user_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.skill_state",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.skill_state.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "track_step"],
+			"writes": [
+				"s|fk|public.track_step.track_step_track_id_track_id_fkey",
+				"n|fk|public.track_step.track_step_track_id_track_id_fkey",
+				"e|fk|public.track_step.track_step_track_id_track_id_fkey",
+				"n|con|public.track_step.track_step_track_id_track_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.track_step",
+				"n|sch|public",
+				"n|tbl|public.track",
+				"n|sch|public",
+				"n|col|public.track_step.track_id",
+				"n|col|public.track.id",
+				"e|uniqueness|public.track.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "user_track_progress"],
+			"writes": [
+				"s|fk|public.user_track_progress.user_track_progress_user_id_user_id_fkey",
+				"n|fk|public.user_track_progress.user_track_progress_user_id_user_id_fkey",
+				"e|fk|public.user_track_progress.user_track_progress_user_id_user_id_fkey",
+				"n|con|public.user_track_progress.user_track_progress_user_id_user_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.user_track_progress",
+				"n|sch|public",
+				"n|tbl|public.user",
+				"n|sch|public",
+				"n|col|public.user_track_progress.user_id",
+				"n|col|public.user.id",
+				"e|uniqueness|public.user.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "user_track_progress"],
+			"writes": [
+				"s|fk|public.user_track_progress.user_track_progress_track_id_track_id_fkey",
+				"n|fk|public.user_track_progress.user_track_progress_track_id_track_id_fkey",
+				"e|fk|public.user_track_progress.user_track_progress_track_id_track_id_fkey",
+				"n|con|public.user_track_progress.user_track_progress_track_id_track_id_fkey"
+			],
+			"reads": [
+				"n|tbl|public.user_track_progress",
+				"n|sch|public",
+				"n|tbl|public.track",
+				"n|sch|public",
+				"n|col|public.user_track_progress.track_id",
+				"n|col|public.track.id",
+				"e|uniqueness|public.track.id"
+			]
+		}
+	],
+	"ddl": [
+		{
+			"schema": "public",
+			"name": "achievement",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "user_achievement",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "account",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "session",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "user",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "verification",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "generator_stat",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "daily_challenge",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "daily_challenge_result",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "duel",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "duel_participant",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "exercise_attempt",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "game_session",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "group_member",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "study_group",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "player_profile",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "skill_state",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "track",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "track_step",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "user_track_progress",
+			"isRlsEnabled": false,
+			"entityType": "tables"
+		},
+		{
+			"schema": "public",
+			"name": "answer_type",
+			"values": [
+				"integer",
+				"decimal",
+				"expression",
+				"term_set",
+				"fraction",
+				"percentage",
+				"ratio",
+				"representation",
+				"comparison_symbol",
+				"boolean"
+			],
+			"entityType": "enums"
+		},
+		{
+			"schema": "public",
+			"name": "challenge_type",
+			"values": [
+				"conta_direta",
+				"estimativa",
+				"conta_reversa",
+				"verdadeiro_ou_falso",
+				"quebra_cabeca",
+				"mercadinho",
+				"sequencia"
+			],
+			"entityType": "enums"
+		},
+		{
+			"schema": "public",
+			"name": "duel_status",
+			"values": ["pending", "active", "finished", "cancelled"],
+			"entityType": "enums"
+		},
+		{
+			"schema": "public",
+			"name": "game_mode",
+			"values": [
+				"placement",
+				"trilha",
+				"treino",
+				"desafio_do_dia",
+				"duelo",
+				"sala"
+			],
+			"entityType": "enums"
+		},
+		{
+			"schema": "public",
+			"name": "game_status",
+			"values": ["active", "finished", "abandoned"],
+			"entityType": "enums"
+		},
+		{
+			"schema": "public",
+			"name": "group_role",
+			"values": ["owner", "admin", "member"],
+			"entityType": "enums"
+		},
+		{
+			"schema": "public",
+			"name": "group_visibility",
+			"values": ["private", "public"],
+			"entityType": "enums"
+		},
+		{
+			"schema": "public",
+			"name": "league",
+			"values": ["bronze", "prata", "ouro"],
+			"entityType": "enums"
+		},
+		{
+			"schema": "public",
+			"name": "level",
+			"values": ["inicial", "basico", "intermediario", "avancado", "superior"],
+			"entityType": "enums"
+		},
+		{
+			"schema": "public",
+			"name": "track_step_kind",
+			"values": ["explicacao", "pratica", "desafio"],
+			"entityType": "enums"
+		},
+		{
+			"schema": "public",
+			"name": "user_role",
+			"values": ["user", "admin"],
+			"entityType": "enums"
+		},
+		{
+			"schema": "public",
+			"table": "achievement",
+			"name": "code",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "achievement",
+			"name": "name",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "achievement",
+			"name": "description",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "achievement",
+			"name": "criteria",
+			"type": "jsonb",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "'{}'",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "achievement",
+			"name": "points",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "achievement",
+			"name": "created_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user_achievement",
+			"name": "user_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user_achievement",
+			"name": "achievement_code",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user_achievement",
+			"name": "earned_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user_achievement",
+			"name": "metadata",
+			"type": "jsonb",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "'{}'",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "account",
+			"name": "id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "account",
+			"name": "account_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "account",
+			"name": "provider_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "account",
+			"name": "user_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "account",
+			"name": "access_token",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "account",
+			"name": "refresh_token",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "account",
+			"name": "id_token",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "account",
+			"name": "access_token_expires_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "account",
+			"name": "refresh_token_expires_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "account",
+			"name": "scope",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "account",
+			"name": "password",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "account",
+			"name": "created_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "account",
+			"name": "updated_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "session",
+			"name": "id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "session",
+			"name": "expires_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "session",
+			"name": "token",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "session",
+			"name": "created_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "session",
+			"name": "updated_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "session",
+			"name": "ip_address",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "session",
+			"name": "user_agent",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "session",
+			"name": "user_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "name",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "email",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "email_verified",
+			"type": "boolean",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "false",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "image",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "role",
+			"type": "user_role",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": "'user'",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "handle",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "last_login_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "deleted_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "created_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "updated_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "verification",
+			"name": "id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "verification",
+			"name": "identifier",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "verification",
+			"name": "value",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "verification",
+			"name": "expires_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "verification",
+			"name": "created_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "verification",
+			"name": "updated_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "generator_stat",
+			"name": "generator_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "generator_stat",
+			"name": "level",
+			"type": "level",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "generator_stat",
+			"name": "attempts",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "generator_stat",
+			"name": "correct_count",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "generator_stat",
+			"name": "avg_time_ms",
+			"type": "real",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "generator_stat",
+			"name": "avg_difficulty",
+			"type": "real",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "generator_stat",
+			"name": "accuracy",
+			"type": "real",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "generator_stat",
+			"name": "updated_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge",
+			"name": "id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge",
+			"name": "challenge_date",
+			"type": "date",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge",
+			"name": "seed",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge",
+			"name": "sequence_length",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "10",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge",
+			"name": "config",
+			"type": "jsonb",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "'{}'",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge",
+			"name": "created_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge_result",
+			"name": "daily_challenge_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge_result",
+			"name": "user_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge_result",
+			"name": "game_session_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge_result",
+			"name": "score",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge_result",
+			"name": "correct_count",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge_result",
+			"name": "total_count",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge_result",
+			"name": "total_time_ms",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge_result",
+			"name": "completed_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "duel",
+			"name": "id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "duel",
+			"name": "seed",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "duel",
+			"name": "host_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "duel",
+			"name": "question_count",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "10",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "duel",
+			"name": "status",
+			"type": "duel_status",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": "'pending'",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "duel",
+			"name": "started_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "duel",
+			"name": "finished_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "duel",
+			"name": "created_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "duel_participant",
+			"name": "duel_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "duel_participant",
+			"name": "user_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "duel_participant",
+			"name": "game_session_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "duel_participant",
+			"name": "score",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "duel_participant",
+			"name": "correct_count",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "duel_participant",
+			"name": "total_time_ms",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "duel_participant",
+			"name": "rank",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "duel_participant",
+			"name": "joined_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "user_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "game_session_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "exercise_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "generator_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "skill_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "challenge_type",
+			"type": "challenge_type",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "level",
+			"type": "level",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "difficulty_score",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "difficulty",
+			"type": "jsonb",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "parameters",
+			"type": "jsonb",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "answer_type",
+			"type": "answer_type",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "expected_answer",
+			"type": "jsonb",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "given_answer",
+			"type": "jsonb",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "correct",
+			"type": "boolean",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "performance",
+			"type": "real",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "estimation_accuracy",
+			"type": "real",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "time_ms",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "points",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "structure_key",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "seed",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "sequence_index",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "exercise_snapshot",
+			"type": "jsonb",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "created_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "user_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "mode",
+			"type": "game_mode",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "seed",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "study_group_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "daily_challenge_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "duel_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "status",
+			"type": "game_status",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": "'active'",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "score",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "correct_count",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "total_count",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "started_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "finished_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "created_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "group_member",
+			"name": "study_group_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "group_member",
+			"name": "user_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "group_member",
+			"name": "role",
+			"type": "group_role",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": "'member'",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "group_member",
+			"name": "joined_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "study_group",
+			"name": "id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "study_group",
+			"name": "name",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "study_group",
+			"name": "slug",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "study_group",
+			"name": "owner_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "study_group",
+			"name": "invite_code",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "study_group",
+			"name": "visibility",
+			"type": "group_visibility",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": "'private'",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "study_group",
+			"name": "created_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "study_group",
+			"name": "updated_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "player_profile",
+			"name": "user_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "player_profile",
+			"name": "total_points",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "player_profile",
+			"name": "current_streak_days",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "player_profile",
+			"name": "longest_streak_days",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "player_profile",
+			"name": "last_played_on",
+			"type": "date",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "player_profile",
+			"name": "league",
+			"type": "league",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": "'bronze'",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "player_profile",
+			"name": "placement_completed_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "player_profile",
+			"name": "created_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "player_profile",
+			"name": "updated_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "user_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "skill_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "rating",
+			"type": "real",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "1.5",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "mastery",
+			"type": "real",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0.125",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "attempts",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "correct_count",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "streak",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "avg_time_ms",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "review_interval",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "1",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "rounds_until_review",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "weak_spot",
+			"type": "boolean",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "false",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "last_practiced_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "updated_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "track",
+			"name": "id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "track",
+			"name": "skill_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "track",
+			"name": "slug",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "track",
+			"name": "title",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "track",
+			"name": "description",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "track",
+			"name": "order_index",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "track",
+			"name": "published",
+			"type": "boolean",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "false",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "track",
+			"name": "created_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "track",
+			"name": "updated_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "track_step",
+			"name": "id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "track_step",
+			"name": "track_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "track_step",
+			"name": "step_index",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "track_step",
+			"name": "kind",
+			"type": "track_step_kind",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "track_step",
+			"name": "skill_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "track_step",
+			"name": "target_level",
+			"type": "level",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "track_step",
+			"name": "config",
+			"type": "jsonb",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "'{}'",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "track_step",
+			"name": "created_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user_track_progress",
+			"name": "user_id",
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user_track_progress",
+			"name": "track_id",
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user_track_progress",
+			"name": "current_step_index",
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user_track_progress",
+			"name": "unlocked_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user_track_progress",
+			"name": "completed_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user_track_progress",
+			"name": "updated_at",
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"entityType": "columns"
+		},
+		{
+			"schema": "public",
+			"table": "user_achievement",
+			"name": "user_achievement_achievementCode_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "achievement_code",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "account",
+			"name": "account_userId_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "user_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "session",
+			"name": "session_userId_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "user_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "verification",
+			"name": "verification_identifier_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "identifier",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge_result",
+			"name": "daily_challenge_result_challenge_score_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "daily_challenge_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				},
+				{
+					"value": "score",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge_result",
+			"name": "daily_challenge_result_userId_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "user_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "duel",
+			"name": "duel_hostId_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "host_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "duel_participant",
+			"name": "duel_participant_userId_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "user_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "exercise_attempt_userId_createdAt_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "user_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				},
+				{
+					"value": "created_at",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "exercise_attempt_userId_skillId_createdAt_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "user_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				},
+				{
+					"value": "skill_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				},
+				{
+					"value": "created_at",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "exercise_attempt_gameSessionId_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "game_session_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "exercise_attempt_generatorId_level_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "generator_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				},
+				{
+					"value": "level",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "game_session_userId_startedAt_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "user_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				},
+				{
+					"value": "started_at",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "game_session_studyGroupId_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "study_group_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "game_session_dailyChallengeId_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "daily_challenge_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "game_session_duelId_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "duel_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "group_member",
+			"name": "group_member_userId_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "user_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "study_group",
+			"name": "study_group_ownerId_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "owner_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "skill_state_userId_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "user_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "track",
+			"name": "track_skillId_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "skill_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "track",
+			"name": "track_published_order_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "published",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				},
+				{
+					"value": "order_index",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "track_step",
+			"name": "track_step_track_step_unique",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "track_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				},
+				{
+					"value": "step_index",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": true,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "track_step",
+			"name": "track_step_skillId_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "skill_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "user_track_progress",
+			"name": "user_track_progress_trackId_idx",
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "track_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"entityType": "indexes"
+		},
+		{
+			"schema": "public",
+			"table": "user_achievement",
+			"name": "user_achievement_user_id_user_id_fkey",
+			"nameExplicit": false,
+			"columns": ["user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "user_achievement",
+			"name": "user_achievement_achievement_code_achievement_code_fkey",
+			"nameExplicit": false,
+			"columns": ["achievement_code"],
+			"schemaTo": "public",
+			"tableTo": "achievement",
+			"columnsTo": ["code"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "account",
+			"name": "account_user_id_user_id_fkey",
+			"nameExplicit": false,
+			"columns": ["user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "session",
+			"name": "session_user_id_user_id_fkey",
+			"nameExplicit": false,
+			"columns": ["user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge_result",
+			"name": "daily_challenge_result_EhjqWXAiYf5T_fkey",
+			"nameExplicit": false,
+			"columns": ["daily_challenge_id"],
+			"schemaTo": "public",
+			"tableTo": "daily_challenge",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge_result",
+			"name": "daily_challenge_result_user_id_user_id_fkey",
+			"nameExplicit": false,
+			"columns": ["user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge_result",
+			"name": "daily_challenge_result_game_session_id_game_session_id_fkey",
+			"nameExplicit": false,
+			"columns": ["game_session_id"],
+			"schemaTo": "public",
+			"tableTo": "game_session",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "duel",
+			"name": "duel_host_id_user_id_fkey",
+			"nameExplicit": false,
+			"columns": ["host_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "duel_participant",
+			"name": "duel_participant_duel_id_duel_id_fkey",
+			"nameExplicit": false,
+			"columns": ["duel_id"],
+			"schemaTo": "public",
+			"tableTo": "duel",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "duel_participant",
+			"name": "duel_participant_user_id_user_id_fkey",
+			"nameExplicit": false,
+			"columns": ["user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "duel_participant",
+			"name": "duel_participant_game_session_id_game_session_id_fkey",
+			"nameExplicit": false,
+			"columns": ["game_session_id"],
+			"schemaTo": "public",
+			"tableTo": "game_session",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "exercise_attempt_user_id_user_id_fkey",
+			"nameExplicit": false,
+			"columns": ["user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "exercise_attempt_game_session_id_game_session_id_fkey",
+			"nameExplicit": false,
+			"columns": ["game_session_id"],
+			"schemaTo": "public",
+			"tableTo": "game_session",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "game_session_user_id_user_id_fkey",
+			"nameExplicit": false,
+			"columns": ["user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "game_session_study_group_id_study_group_id_fkey",
+			"nameExplicit": false,
+			"columns": ["study_group_id"],
+			"schemaTo": "public",
+			"tableTo": "study_group",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "SET NULL",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "game_session_daily_challenge_id_daily_challenge_id_fkey",
+			"nameExplicit": false,
+			"columns": ["daily_challenge_id"],
+			"schemaTo": "public",
+			"tableTo": "daily_challenge",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "SET NULL",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "game_session_duel_id_duel_id_fkey",
+			"nameExplicit": false,
+			"columns": ["duel_id"],
+			"schemaTo": "public",
+			"tableTo": "duel",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "SET NULL",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "group_member",
+			"name": "group_member_study_group_id_study_group_id_fkey",
+			"nameExplicit": false,
+			"columns": ["study_group_id"],
+			"schemaTo": "public",
+			"tableTo": "study_group",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "group_member",
+			"name": "group_member_user_id_user_id_fkey",
+			"nameExplicit": false,
+			"columns": ["user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "study_group",
+			"name": "study_group_owner_id_user_id_fkey",
+			"nameExplicit": false,
+			"columns": ["owner_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "player_profile",
+			"name": "player_profile_user_id_user_id_fkey",
+			"nameExplicit": false,
+			"columns": ["user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "skill_state_user_id_user_id_fkey",
+			"nameExplicit": false,
+			"columns": ["user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "track_step",
+			"name": "track_step_track_id_track_id_fkey",
+			"nameExplicit": false,
+			"columns": ["track_id"],
+			"schemaTo": "public",
+			"tableTo": "track",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "user_track_progress",
+			"name": "user_track_progress_user_id_user_id_fkey",
+			"nameExplicit": false,
+			"columns": ["user_id"],
+			"schemaTo": "public",
+			"tableTo": "user",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "user_track_progress",
+			"name": "user_track_progress_track_id_track_id_fkey",
+			"nameExplicit": false,
+			"columns": ["track_id"],
+			"schemaTo": "public",
+			"tableTo": "track",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"entityType": "fks"
+		},
+		{
+			"schema": "public",
+			"table": "user_achievement",
+			"name": "user_achievement_pkey",
+			"columns": ["user_id", "achievement_code"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "generator_stat",
+			"name": "generator_stat_pkey",
+			"columns": ["generator_id", "level"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge_result",
+			"name": "daily_challenge_result_pkey",
+			"columns": ["daily_challenge_id", "user_id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "duel_participant",
+			"name": "duel_participant_pkey",
+			"columns": ["duel_id", "user_id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "group_member",
+			"name": "group_member_pkey",
+			"columns": ["study_group_id", "user_id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "skill_state_pkey",
+			"columns": ["user_id", "skill_id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "user_track_progress",
+			"name": "user_track_progress_pkey",
+			"columns": ["user_id", "track_id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "achievement",
+			"name": "achievement_pkey",
+			"columns": ["code"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "account",
+			"name": "account_pkey",
+			"columns": ["id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "session",
+			"name": "session_pkey",
+			"columns": ["id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "user_pkey",
+			"columns": ["id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "verification",
+			"name": "verification_pkey",
+			"columns": ["id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge",
+			"name": "daily_challenge_pkey",
+			"columns": ["id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "duel",
+			"name": "duel_pkey",
+			"columns": ["id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "exercise_attempt_pkey",
+			"columns": ["id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "game_session_pkey",
+			"columns": ["id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "study_group",
+			"name": "study_group_pkey",
+			"columns": ["id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "player_profile",
+			"name": "player_profile_pkey",
+			"columns": ["user_id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "track",
+			"name": "track_pkey",
+			"columns": ["id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "track_step",
+			"name": "track_step_pkey",
+			"columns": ["id"],
+			"nameExplicit": false,
+			"entityType": "pks"
+		},
+		{
+			"schema": "public",
+			"table": "session",
+			"name": "session_token_key",
+			"nameExplicit": false,
+			"columns": ["token"],
+			"nullsNotDistinct": false,
+			"entityType": "uniques"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "user_email_key",
+			"nameExplicit": false,
+			"columns": ["email"],
+			"nullsNotDistinct": false,
+			"entityType": "uniques"
+		},
+		{
+			"schema": "public",
+			"table": "user",
+			"name": "user_handle_key",
+			"nameExplicit": false,
+			"columns": ["handle"],
+			"nullsNotDistinct": false,
+			"entityType": "uniques"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge",
+			"name": "daily_challenge_challenge_date_key",
+			"nameExplicit": false,
+			"columns": ["challenge_date"],
+			"nullsNotDistinct": false,
+			"entityType": "uniques"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge_result",
+			"name": "daily_challenge_result_game_session_id_key",
+			"nameExplicit": false,
+			"columns": ["game_session_id"],
+			"nullsNotDistinct": false,
+			"entityType": "uniques"
+		},
+		{
+			"schema": "public",
+			"table": "duel_participant",
+			"name": "duel_participant_game_session_id_key",
+			"nameExplicit": false,
+			"columns": ["game_session_id"],
+			"nullsNotDistinct": false,
+			"entityType": "uniques"
+		},
+		{
+			"schema": "public",
+			"table": "study_group",
+			"name": "study_group_slug_key",
+			"nameExplicit": false,
+			"columns": ["slug"],
+			"nullsNotDistinct": false,
+			"entityType": "uniques"
+		},
+		{
+			"schema": "public",
+			"table": "study_group",
+			"name": "study_group_invite_code_key",
+			"nameExplicit": false,
+			"columns": ["invite_code"],
+			"nullsNotDistinct": false,
+			"entityType": "uniques"
+		},
+		{
+			"schema": "public",
+			"table": "track",
+			"name": "track_slug_key",
+			"nameExplicit": false,
+			"columns": ["slug"],
+			"nullsNotDistinct": false,
+			"entityType": "uniques"
+		},
+		{
+			"schema": "public",
+			"table": "achievement",
+			"name": "achievement_points_check",
+			"value": "\"points\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "generator_stat",
+			"name": "generator_stat_attempts_check",
+			"value": "\"attempts\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "generator_stat",
+			"name": "generator_stat_correct_check",
+			"value": "\"correct_count\" >= 0 AND \"correct_count\" <= \"attempts\"",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "generator_stat",
+			"name": "generator_stat_time_check",
+			"value": "\"avg_time_ms\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "generator_stat",
+			"name": "generator_stat_difficulty_check",
+			"value": "\"avg_difficulty\" >= 0 AND \"avg_difficulty\" <= 5",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "generator_stat",
+			"name": "generator_stat_accuracy_check",
+			"value": "\"accuracy\" >= 0 AND \"accuracy\" <= 1",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge",
+			"name": "daily_challenge_sequence_length_check",
+			"value": "\"sequence_length\" > 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge_result",
+			"name": "daily_challenge_result_score_check",
+			"value": "\"score\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge_result",
+			"name": "daily_challenge_result_counts_check",
+			"value": "\"correct_count\" >= 0 AND \"correct_count\" <= \"total_count\"",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "daily_challenge_result",
+			"name": "daily_challenge_result_time_check",
+			"value": "\"total_time_ms\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "duel",
+			"name": "duel_question_count_check",
+			"value": "\"question_count\" > 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "duel_participant",
+			"name": "duel_participant_score_check",
+			"value": "\"score\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "duel_participant",
+			"name": "duel_participant_time_check",
+			"value": "\"total_time_ms\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "duel_participant",
+			"name": "duel_participant_rank_check",
+			"value": "\"rank\" IS NULL OR \"rank\" > 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "exercise_attempt_difficulty_check",
+			"value": "\"difficulty_score\" >= 1 AND \"difficulty_score\" <= 5",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "exercise_attempt_performance_check",
+			"value": "\"performance\" >= 0 AND \"performance\" <= 1",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "exercise_attempt_accuracy_check",
+			"value": "\"estimation_accuracy\" IS NULL OR (\"estimation_accuracy\" >= 0 AND \"estimation_accuracy\" <= 1)",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "exercise_attempt_time_check",
+			"value": "\"time_ms\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "exercise_attempt_points_check",
+			"value": "\"points\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "exercise_attempt",
+			"name": "exercise_attempt_sequence_check",
+			"value": "\"sequence_index\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "game_session_score_check",
+			"value": "\"score\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "game_session",
+			"name": "game_session_counts_check",
+			"value": "\"correct_count\" >= 0 AND \"correct_count\" <= \"total_count\"",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "player_profile",
+			"name": "player_profile_points_check",
+			"value": "\"total_points\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "player_profile",
+			"name": "player_profile_current_streak_check",
+			"value": "\"current_streak_days\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "player_profile",
+			"name": "player_profile_longest_streak_check",
+			"value": "\"longest_streak_days\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "skill_state_rating_check",
+			"value": "\"rating\" >= 1 AND \"rating\" <= 5",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "skill_state_mastery_check",
+			"value": "\"mastery\" >= 0 AND \"mastery\" <= 1",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "skill_state_attempts_check",
+			"value": "\"attempts\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "skill_state_correct_check",
+			"value": "\"correct_count\" >= 0 AND \"correct_count\" <= \"attempts\"",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "skill_state_streak_check",
+			"value": "\"streak\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "skill_state_avg_time_check",
+			"value": "\"avg_time_ms\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "skill_state_review_interval_check",
+			"value": "\"review_interval\" >= 1",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "skill_state",
+			"name": "skill_state_rounds_until_review_check",
+			"value": "\"rounds_until_review\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "track",
+			"name": "track_order_index_check",
+			"value": "\"order_index\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "track_step",
+			"name": "track_step_step_index_check",
+			"value": "\"step_index\" >= 0",
+			"entityType": "checks"
+		},
+		{
+			"schema": "public",
+			"table": "user_track_progress",
+			"name": "user_track_progress_step_check",
+			"value": "\"current_step_index\" >= 0",
+			"entityType": "checks"
+		}
+	]
+}

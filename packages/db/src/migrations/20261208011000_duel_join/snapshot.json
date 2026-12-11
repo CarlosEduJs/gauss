@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "204c911c-e9a6-4404-b057-ebe8aba28411",
+  "prevIds": [
+    "01230a67-17b5-4461-8df3-cb72b82bd91a"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "game_session",
+        "pending_exercise"
+      ],
+      "writes": [
+        "s|col|public.game_session.pending_exercise",
+        "n|col|public.game_session.pending_exercise",
+        "e|col|public.game_session.pending_exercise"
+      ],
+      "reads": [
+        "n|tbl|public.game_session",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "game_session",
+        "name": "pending_exercise",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

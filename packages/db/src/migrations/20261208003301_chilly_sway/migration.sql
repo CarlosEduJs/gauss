@@ -1,0 +1,1 @@
+ALTER TABLE "game_session" ADD COLUMN "pending_exercise" jsonb;
