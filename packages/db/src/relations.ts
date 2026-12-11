@@ -56,6 +56,14 @@ export const relations = defineRelations(schema, (r) => ({
 			from: r.user.id,
 			to: r.dailyChallengeResult.userId,
 		}),
+		cosmeticItems: r.many.userCosmeticItem({
+			from: r.user.id,
+			to: r.userCosmeticItem.userId,
+		}),
+		rewardTransactions: r.many.rewardTransaction({
+			from: r.user.id,
+			to: r.rewardTransaction.userId,
+		}),
 	},
 	session: {
 		user: r.one.user({
@@ -73,6 +81,18 @@ export const relations = defineRelations(schema, (r) => ({
 		user: r.one.user({
 			from: r.playerProfile.userId,
 			to: r.user.id,
+		}),
+		selectedAvatar: r.one.cosmeticItem({
+			from: r.playerProfile.selectedAvatarCode,
+			to: r.cosmeticItem.code,
+		}),
+		selectedFrame: r.one.cosmeticItem({
+			from: r.playerProfile.selectedFrameCode,
+			to: r.cosmeticItem.code,
+		}),
+		selectedTitle: r.one.cosmeticItem({
+			from: r.playerProfile.selectedTitleCode,
+			to: r.cosmeticItem.code,
 		}),
 	},
 	skillState: {
@@ -228,6 +248,10 @@ export const relations = defineRelations(schema, (r) => ({
 			from: r.achievement.code,
 			to: r.userAchievement.achievementCode,
 		}),
+		icon: r.one.cosmeticItem({
+			from: r.achievement.iconCode,
+			to: r.cosmeticItem.code,
+		}),
 	},
 	userAchievement: {
 		user: r.one.user({
@@ -237,6 +261,32 @@ export const relations = defineRelations(schema, (r) => ({
 		achievement: r.one.achievement({
 			from: r.userAchievement.achievementCode,
 			to: r.achievement.code,
+		}),
+	},
+	cosmeticItem: {
+		owners: r.many.userCosmeticItem({
+			from: r.cosmeticItem.code,
+			to: r.userCosmeticItem.itemCode,
+		}),
+		achievements: r.many.achievement({
+			from: r.cosmeticItem.code,
+			to: r.achievement.iconCode,
+		}),
+	},
+	userCosmeticItem: {
+		user: r.one.user({
+			from: r.userCosmeticItem.userId,
+			to: r.user.id,
+		}),
+		item: r.one.cosmeticItem({
+			from: r.userCosmeticItem.itemCode,
+			to: r.cosmeticItem.code,
+		}),
+	},
+	rewardTransaction: {
+		user: r.one.user({
+			from: r.rewardTransaction.userId,
+			to: r.user.id,
 		}),
 	},
 }));

@@ -57,6 +57,18 @@ export const levelEnum = pgEnum("level", [
 
 export const leagueEnum = pgEnum("league", ["bronze", "prata", "ouro"]);
 
+export const patentEnum = pgEnum("patent", [
+	"observador",
+	"aprendiz_numerico",
+	"calculista",
+	"estrategista",
+	"analista",
+	"investigador",
+	"mestre_do_padrao",
+	"pensador_quantitativo",
+	"sabio_de_gauss",
+]);
+
 export const trackStepKindEnum = pgEnum("track_step_kind", [
 	"explicacao",
 	"pratica",

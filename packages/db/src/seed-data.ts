@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import {
 	EXPECTED_TIME_MS,
 	GENERATOR_IDS,
@@ -8,6 +10,7 @@ import {
 	SKILL_IDS,
 	type SkillId,
 } from "@gauss/generators";
+import { sanitizeSvg } from "./svg-sanitizer";
 
 export interface TrackSeed {
 	skillId: SkillId;
@@ -31,8 +34,55 @@ export interface AchievementSeed {
 	code: string;
 	name: string;
 	description: string;
+	category: string;
+	tier: "bronze" | "silver" | "gold" | null;
+	iconCode: string | null;
+	rarity: "common" | "uncommon" | "rare" | "epic" | "legendary";
+	hidden: boolean;
 	criteria: Record<string, unknown>;
 	points: number;
+}
+
+export type CosmeticKind =
+	| "avatar"
+	| "badge"
+	| "medal"
+	| "frame"
+	| "title"
+	| "reward_icon"
+	| "profile_background"
+	| "rank";
+
+export type CosmeticRarity =
+	| "common"
+	| "uncommon"
+	| "rare"
+	| "epic"
+	| "legendary";
+
+export interface CosmeticItemSpec {
+	code: string;
+	kind: CosmeticKind;
+	name: string;
+	description: string;
+	svgRelativePath: string | null;
+	rarity: CosmeticRarity;
+	priceSparks: number;
+	unlockCriteria: Record<string, unknown>;
+	metadata: Record<string, unknown>;
+}
+
+export interface CosmeticItemSeed {
+	code: string;
+	kind: CosmeticKind;
+	name: string;
+	description: string;
+	svg: string;
+	rarity: CosmeticRarity;
+	priceSparks: number;
+	unlockCriteria: Record<string, unknown>;
+	metadata: Record<string, unknown>;
+	enabled: boolean;
 }
 
 export interface GeneratorStatSeed {
@@ -326,6 +376,11 @@ export const ACHIEVEMENT_SEEDS: readonly AchievementSeed[] = [
 		code: "placement_completed",
 		name: "Primeiro Diagnóstico",
 		description: "Completou o nivelamento inicial de 10 questões.",
+		category: "primeiros_passos",
+		tier: "bronze",
+		iconCode: "badge_first_step",
+		rarity: "common",
+		hidden: false,
 		criteria: { type: "placement_completed" },
 		points: 50,
 	},
@@ -333,6 +388,11 @@ export const ACHIEVEMENT_SEEDS: readonly AchievementSeed[] = [
 		code: "first_track_completed",
 		name: "Primeira Trilha",
 		description: "Concluiu sua primeira trilha de aprendizagem.",
+		category: "primeiros_passos",
+		tier: "bronze",
+		iconCode: "badge_first_step",
+		rarity: "common",
+		hidden: false,
 		criteria: { type: "tracks_completed", count: 1 },
 		points: 100,
 	},
@@ -340,6 +400,11 @@ export const ACHIEVEMENT_SEEDS: readonly AchievementSeed[] = [
 		code: "streak_3",
 		name: "Aquecimento Constante",
 		description: "Jogou 3 dias seguidos no Gauss.",
+		category: "consistencia",
+		tier: "bronze",
+		iconCode: "badge_daily_thinker",
+		rarity: "common",
+		hidden: false,
 		criteria: { type: "streak_days", days: 3 },
 		points: 75,
 	},
@@ -347,6 +412,11 @@ export const ACHIEVEMENT_SEEDS: readonly AchievementSeed[] = [
 		code: "streak_7",
 		name: "Semana Matemática",
 		description: "Manteve uma sequência de 7 dias jogando.",
+		category: "consistencia",
+		tier: "silver",
+		iconCode: "badge_daily_thinker",
+		rarity: "uncommon",
+		hidden: false,
 		criteria: { type: "streak_days", days: 7 },
 		points: 200,
 	},
@@ -354,6 +424,11 @@ export const ACHIEVEMENT_SEEDS: readonly AchievementSeed[] = [
 		code: "streak_30",
 		name: "Hábito de Mestre",
 		description: "Alcançou 30 dias seguidos de cálculo mental.",
+		category: "consistencia",
+		tier: "gold",
+		iconCode: "badge_daily_thinker",
+		rarity: "epic",
+		hidden: false,
 		criteria: { type: "streak_days", days: 30 },
 		points: 500,
 	},
@@ -362,6 +437,11 @@ export const ACHIEVEMENT_SEEDS: readonly AchievementSeed[] = [
 		name: "Domínio em Aritmética Mental",
 		description:
 			"Alcançou domínio em todas as habilidades de Aritmética mental.",
+		category: "dominio",
+		tier: "gold",
+		iconCode: "badge_arithmetic_master",
+		rarity: "rare",
+		hidden: false,
 		criteria: {
 			type: "area_mastery",
 			area: "aritmetica_mental",
@@ -374,6 +454,11 @@ export const ACHIEVEMENT_SEEDS: readonly AchievementSeed[] = [
 		name: "Domínio em Relações Numéricas",
 		description:
 			"Alcançou domínio em frações, decimais, porcentagens, razões e proporções.",
+		category: "dominio",
+		tier: "gold",
+		iconCode: "badge_arithmetic_master",
+		rarity: "rare",
+		hidden: false,
 		criteria: {
 			type: "area_mastery",
 			area: "relacoes_numericas",
@@ -386,6 +471,11 @@ export const ACHIEVEMENT_SEEDS: readonly AchievementSeed[] = [
 		name: "Domínio em Raciocínio Matemático",
 		description:
 			"Alcançou domínio em sequências, regularidades e relações entre operações.",
+		category: "dominio",
+		tier: "gold",
+		iconCode: "badge_pattern_seeker",
+		rarity: "rare",
+		hidden: false,
 		criteria: {
 			type: "area_mastery",
 			area: "raciocinio_matematico",
@@ -398,6 +488,11 @@ export const ACHIEVEMENT_SEEDS: readonly AchievementSeed[] = [
 		name: "Domínio em Probabilidade e Estatística",
 		description:
 			"Alcançou domínio em probabilidade, frequência, média e estimativas.",
+		category: "dominio",
+		tier: "gold",
+		iconCode: "badge_estimation_precision",
+		rarity: "rare",
+		hidden: false,
 		criteria: {
 			type: "area_mastery",
 			area: "probabilidade_e_estatistica",
@@ -410,6 +505,11 @@ export const ACHIEVEMENT_SEEDS: readonly AchievementSeed[] = [
 		name: "Domínio em Pensamento Quantitativo",
 		description:
 			"Alcançou domínio em comparação de valores, escalas e variação percentual.",
+		category: "dominio",
+		tier: "gold",
+		iconCode: "badge_gauss_legacy",
+		rarity: "rare",
+		hidden: false,
 		criteria: {
 			type: "area_mastery",
 			area: "pensamento_quantitativo",
@@ -421,6 +521,11 @@ export const ACHIEVEMENT_SEEDS: readonly AchievementSeed[] = [
 		code: "daily_first",
 		name: "Desafio do Dia",
 		description: "Completou seu primeiro Desafio do Dia.",
+		category: "consistencia",
+		tier: "bronze",
+		iconCode: "badge_daily_thinker",
+		rarity: "common",
+		hidden: false,
 		criteria: { type: "daily_completed", count: 1 },
 		points: 100,
 	},
@@ -428,6 +533,11 @@ export const ACHIEVEMENT_SEEDS: readonly AchievementSeed[] = [
 		code: "duel_first_win",
 		name: "Vitória no Duelo",
 		description: "Venceu seu primeiro duelo ao vivo.",
+		category: "competicao",
+		tier: "bronze",
+		iconCode: "badge_first_step",
+		rarity: "uncommon",
+		hidden: false,
 		criteria: { type: "duel_wins", count: 1 },
 		points: 150,
 	},
@@ -435,6 +545,11 @@ export const ACHIEVEMENT_SEEDS: readonly AchievementSeed[] = [
 		code: "sharp_estimator",
 		name: "Olho Clínico",
 		description: "Acertou uma estimativa com precisão de 90% ou mais.",
+		category: "estrategia",
+		tier: "silver",
+		iconCode: "badge_estimation_precision",
+		rarity: "uncommon",
+		hidden: false,
 		criteria: { type: "estimation_accuracy", minAccuracy: 0.9 },
 		points: 120,
 	},
@@ -442,6 +557,11 @@ export const ACHIEVEMENT_SEEDS: readonly AchievementSeed[] = [
 		code: "puzzle_solver",
 		name: "Mestre dos Quebra-Cabeças",
 		description: "Resolveu 10 desafios de quebra-cabeça numérico.",
+		category: "exploracao",
+		tier: "silver",
+		iconCode: "badge_pattern_seeker",
+		rarity: "uncommon",
+		hidden: false,
 		criteria: {
 			type: "challenge_type_correct",
 			challengeType: "quebra_cabeca",
@@ -453,6 +573,11 @@ export const ACHIEVEMENT_SEEDS: readonly AchievementSeed[] = [
 		code: "league_prata",
 		name: "Liga Prata",
 		description: "Subiu para a Liga Prata.",
+		category: "competicao",
+		tier: "silver",
+		iconCode: "badge_gauss_legacy",
+		rarity: "uncommon",
+		hidden: false,
 		criteria: { type: "league", league: "prata" },
 		points: 150,
 	},
@@ -460,10 +585,509 @@ export const ACHIEVEMENT_SEEDS: readonly AchievementSeed[] = [
 		code: "league_ouro",
 		name: "Liga Ouro",
 		description: "Alcançou a Liga Ouro.",
+		category: "competicao",
+		tier: "gold",
+		iconCode: "badge_gauss_legacy",
+		rarity: "epic",
+		hidden: false,
 		criteria: { type: "league", league: "ouro" },
 		points: 400,
 	},
 ];
+
+export const COSMETIC_ITEM_SPECS: readonly CosmeticItemSpec[] = [
+	// Avatars (5 — exatamente os arquivos em assets/game/avatars)
+	{
+		code: "avatar_cavaleiro_de_brasas",
+		kind: "avatar",
+		name: "Cavaleiro de Brasas",
+		description: "Avatar inicial forjado na precisão aritmética.",
+		svgRelativePath: "avatars/avatar_cavaleiro_de_brasas.svg",
+		rarity: "common",
+		priceSparks: 0,
+		unlockCriteria: { type: "default" },
+		metadata: { family: "estrategista" },
+	},
+	{
+		code: "avatar_guardiao_verde",
+		kind: "avatar",
+		name: "Guardião Verde",
+		description: "Avatar de consistência e equilíbrio numérico.",
+		svgRelativePath: "avatars/avatar_guardiao_verde.svg",
+		rarity: "common",
+		priceSparks: 0,
+		unlockCriteria: { type: "default" },
+		metadata: { family: "explorador" },
+	},
+	{
+		code: "avatar_chapeleiro_arcano",
+		kind: "avatar",
+		name: "Chapeleiro Arcano",
+		description: "Avatar dos exploradores de padrões e sequências.",
+		svgRelativePath: "avatars/avatar_chapeleiro_arcano.svg",
+		rarity: "uncommon",
+		priceSparks: 120,
+		unlockCriteria: {
+			type: "sparks_or_achievement",
+			achievementCode: "puzzle_solver",
+		},
+		metadata: { family: "cacador_de_padroes" },
+	},
+	{
+		code: "avatar_furia_rubra",
+		kind: "avatar",
+		name: "Fúria Rubra",
+		description: "Avatar competitivo forjado nos duelos do Gauss.",
+		svgRelativePath: "avatars/avatar_furia_rubra.svg",
+		rarity: "rare",
+		priceSparks: 250,
+		unlockCriteria: {
+			type: "sparks_or_achievement",
+			achievementCode: "duel_first_win",
+		},
+		metadata: { family: "competidor" },
+	},
+	{
+		code: "avatar_sentinela_de_ouro",
+		kind: "avatar",
+		name: "Sentinela de Ouro",
+		description: "Avatar lendário reservado aos mestres do domínio.",
+		svgRelativePath: "avatars/avatar_sentinela_de_ouro.svg",
+		rarity: "epic",
+		priceSparks: 500,
+		unlockCriteria: {
+			type: "sparks_or_achievement",
+			achievementCode: "league_ouro",
+		},
+		metadata: { family: "mentor" },
+	},
+
+	// Badges (6 — assets/game/badges)
+	{
+		code: "badge_first_step",
+		kind: "badge",
+		name: "Primeiro Passo",
+		description: "Emblema de um caminho iniciado.",
+		svgRelativePath: "badges/badge_first_step.svg",
+		rarity: "common",
+		priceSparks: 0,
+		unlockCriteria: {
+			type: "achievement",
+			achievementCode: "placement_completed",
+		},
+		metadata: {},
+	},
+	{
+		code: "badge_daily_thinker",
+		kind: "badge",
+		name: "Pensador Constante",
+		description: "Emblema de disciplina e prática diária.",
+		svgRelativePath: "badges/badge_daily_thinker.svg",
+		rarity: "uncommon",
+		priceSparks: 0,
+		unlockCriteria: { type: "achievement", achievementCode: "streak_7" },
+		metadata: {},
+	},
+	{
+		code: "badge_pattern_seeker",
+		kind: "badge",
+		name: "Caçador de Padrões",
+		description: "Emblema de quem decifra regularidades e sequências.",
+		svgRelativePath: "badges/badge_pattern_seeker.svg",
+		rarity: "uncommon",
+		priceSparks: 0,
+		unlockCriteria: { type: "achievement", achievementCode: "puzzle_solver" },
+		metadata: {},
+	},
+	{
+		code: "badge_estimation_precision",
+		kind: "badge",
+		name: "Estimador Preciso",
+		description: "Emblema de precisão apurada em estimativas.",
+		svgRelativePath: "badges/badge_estimation_precision.svg",
+		rarity: "uncommon",
+		priceSparks: 0,
+		unlockCriteria: { type: "achievement", achievementCode: "sharp_estimator" },
+		metadata: {},
+	},
+	{
+		code: "badge_arithmetic_master",
+		kind: "badge",
+		name: "Mestre da Aritmética",
+		description: "Emblema de domínio em aritmética mental.",
+		svgRelativePath: "badges/badge_arithmetic_master.svg",
+		rarity: "rare",
+		priceSparks: 0,
+		unlockCriteria: { type: "achievement", achievementCode: "area_ari_master" },
+		metadata: {},
+	},
+	{
+		code: "badge_gauss_legacy",
+		kind: "badge",
+		name: "Legado de Gauss",
+		description: "Emblema de excelência matemática no Gauss.",
+		svgRelativePath: "badges/badge_gauss_legacy.svg",
+		rarity: "epic",
+		priceSparks: 0,
+		unlockCriteria: { type: "achievement", achievementCode: "league_ouro" },
+		metadata: {},
+	},
+
+	// Frames (6 — assets/game/frames)
+	{
+		code: "frame_simple",
+		kind: "frame",
+		name: "Moldura Simples",
+		description: "Moldura clássica para o avatar do jogador.",
+		svgRelativePath: "frames/frame_simple.svg",
+		rarity: "common",
+		priceSparks: 0,
+		unlockCriteria: { type: "default" },
+		metadata: {},
+	},
+	{
+		code: "frame_bronze",
+		kind: "frame",
+		name: "Moldura Bronze",
+		description: "Moldura metálica para primeiros marcos.",
+		svgRelativePath: "frames/frame_bronze.svg",
+		rarity: "common",
+		priceSparks: 80,
+		unlockCriteria: { type: "sparks" },
+		metadata: {},
+	},
+	{
+		code: "frame_silver",
+		kind: "frame",
+		name: "Moldura Prata",
+		description: "Moldura prateada de evolução consistente.",
+		svgRelativePath: "frames/frame_silver.svg",
+		rarity: "uncommon",
+		priceSparks: 180,
+		unlockCriteria: { type: "sparks" },
+		metadata: {},
+	},
+	{
+		code: "frame_gold",
+		kind: "frame",
+		name: "Moldura Ouro",
+		description: "Moldura dourada para jogadores de destaque.",
+		svgRelativePath: "frames/frame_gold.svg",
+		rarity: "rare",
+		priceSparks: 320,
+		unlockCriteria: { type: "sparks" },
+		metadata: {},
+	},
+	{
+		code: "frame_spiral",
+		kind: "frame",
+		name: "Moldura Espiral",
+		description: "Moldura inspirada em proporções e espirais matemáticas.",
+		svgRelativePath: "frames/frame_spiral.svg",
+		rarity: "epic",
+		priceSparks: 450,
+		unlockCriteria: { type: "sparks" },
+		metadata: {},
+	},
+	{
+		code: "frame_infinity",
+		kind: "frame",
+		name: "Moldura Infinito",
+		description: "Moldura lendária do pensamento contínuo.",
+		svgRelativePath: "frames/frame_infinity.svg",
+		rarity: "legendary",
+		priceSparks: 700,
+		unlockCriteria: { type: "sparks" },
+		metadata: {},
+	},
+
+	// Ranks / Patentes (9 — assets/game/rank)
+	{
+		code: "rank_observer",
+		kind: "rank",
+		name: "Observador",
+		description: "Insígnia da patente Observador.",
+		svgRelativePath: "rank/rank_observer.svg",
+		rarity: "common",
+		priceSparks: 0,
+		unlockCriteria: { type: "patent", patent: "observador", minMastery: 0.05 },
+		metadata: { patent: "observador", order: 1 },
+	},
+	{
+		code: "rank_numeric_apprentice",
+		kind: "rank",
+		name: "Aprendiz Numérico",
+		description: "Insígnia da patente Aprendiz Numérico.",
+		svgRelativePath: "rank/rank_numeric_apprentice.svg",
+		rarity: "common",
+		priceSparks: 0,
+		unlockCriteria: {
+			type: "patent",
+			patent: "aprendiz_numerico",
+			minMastery: 0.15,
+		},
+		metadata: { patent: "aprendiz_numerico", order: 2 },
+	},
+	{
+		code: "rank_calculator",
+		kind: "rank",
+		name: "Calculista",
+		description: "Insígnia da patente Calculista.",
+		svgRelativePath: "rank/rank_calculator.svg",
+		rarity: "common",
+		priceSparks: 0,
+		unlockCriteria: { type: "patent", patent: "calculista", minMastery: 0.3 },
+		metadata: { patent: "calculista", order: 3 },
+	},
+	{
+		code: "rank_strategist",
+		kind: "rank",
+		name: "Estrategista",
+		description: "Insígnia da patente Estrategista.",
+		svgRelativePath: "rank/rank_strategist.svg",
+		rarity: "uncommon",
+		priceSparks: 0,
+		unlockCriteria: {
+			type: "patent",
+			patent: "estrategista",
+			minMastery: 0.45,
+		},
+		metadata: { patent: "estrategista", order: 4 },
+	},
+	{
+		code: "rank_analyst",
+		kind: "rank",
+		name: "Analista",
+		description: "Insígnia da patente Analista.",
+		svgRelativePath: "rank/rank_analyst.svg",
+		rarity: "uncommon",
+		priceSparks: 0,
+		unlockCriteria: { type: "patent", patent: "analista", minMastery: 0.6 },
+		metadata: { patent: "analista", order: 5 },
+	},
+	{
+		code: "rank_investigator",
+		kind: "rank",
+		name: "Investigador",
+		description: "Insígnia da patente Investigador.",
+		svgRelativePath: "rank/rank_investigator.svg",
+		rarity: "rare",
+		priceSparks: 0,
+		unlockCriteria: {
+			type: "patent",
+			patent: "investigador",
+			minMastery: 0.72,
+		},
+		metadata: { patent: "investigador", order: 6 },
+	},
+	{
+		code: "rank_pattern_master",
+		kind: "rank",
+		name: "Mestre do Padrão",
+		description: "Insígnia da patente Mestre do Padrão.",
+		svgRelativePath: "rank/rank_pattern_master.svg",
+		rarity: "rare",
+		priceSparks: 0,
+		unlockCriteria: {
+			type: "patent",
+			patent: "mestre_do_padrao",
+			minMastery: 0.82,
+		},
+		metadata: { patent: "mestre_do_padrao", order: 7 },
+	},
+	{
+		code: "rank_quantitative_thinker",
+		kind: "rank",
+		name: "Pensador Quantitativo",
+		description: "Insígnia da patente Pensador Quantitativo.",
+		svgRelativePath: "rank/rank_quantitative_thinker.svg",
+		rarity: "epic",
+		priceSparks: 0,
+		unlockCriteria: {
+			type: "patent",
+			patent: "pensador_quantitativo",
+			minMastery: 0.9,
+		},
+		metadata: { patent: "pensador_quantitativo", order: 8 },
+	},
+	{
+		code: "rank_gauss_sage",
+		kind: "rank",
+		name: "Sábio de Gauss",
+		description: "Insígnia da patente Sábio de Gauss.",
+		svgRelativePath: "rank/rank_gauss_sage.svg",
+		rarity: "legendary",
+		priceSparks: 0,
+		unlockCriteria: {
+			type: "patent",
+			patent: "sabio_de_gauss",
+			minMastery: 0.96,
+		},
+		metadata: { patent: "sabio_de_gauss", order: 9 },
+	},
+
+	// Reward icons (6 — assets/game/reward)
+	{
+		code: "reward_xp",
+		kind: "reward_icon",
+		name: "Ganho de XP",
+		description: "Ícone de recompensa de experiência.",
+		svgRelativePath: "reward/reward_xp.svg",
+		rarity: "common",
+		priceSparks: 0,
+		unlockCriteria: { type: "system" },
+		metadata: {},
+	},
+	{
+		code: "reward_spark_common",
+		kind: "reward_icon",
+		name: "Faíscas",
+		description: "Ícone da moeda interna Faíscas.",
+		svgRelativePath: "reward/reward_spark_common.svg",
+		rarity: "common",
+		priceSparks: 0,
+		unlockCriteria: { type: "system" },
+		metadata: {},
+	},
+	{
+		code: "reward_review",
+		kind: "reward_icon",
+		name: "Revisão Concluída",
+		description: "Ícone de recuperação e revisão de habilidade.",
+		svgRelativePath: "reward/reward_review.svg",
+		rarity: "common",
+		priceSparks: 0,
+		unlockCriteria: { type: "system" },
+		metadata: {},
+	},
+	{
+		code: "reward_personal_record",
+		kind: "reward_icon",
+		name: "Recorde Pessoal",
+		description: "Ícone de superação de recorde pessoal.",
+		svgRelativePath: "reward/reward_personal_record.svg",
+		rarity: "uncommon",
+		priceSparks: 0,
+		unlockCriteria: { type: "system" },
+		metadata: {},
+	},
+	{
+		code: "reward_unlock",
+		kind: "reward_icon",
+		name: "Desbloqueio",
+		description: "Ícone de desbloqueio de conquista ou trilha.",
+		svgRelativePath: "reward/reward_unlock.svg",
+		rarity: "uncommon",
+		priceSparks: 0,
+		unlockCriteria: { type: "system" },
+		metadata: {},
+	},
+	{
+		code: "reward_new_item",
+		kind: "reward_icon",
+		name: "Novo Item",
+		description: "Ícone de novo item adicionado ao inventário.",
+		svgRelativePath: "reward/reward_new_item.svg",
+		rarity: "rare",
+		priceSparks: 0,
+		unlockCriteria: { type: "system" },
+		metadata: {},
+	},
+
+	// Titles (6 — seção 7 do doc)
+	{
+		code: "title_number_explorer",
+		kind: "title",
+		name: "Explorador de Números",
+		description: "Título inicial para quem iniciou a jornada no Gauss.",
+		svgRelativePath: null,
+		rarity: "common",
+		priceSparks: 0,
+		unlockCriteria: { type: "default" },
+		metadata: {},
+	},
+	{
+		code: "title_pattern_hunter",
+		kind: "title",
+		name: "Caçador de Padrões",
+		description: "Título para quem domina sequências e quebra-cabeças.",
+		svgRelativePath: null,
+		rarity: "uncommon",
+		priceSparks: 0,
+		unlockCriteria: { type: "achievement", achievementCode: "puzzle_solver" },
+		metadata: {},
+	},
+	{
+		code: "title_strategist",
+		kind: "title",
+		name: "Estrategista",
+		description: "Título de quem escolhe caminhos inteligentes de cálculo.",
+		svgRelativePath: null,
+		rarity: "uncommon",
+		priceSparks: 150,
+		unlockCriteria: { type: "sparks" },
+		metadata: {},
+	},
+	{
+		code: "title_precision_estimator",
+		kind: "title",
+		name: "Estimador Preciso",
+		description: "Título para mestres da aproximação e senso numérico.",
+		svgRelativePath: null,
+		rarity: "uncommon",
+		priceSparks: 0,
+		unlockCriteria: { type: "achievement", achievementCode: "sharp_estimator" },
+		metadata: {},
+	},
+	{
+		code: "title_mental_architect",
+		kind: "title",
+		name: "Arquiteto Mental",
+		description: "Título concedido por domínio em aritmética mental.",
+		svgRelativePath: null,
+		rarity: "rare",
+		priceSparks: 0,
+		unlockCriteria: { type: "achievement", achievementCode: "area_ari_master" },
+		metadata: {},
+	},
+	{
+		code: "title_gauss_heir",
+		kind: "title",
+		name: "Herdeiro de Gauss",
+		description: "Título prestigiado da Liga Ouro.",
+		svgRelativePath: null,
+		rarity: "epic",
+		priceSparks: 0,
+		unlockCriteria: { type: "achievement", achievementCode: "league_ouro" },
+		metadata: {},
+	},
+];
+
+export function loadCosmeticItemSeeds(
+	assetsGameDir = resolve(import.meta.dirname, "../../../assets/game"),
+): CosmeticItemSeed[] {
+	return COSMETIC_ITEM_SPECS.map((spec) => {
+		const svg = spec.svgRelativePath
+			? sanitizeSvg(
+					readFileSync(resolve(assetsGameDir, spec.svgRelativePath), "utf-8"),
+					spec.svgRelativePath,
+				)
+			: "";
+
+		return {
+			code: spec.code,
+			kind: spec.kind,
+			name: spec.name,
+			description: spec.description,
+			svg,
+			rarity: spec.rarity,
+			priceSparks: spec.priceSparks,
+			unlockCriteria: spec.unlockCriteria,
+			metadata: spec.metadata,
+			enabled: true,
+		};
+	});
+}
 
 export function buildGeneratorStatSeeds(): GeneratorStatSeed[] {
 	const rows: GeneratorStatSeed[] = [];

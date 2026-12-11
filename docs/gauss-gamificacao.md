@@ -12,17 +12,17 @@ O sistema deve valorizar domínio, consistência e evolução pessoal. A velocid
 
 A separação central é esta:
 
-| Sistema | O que representa |
-|---|---|
-| Domínio | Quanto o jogador aprendeu em cada habilidade |
-| XP | Quanto o jogador participou e avançou |
-| Patente | Estágio permanente de desenvolvimento |
-| Liga | Desempenho competitivo em um período |
-| Conquista | Um objetivo específico realizado |
-| Medalha | O grau de uma conquista |
-| Emblema | A representação visual de uma conquista ou status |
-| Recompensa | Um item cosmético ou recurso desbloqueável |
-| Avatar | A identidade visual escolhida pelo jogador |
+| Sistema    | O que representa                                  |
+| ---------- | ------------------------------------------------- |
+| Domínio    | Quanto o jogador aprendeu em cada habilidade      |
+| XP         | Quanto o jogador participou e avançou             |
+| Patente    | Estágio permanente de desenvolvimento             |
+| Liga       | Desempenho competitivo em um período              |
+| Conquista  | Um objetivo específico realizado                  |
+| Medalha    | O grau de uma conquista                           |
+| Emblema    | A representação visual de uma conquista ou status |
+| Recompensa | Um item cosmético ou recurso desbloqueável        |
+| Avatar     | A identidade visual escolhida pelo jogador        |
 
 O `skill_state` continua sendo a fonte de verdade do domínio. XP, conquistas e itens não devem substituir o modelo adaptativo de habilidades.
 
@@ -93,16 +93,16 @@ O XP mede atividade e avanço. Ele não é uma nota escolar e não deve ser usad
 
 Fontes sugeridas:
 
-| Ação | XP sugerido | Observação |
-|---|---:|---|
-| Exercício correto | 5 | Base simples |
-| Exercício de revisão | 7 | Incentiva recuperar pontos fracos |
-| Desafio acima do nível atual | 8 | Valorizar tentativa qualificada |
-| Conclusão de prática | 20 | Recompensa a sessão |
-| Conclusão de trilha | 100 | Marco de aprendizado |
-| Desafio do Dia | 30 | Hábito e comparação justa |
-| Melhora de recorde pessoal | 25 | Comparação consigo mesmo |
-| Recuperação de habilidade fraca | 40 | Comprova evolução |
+| Ação                            | XP sugerido | Observação                        |
+| ------------------------------- | ----------: | --------------------------------- |
+| Exercício correto               |           5 | Base simples                      |
+| Exercício de revisão            |           7 | Incentiva recuperar pontos fracos |
+| Desafio acima do nível atual    |           8 | Valorizar tentativa qualificada   |
+| Conclusão de prática            |          20 | Recompensa a sessão               |
+| Conclusão de trilha             |         100 | Marco de aprendizado              |
+| Desafio do Dia                  |          30 | Hábito e comparação justa         |
+| Melhora de recorde pessoal      |          25 | Comparação consigo mesmo          |
+| Recuperação de habilidade fraca |          40 | Comprova evolução                 |
 
 Os valores são iniciais. A implementação deve centralizar a tabela de regras para que o balanceamento não fique espalhado pelas actions.
 
@@ -112,17 +112,17 @@ A patente representa o estágio geral de desenvolvimento do jogador. Ela é perm
 
 Sugestão de progressão:
 
-| Patente | Regra inicial |
-|---|---|
-| Observador | domínio geral a partir de 0,05 |
-| Aprendiz Numérico | domínio geral a partir de 0,15 |
-| Calculista | domínio geral a partir de 0,30 |
-| Estrategista | domínio geral a partir de 0,45 |
-| Analista | domínio geral a partir de 0,60 |
-| Investigador | domínio geral a partir de 0,72 |
-| Mestre do Padrão | domínio geral a partir de 0,82 |
+| Patente               | Regra inicial                  |
+| --------------------- | ------------------------------ |
+| Observador            | domínio geral a partir de 0,05 |
+| Aprendiz Numérico     | domínio geral a partir de 0,15 |
+| Calculista            | domínio geral a partir de 0,30 |
+| Estrategista          | domínio geral a partir de 0,45 |
+| Analista              | domínio geral a partir de 0,60 |
+| Investigador          | domínio geral a partir de 0,72 |
+| Mestre do Padrão      | domínio geral a partir de 0,82 |
 | Pensador Quantitativo | domínio geral a partir de 0,90 |
-| Sábio de Gauss | domínio geral a partir de 0,96 |
+| Sábio de Gauss        | domínio geral a partir de 0,96 |
 
 O cálculo pode começar com a média de `mastery` das habilidades. Em uma etapa posterior, pode incluir cobertura de áreas, trilhas concluídas e desempenho em diferentes tipos de desafio.
 
@@ -152,16 +152,16 @@ Uma conquista registra um marco que foi realizado uma vez. A tabela atual `achie
 
 Categorias sugeridas:
 
-| Categoria | Exemplos |
-|---|---|
+| Categoria        | Exemplos                                                 |
+| ---------------- | -------------------------------------------------------- |
 | Primeiros passos | concluir nivelamento, primeira resposta, primeira trilha |
-| Consistência | dias jogados, sessões semanais, retorno após pausa |
-| Domínio | dominar uma habilidade ou área |
-| Estratégia | usar revisão, estimativa ou quebra-cabeça com precisão |
-| Exploração | experimentar os sete tipos de desafio |
-| Competição | vencer duelos ou alcançar uma liga |
-| Recuperação | melhorar uma habilidade fraca |
-| Aplicação | resolver desafios de mercadinho, escalas e proporções |
+| Consistência     | dias jogados, sessões semanais, retorno após pausa       |
+| Domínio          | dominar uma habilidade ou área                           |
+| Estratégia       | usar revisão, estimativa ou quebra-cabeça com precisão   |
+| Exploração       | experimentar os sete tipos de desafio                    |
+| Competição       | vencer duelos ou alcançar uma liga                       |
+| Recuperação      | melhorar uma habilidade fraca                            |
+| Aplicação        | resolver desafios de mercadinho, escalas e proporções    |
 
 ## 5.2. Medalha
 
@@ -183,18 +183,18 @@ Isso simplifica consultas, desbloqueios e exibição de progresso.
 
 ## 5.3. Catálogo inicial de conquistas
 
-| Código | Nome | Critério |
-|---|---|---|
-| `first_step` | Primeiro Passo | concluir o nivelamento |
-| `daily_thinker_7` | Pensador Constante | jogar em sete dias |
-| `mental_builder_100` | Construtor Mental | resolver 100 exercícios |
-| `pattern_seeker` | Caçador de Padrões | concluir 20 sequências |
-| `fair_estimator` | Estimador Preciso | alcançar alta precisão em estimativas |
-| `weak_spot_recovered` | Ponto Virado | melhorar uma habilidade marcada como fraca |
-| `track_finisher` | Caminho Concluído | completar uma trilha |
-| `duel_victory` | Primeiro Duelo | vencer uma partida |
-| `area_master` | Mestre da Área | atingir domínio mínimo em uma área |
-| `gauss_legacy` | Legado de Gauss | dominar todas as áreas principais |
+| Código                | Nome               | Critério                                   |
+| --------------------- | ------------------ | ------------------------------------------ |
+| `first_step`          | Primeiro Passo     | concluir o nivelamento                     |
+| `daily_thinker_7`     | Pensador Constante | jogar em sete dias                         |
+| `mental_builder_100`  | Construtor Mental  | resolver 100 exercícios                    |
+| `pattern_seeker`      | Caçador de Padrões | concluir 20 sequências                     |
+| `fair_estimator`      | Estimador Preciso  | alcançar alta precisão em estimativas      |
+| `weak_spot_recovered` | Ponto Virado       | melhorar uma habilidade marcada como fraca |
+| `track_finisher`      | Caminho Concluído  | completar uma trilha                       |
+| `duel_victory`        | Primeiro Duelo     | vencer uma partida                         |
+| `area_master`         | Mestre da Área     | atingir domínio mínimo em uma área         |
+| `gauss_legacy`        | Legado de Gauss    | dominar todas as áreas principais          |
 
 Os critérios atuais em JSONB podem continuar sendo usados. Vale apenas adicionar campos de apresentação, como categoria, nível e ícone.
 
@@ -209,11 +209,8 @@ Uma conquista pode desbloquear um ou mais itens:
 
 ```json
 {
-  "achievementCode": "pattern_seeker",
-  "unlocks": [
-    "badge_pattern_eye",
-    "title_pattern_hunter"
-  ]
+	"achievementCode": "pattern_seeker",
+	"unlocks": ["badge_pattern_eye", "title_pattern_hunter"]
 }
 ```
 
@@ -295,24 +292,24 @@ O campo `criteria` continua armazenando a regra de avaliação.
 
 ```ts
 export const cosmeticItem = pgTable("cosmetic_item", {
-  code: text("code").primaryKey(),
-  kind: text("kind").notNull(),
-  name: text("name").notNull(),
-  description: text("description"),
-  svg: text("svg").notNull(),
-  rarity: text("rarity").default("common").notNull(),
-  unlockCriteria: jsonb("unlock_criteria")
-    .$type<Record<string, unknown>>()
-    .default(sql`'{}'::jsonb`)
-    .notNull(),
-  metadata: jsonb("metadata")
-    .$type<Record<string, unknown>>()
-    .default(sql`'{}'::jsonb`)
-    .notNull(),
-  enabled: boolean("enabled").default(true).notNull(),
-  createdAt: timestamp("created_at", { withTimezone: true })
-    .defaultNow()
-    .notNull(),
+	code: text("code").primaryKey(),
+	kind: text("kind").notNull(),
+	name: text("name").notNull(),
+	description: text("description"),
+	svg: text("svg").notNull(),
+	rarity: text("rarity").default("common").notNull(),
+	unlockCriteria: jsonb("unlock_criteria")
+		.$type<Record<string, unknown>>()
+		.default(sql`'{}'::jsonb`)
+		.notNull(),
+	metadata: jsonb("metadata")
+		.$type<Record<string, unknown>>()
+		.default(sql`'{}'::jsonb`)
+		.notNull(),
+	enabled: boolean("enabled").default(true).notNull(),
+	createdAt: timestamp("created_at", { withTimezone: true })
+		.defaultNow()
+		.notNull(),
 });
 ```
 
@@ -322,16 +319,16 @@ export const cosmeticItem = pgTable("cosmetic_item", {
 
 ```ts
 export const userCosmeticItem = pgTable("user_cosmetic_item", {
-  userId: text("user_id").notNull(),
-  itemCode: text("item_code").notNull(),
-  source: text("source").notNull(),
-  metadata: jsonb("metadata")
-    .$type<Record<string, unknown>>()
-    .default(sql`'{}'::jsonb`)
-    .notNull(),
-  unlockedAt: timestamp("unlocked_at", { withTimezone: true })
-    .defaultNow()
-    .notNull(),
+	userId: text("user_id").notNull(),
+	itemCode: text("item_code").notNull(),
+	source: text("source").notNull(),
+	metadata: jsonb("metadata")
+		.$type<Record<string, unknown>>()
+		.default(sql`'{}'::jsonb`)
+		.notNull(),
+	unlockedAt: timestamp("unlocked_at", { withTimezone: true })
+		.defaultNow()
+		.notNull(),
 });
 ```
 
@@ -354,14 +351,14 @@ Os SVGs ficam no catálogo. O perfil não deve duplicar o conteúdo visual.
 
 ```ts
 export const rewardTransaction = pgTable("reward_transaction", {
-  id: uuid("id").defaultRandom().primaryKey(),
-  userId: text("user_id").notNull(),
-  amount: integer("amount").notNull(),
-  reason: text("reason").notNull(),
-  referenceId: text("reference_id"),
-  createdAt: timestamp("created_at", { withTimezone: true })
-    .defaultNow()
-    .notNull(),
+	id: uuid("id").defaultRandom().primaryKey(),
+	userId: text("user_id").notNull(),
+	amount: integer("amount").notNull(),
+	reason: text("reason").notNull(),
+	referenceId: text("reference_id"),
+	createdAt: timestamp("created_at", { withTimezone: true })
+		.defaultNow()
+		.notNull(),
 });
 ```
 
