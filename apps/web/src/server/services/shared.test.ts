@@ -1,34 +1,16 @@
 /// <reference types="bun" />
 import { describe, expect, it } from "bun:test";
 
-import { generateExercise } from "@gauss/generators";
+import { GENERATOR_IDS, generateExercise } from "@gauss/generators";
 
-import {
-	nextStreak,
-	readPendingSession,
-	sanitizeParameters,
-	toPublicExercise,
-} from "./shared";
+import { nextStreak, readPendingSession, toPublicExercise } from "./shared";
 
-describe("sanitizeParameters", () => {
-	it("remove chaves sensíveis em todos os níveis", () => {
-		const sanitized = sanitizeParameters({
-			valor_exato: 42,
-			seguro: 1,
-			nested: { resposta: "x", safe: 2 },
-			lista: [{ media: 3, ok: 4 }],
-		});
-
-		expect(sanitized).toEqual({
-			seguro: 1,
-			nested: { safe: 2 },
-			lista: [{ ok: 4 }],
-		});
-	});
-});
+function key(parameters: Record<string, unknown>, name: string): unknown {
+	return parameters[name];
+}
 
 describe("toPublicExercise", () => {
-	it("não expõe gabarito ou explicação", () => {
+	it("não expõe gabarito, explicação ou distratores brutos", () => {
 		const exercise = generateExercise("GER-ARI-001", "basico", {
 			seed: 123,
 			sequenceIndex: 0,
@@ -40,6 +22,66 @@ describe("toPublicExercise", () => {
 		expect(publicExercise).not.toHaveProperty("expected_answer");
 		expect(publicExercise).not.toHaveProperty("explanation");
 		expect(publicExercise).not.toHaveProperty("accepted_answers");
+		expect(publicExercise).not.toHaveProperty("distractors");
+		expect(publicExercise.options).toHaveLength(
+			exercise.distractors.length + 1,
+		);
+	});
+
+	it("remove campos de resposta conhecidos dos parâmetros", () => {
+		const cases: Array<[Parameters<typeof generateExercise>[0], string]> = [
+			["GER-ARI-001", "resultado"],
+			["GER-ARI-002", "diferenca"],
+			["GER-ARI-004", "quociente"],
+			["GER-ARI-004", "resto"],
+			["GER-ARI-005", "partes"],
+			["GER-DEC-001", "valor_posicional"],
+			["GER-RAC-001", "termos"],
+			["GER-CMP-002", "relacao"],
+			["GER-PEN-001", "valor_esquerda"],
+			["GER-PEN-001", "valor_direita"],
+			["GER-PEN-005", "estimativa"],
+			["GER-PEN-005", "valor_exato"],
+			["GER-DES-001", "valor_exato"],
+			["GER-DES-001", "afirmacao_verdadeira"],
+		];
+
+		for (const [generatorId, forbiddenKey] of cases) {
+			const publicExercise = toPublicExercise(
+				generateExercise(generatorId, "basico", {
+					seed: 123,
+					sequenceIndex: 0,
+				}),
+			);
+			expect(
+				key(publicExercise.parameters, forbiddenKey),
+				`${generatorId} não deve expor ${forbiddenKey}`,
+			).toBeUndefined();
+		}
+	});
+
+	it("envia todas as opções, incluindo a correta, de forma determinística", () => {
+		for (const generatorId of GENERATOR_IDS) {
+			const exercise = generateExercise(generatorId, "basico", {
+				seed: 123,
+				sequenceIndex: 0,
+			});
+			const publicExercise = toPublicExercise(exercise);
+			const repeated = toPublicExercise(
+				generateExercise(generatorId, "basico", {
+					seed: 123,
+					sequenceIndex: 0,
+				}),
+			);
+			const optionKeys = publicExercise.options.map((option) =>
+				JSON.stringify(option),
+			);
+
+			expect(optionKeys).toContain(JSON.stringify(exercise.expected_answer));
+			expect(optionKeys).toHaveLength(exercise.distractors.length + 1);
+			expect(new Set(optionKeys).size).toBe(optionKeys.length);
+			expect(repeated.options).toEqual(publicExercise.options);
+		}
 	});
 });
 

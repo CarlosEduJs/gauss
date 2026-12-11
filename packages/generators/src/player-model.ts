@@ -155,6 +155,10 @@ export function evaluateAndUpdatePlayer(
 	const nextAvgTime =
 		current.attempts === 0 ? timeMs : current.avgTimeMs * 0.7 + timeMs * 0.3;
 
+	const weakPerformance = estimationEval
+		? estimationEval.accuracy < 0.7
+		: performance < 0.85;
+
 	let nextStreak = current.streak;
 	let nextReviewInterval = current.reviewInterval;
 	let nextRoundsUntilReview = current.roundsUntilReview;
@@ -165,7 +169,7 @@ export function evaluateAndUpdatePlayer(
 		nextReviewInterval = 1;
 		nextRoundsUntilReview = 2;
 		nextWeakSpot = true;
-	} else if (performance < 0.85) {
+	} else if (weakPerformance) {
 		nextStreak += 1;
 		nextReviewInterval = Math.max(1, current.reviewInterval);
 		nextRoundsUntilReview = 3;
@@ -236,7 +240,7 @@ export function evaluateAndUpdatePlayer(
 		previousRating: current.rating,
 		newRating,
 		points,
-		showExplanation: !correct || performance < 0.85,
+		showExplanation: !correct || weakPerformance,
 		model: {
 			playerId: model.playerId,
 			skills: nextSkills,

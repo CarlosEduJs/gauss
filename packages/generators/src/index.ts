@@ -56,6 +56,7 @@ export * from "./ids";
 export * from "./levels";
 export * from "./numbers";
 export * from "./player-model";
+export * from "./public-view";
 export * from "./registry";
 export * from "./rng";
 export * from "./schema";

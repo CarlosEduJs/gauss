@@ -80,11 +80,11 @@ const PROFILES: Record<Level, Profile> = {
 	superior: {
 		minParcelas: 3,
 		maxParcelas: 5,
-		maxParcela: 9999,
-		maxDigitos: 4,
+		maxParcela: 999,
+		maxDigitos: 3,
 		maxReagrupamentos: 4,
-		maxResultado: 49995,
-		proximidades: ["dezena", "centena", "milhar"],
+		maxResultado: 4995,
+		proximidades: ["dezena", "centena"],
 		distribuicoes: ["uniforme", "balanceada", "assimetrica"],
 	},
 };

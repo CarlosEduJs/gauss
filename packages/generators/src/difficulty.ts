@@ -1,4 +1,4 @@
-import type { Level } from "./levels";
+import { LEVEL_INDEX, type Level } from "./levels";
 import type {
 	Difficulty,
 	DifficultyDimension,
@@ -38,13 +38,15 @@ export function magnitudeScore(value: number): DifficultyDimension {
 }
 
 export function computeDifficultyScore(
+	level: Level,
 	dimensions: DifficultyDimensions,
 ): number {
-	let total = 0;
+	let weighted = 0;
 	for (const key of Object.keys(WEIGHTS) as (keyof DifficultyDimensions)[]) {
-		total += WEIGHTS[key] * dimensions[key];
+		weighted += WEIGHTS[key] * dimensions[key];
 	}
-	return Math.min(5, Math.max(1, Math.round(total)));
+	const adjustment = Math.min(0.4, Math.max(-0.4, (weighted - 3) * 0.2));
+	return Math.min(5, Math.max(1, Math.round(LEVEL_INDEX[level] + adjustment)));
 }
 
 export function createDifficulty(
@@ -54,6 +56,6 @@ export function createDifficulty(
 	return {
 		level,
 		dimensions,
-		score: computeDifficultyScore(dimensions),
+		score: computeDifficultyScore(level, dimensions),
 	};
 }

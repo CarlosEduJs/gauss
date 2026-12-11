@@ -59,8 +59,8 @@ const PROFILES: Record<Level, Profile> = {
 		tipos: ["+", "−", "×", "÷"],
 	},
 	superior: {
-		maxIntermediario: 10000,
-		maxResultado: 10000,
+		maxIntermediario: 5000,
+		maxResultado: 5000,
 		prioridade: true,
 		agrupamento: "um_nivel",
 		tipos: ["+", "−", "×", "÷"],

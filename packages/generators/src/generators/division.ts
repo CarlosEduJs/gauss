@@ -65,10 +65,10 @@ const PROFILES: Record<Level, Profile> = {
 		estruturas: ["simplificavel"],
 	},
 	superior: {
-		maxDividendo: 100000,
-		maxDivisor: 999,
+		maxDividendo: 10000,
+		maxDivisor: 100,
 		minDivisor: 2,
-		maxQuociente: 5000,
+		maxQuociente: 500,
 		exato: true,
 		maxResto: 9,
 		estruturas: ["simplificavel", "decomponivel"],
@@ -133,12 +133,13 @@ function buildDivision(context: GenerationContext): ExerciseInstance | null {
 	}
 
 	const exact = remainder === 0;
+	const levelBoost = level === "superior" ? 1 : 0;
 	const dimensions: DifficultyDimensions = {
 		magnitude: magnitudeScore(dividend),
-		estrutura: clampDimension(STRUCTURE_SCORE[structure]),
+		estrutura: clampDimension(STRUCTURE_SCORE[structure] + levelBoost),
 		etapas: clampDimension(divisor >= 10 ? 3 : 2),
 		reagrupamento: 1,
-		familiaridade: clampDimension(STRUCTURE_SCORE[structure]),
+		familiaridade: clampDimension(STRUCTURE_SCORE[structure] + levelBoost),
 		flexibilidade: clampDimension(structure === "simplificavel" ? 4 : 2),
 		dependencias: level === "superior" ? 3 : 2,
 	};

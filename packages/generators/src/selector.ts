@@ -143,11 +143,14 @@ export function selectNextExercise(
 			state.attempts > 0 && state.weakSpot && state.roundsUntilReview <= 0,
 	);
 
-	let bucket: SelectionBucket;
+	const reviewChance = urgentWeak ? 0.35 : 0.2;
+	const challengeChance = 0.1;
 	const roll = rng.next();
-	if (urgentWeak || roll < 0.2) {
+
+	let bucket: SelectionBucket;
+	if (roll < reviewChance) {
 		bucket = "revisao";
-	} else if (roll < 0.3) {
+	} else if (roll < reviewChance + challengeChance) {
 		bucket = "desafio";
 	} else {
 		bucket = "atual";
@@ -171,7 +174,8 @@ export function selectNextExercise(
 	}
 
 	const allowed = allowedLevelsForSkill(model.skills, selectedState.skillId);
-	let targetScore = selectedState.rating - 0.7;
+	const currentDiscount = selectedState.rating >= 4.5 ? 0.2 : 0.7;
+	let targetScore = selectedState.rating - currentDiscount;
 	if (bucket === "revisao") {
 		targetScore = selectedState.rating - 0.5;
 	} else if (bucket === "desafio") {
@@ -237,7 +241,6 @@ export function generateSharedSequenceExercise(
 	seedBase: number,
 	mode: SharedMode,
 	sequenceIndex: number,
-	recentKeys: readonly string[] = [],
 ): ExerciseInstance {
 	const rng = new Rng(deriveSeed(seedBase, mode.toUpperCase(), sequenceIndex));
 	const generatorId = rng.pick(GENERATOR_IDS);
@@ -254,6 +257,5 @@ export function generateSharedSequenceExercise(
 	return generateExercise(generatorId, level, {
 		seed: seedBase,
 		sequenceIndex,
-		recentKeys,
 	});
 }

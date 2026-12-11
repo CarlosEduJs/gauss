@@ -1,22 +1,10 @@
 import {
+	buildPublicExerciseView,
 	createPlayerModel,
 	type ExerciseInstance,
 	type PlayerModel,
 	type SkillState,
 } from "@gauss/generators";
-
-const SENSITIVE_PARAMETER_KEYS = new Set([
-	"valor_exato",
-	"resposta",
-	"resultado",
-	"solucao_exemplo",
-	"relacao",
-	"estimativa",
-	"afirmacao_verdadeira",
-	"media",
-	"base_resultado",
-	"termos",
-]);
 
 export interface PublicExercise {
 	exercise_id: string;
@@ -27,7 +15,7 @@ export interface PublicExercise {
 	statement: string;
 	answer_type: string;
 	parameters: Record<string, unknown>;
-	distractors: unknown[];
+	options: unknown[];
 	sequence_index: number;
 }
 
@@ -41,30 +29,8 @@ export interface PendingSession {
 	track?: TrackContext;
 }
 
-function sanitizeValue(value: unknown): unknown {
-	if (Array.isArray(value)) {
-		return value.map(sanitizeValue);
-	}
-	if (value && typeof value === "object") {
-		const result: Record<string, unknown> = {};
-		for (const [key, inner] of Object.entries(value)) {
-			if (SENSITIVE_PARAMETER_KEYS.has(key)) {
-				continue;
-			}
-			result[key] = sanitizeValue(inner);
-		}
-		return result;
-	}
-	return value;
-}
-
-export function sanitizeParameters(
-	parameters: Record<string, unknown>,
-): Record<string, unknown> {
-	return sanitizeValue(parameters) as Record<string, unknown>;
-}
-
 export function toPublicExercise(exercise: ExerciseInstance): PublicExercise {
+	const view = buildPublicExerciseView(exercise);
 	return {
 		exercise_id: exercise.exercise_id,
 		generator_id: exercise.generator_id,
@@ -73,8 +39,8 @@ export function toPublicExercise(exercise: ExerciseInstance): PublicExercise {
 		level: exercise.level,
 		statement: exercise.statement,
 		answer_type: exercise.answer_type,
-		parameters: sanitizeParameters(exercise.parameters),
-		distractors: exercise.distractors.map(sanitizeValue),
+		parameters: view.parameters,
+		options: view.options,
 		sequence_index: exercise.metadata.sequence_index,
 	};
 }

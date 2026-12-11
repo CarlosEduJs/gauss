@@ -63,9 +63,9 @@ const PROFILES: Record<Level, Profile> = {
 	},
 	superior: {
 		numFatores: [3, 3],
-		maxFator: 9999,
-		maxDigitos: 4,
-		maxProduto: 1000000,
+		maxFator: 999,
+		maxDigitos: 3,
+		maxProduto: 100000,
 		estruturas: ["decomponivel", "proximo_de_100", "compensavel"],
 		maxEtapas: 4,
 	},

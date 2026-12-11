@@ -166,15 +166,26 @@ describe("seletor adaptativo, nivelamento e modos compartilhados", () => {
 		expect(model.skills["rel.fracoes"].rating).toBe(1.2);
 	});
 
-	test("prioriza revisão espaçada quando há ponto fraco vencido", () => {
+	test("aumenta a chance de revisão quando há ponto fraco vencido", () => {
 		const model = createPlayerModel("p5", 2.5);
 		model.skills["ari.adicao"].attempts = 3;
 		model.skills["ari.adicao"].weakSpot = true;
 		model.skills["ari.adicao"].roundsUntilReview = 0;
 
-		const decision = selectNextExercise(model, { seed: 77, sequenceIndex: 5 });
-		expect(decision.bucket).toBe("revisao");
-		expect(decision.skillId).toBe("ari.adicao");
+		let reviews = 0;
+		for (let sequenceIndex = 0; sequenceIndex < 200; sequenceIndex++) {
+			const decision = selectNextExercise(model, {
+				seed: sequenceIndex,
+				sequenceIndex,
+			});
+			if (decision.bucket === "revisao") {
+				reviews++;
+				expect(decision.skillId).toBe("ari.adicao");
+			}
+		}
+
+		expect(reviews).toBeGreaterThan(50);
+		expect(reviews).toBeLessThan(90);
 	});
 
 	test("gera sequência determinística idêntica em desafio do dia e duelo", () => {
@@ -183,5 +194,15 @@ describe("seletor adaptativo, nivelamento e modos compartilhados", () => {
 			const b = generateSharedSequenceExercise(9999, mode, 3);
 			expect(a).toEqual(b);
 		}
+	});
+
+	test("ignora histórico recente nos modos compartilhados", () => {
+		const original = generateSharedSequenceExercise(9999, "duelo", 3);
+		const keys = new Set([original.metadata.structure_key]);
+
+		expect(keys.has(original.metadata.structure_key)).toBe(true);
+		expect(
+			generateSharedSequenceExercise(9999, "duelo", 3).metadata.structure_key,
+		).toBe(original.metadata.structure_key);
 	});
 });

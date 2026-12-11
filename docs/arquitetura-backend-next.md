@@ -121,7 +121,7 @@ apps/web/src/
 2. **Sortear próximo exercício (`getNextExerciseForSession`):**
    - Lê `getSkillStatesForSelection` + `getRecentStructureKeys(20)` de `@gauss/db`.
    - Reconstrói `PlayerModel` em memória e chama `selectNextExercise(model, { seed: session.seed, sequenceIndex: session.totalCount, focusArea })`.
-   - Devolve ao cliente apenas os campos públicos do exercício (`exercise_id`, `generator_id`, `skill_id`, `challenge_type`, `level`, `statement`, `answer_type`, `distractors`/`parameters` seguros sem `solucao_exemplo`/`valor_exato`, `sequence_index`).
+   - Devolve ao cliente apenas os campos públicos do exercício (`exercise_id`, `generator_id`, `skill_id`, `challenge_type`, `level`, `statement`, `answer_type`, `parameters` filtrados por uma whitelist por gerador e `options` já embaralhadas com a resposta correta, sem `expected_answer`, `explanation`, `accepted_answers` ou distratores separados).
 3. **Submeter resposta (`submitExerciseAnswer`):**
    - O servidor re-gera o exercício exatamente com `(session.seed, generatorId, level, sequenceIndex, recentKeys)` **ou** lê o snapshot pendente da sessão, garantindo que o gabarito nunca veio do cliente.
    - Chama `evaluateAndUpdatePlayer(model, { exercise, answer, timeMs })` (que já trata `conta_direta`, `estimativa` com proximidade, `quebra_cabeca`, `boolean`, etc.).

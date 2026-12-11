@@ -149,7 +149,7 @@ export function buildSequence(
 		}
 		const start = rng.int(1, Math.min(maxStart, 40));
 		terms = Array.from({ length }, (_, index) => start + index * step);
-		ruleDescription = `soma ${formatNumber(step)} a cada termo`;
+		ruleDescription = `a sequência aumenta ${formatNumber(step)} a cada termo`;
 	} else if (pattern === "subtrativa") {
 		step = rng.int(profile.minStep, profile.maxStep);
 		const minStart = 1 + step * (length - 1);
@@ -158,7 +158,7 @@ export function buildSequence(
 		}
 		const start = rng.int(minStart, profile.maxTerm);
 		terms = Array.from({ length }, (_, index) => start - index * step);
-		ruleDescription = `subtrai ${formatNumber(step)} a cada termo`;
+		ruleDescription = `a sequência diminui ${formatNumber(step)} a cada termo`;
 	} else if (pattern === "multiplicativa") {
 		step = rng.int(profile.minFactor, profile.maxFactor);
 		const factorPow = step ** (length - 1);
@@ -168,7 +168,7 @@ export function buildSequence(
 		}
 		const start = rng.int(1, Math.min(maxStart, 8));
 		terms = Array.from({ length }, (_, index) => start * step ** index);
-		ruleDescription = `multiplica cada termo por ${formatNumber(step)}`;
+		ruleDescription = `a sequência multiplica cada termo por ${formatNumber(step)}`;
 	} else if (pattern === "segunda_ordem") {
 		const initialStep = rng.int(2, 10);
 		const delta = rng.int(profile.minDelta, profile.maxDelta);
@@ -187,7 +187,7 @@ export function buildSequence(
 			const prev = terms[index] as number;
 			terms.push(prev + initialStep + index * delta);
 		}
-		ruleDescription = `as diferenças aumentam de ${formatNumber(delta)} em ${formatNumber(delta)} (começando em +${formatNumber(initialStep)})`;
+		ruleDescription = `as diferenças entre termos consecutivos aumentam de ${formatNumber(delta)} em ${formatNumber(delta)} (começando em +${formatNumber(initialStep)})`;
 		const lastDiff = initialStep + (length - 3) * delta;
 		extraDistractors.push((terms[length - 2] as number) + lastDiff);
 	} else {
@@ -217,9 +217,9 @@ export function buildSequence(
 		});
 		const oddLabel =
 			dirOdd === 1
-				? `soma ${formatNumber(stepOdd)}`
-				: `subtrai ${formatNumber(stepOdd)}`;
-		ruleDescription = `alterna duas regras: soma ${formatNumber(stepEven)} nas posições pares e ${oddLabel} nas posições ímpares`;
+				? `aumenta ${formatNumber(stepOdd)}`
+				: `diminui ${formatNumber(stepOdd)}`;
+		ruleDescription = `a sequência alterna duas regras: aumenta ${formatNumber(stepEven)} nas posições pares e ${oddLabel} nas posições ímpares`;
 		extraDistractors.push(startOdd + dirOdd * stepOdd);
 	}
 
@@ -279,7 +279,7 @@ export function buildSequence(
 			3,
 			1,
 		),
-		explanation: `Observando os termos, a sequência ${ruleDescription}. Aplicando essa regra na posição ausente, obtemos ${formatNumber(result)}.`,
+		explanation: `Observando os termos, ${ruleDescription}. Aplicando essa regra na posição ausente, obtemos ${formatNumber(result)}.`,
 		seed: context.seed,
 		sequenceIndex: context.sequenceIndex,
 		structureKey: `rac:seq:${pattern}:${terms.join(",")}:${gapIndex}`,

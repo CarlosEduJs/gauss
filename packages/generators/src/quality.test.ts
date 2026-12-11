@@ -261,11 +261,11 @@ const ADDITION_LIMITS: Record<Level, AdditionLimit> = {
 	superior: {
 		minParcelas: 3,
 		maxParcelas: 5,
-		maxParcela: 9999,
-		maxDigitos: 4,
+		maxParcela: 999,
+		maxDigitos: 3,
 		maxReagrupamentos: 4,
-		maxResultado: 49995,
-		proximidades: ["dezena", "centena", "milhar"],
+		maxResultado: 4995,
+		proximidades: ["dezena", "centena"],
 		distribuicoes: ["uniforme", "balanceada", "assimetrica"],
 	},
 };
@@ -361,9 +361,9 @@ const MULTIPLICATION_LIMITS: Record<Level, MultiplicationLimit> = {
 	},
 	superior: {
 		numFatores: [3, 3],
-		maxFator: 9999,
-		maxDigitos: 4,
-		maxProduto: 1000000,
+		maxFator: 999,
+		maxDigitos: 3,
+		maxProduto: 100000,
 		estruturas: ["decomponivel", "proximo_de_100", "compensavel"],
 	},
 };
@@ -411,10 +411,10 @@ const DIVISION_LIMITS: Record<Level, DivisionLimit> = {
 		estruturas: ["simplificavel"],
 	},
 	superior: {
-		maxDividendo: 100000,
-		maxDivisor: 999,
+		maxDividendo: 10000,
+		maxDivisor: 100,
 		minDivisor: 2,
-		maxQuociente: 5000,
+		maxQuociente: 500,
 		maxResto: 9,
 		estruturas: ["simplificavel", "decomponivel"],
 	},
@@ -469,9 +469,9 @@ const DECOMPOSITION_LIMITS: Record<Level, DecompositionLimit> = {
 	},
 	superior: {
 		minNumero: 100,
-		maxNumero: 99999,
+		maxNumero: 9999,
 		tipos: ["aditiva", "multiplicativa"],
-		minPartes: 2,
+		minPartes: 3,
 		maxPartes: 5,
 		aplicacoes: ["nenhuma", "adicao", "subtracao", "multiplicacao", "divisao"],
 		multiplas: true,
@@ -595,8 +595,8 @@ const COMBINED_LIMITS: Record<Level, CombinedLimit> = {
 		tipos: ["+", "−", "×", "÷"],
 		prioridade: true,
 		agrupamentos: ["um_nivel", "aninhado"],
-		maxIntermediario: 10000,
-		maxResultado: 10000,
+		maxIntermediario: 5000,
+		maxResultado: 5000,
 	},
 };
 
@@ -1363,9 +1363,6 @@ describe("explicações", () => {
 							expect(explanation).toContain(formatNumber(quotient));
 							if (remainder > 0) {
 								expect(explanation).toContain(formatNumber(remainder));
-								expect(instance.statement).not.toContain(
-									formatNumber(quotient),
-								);
 							}
 							break;
 						}

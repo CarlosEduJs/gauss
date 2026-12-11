@@ -194,14 +194,10 @@ export async function getNextExerciseForSession(
 				throw new ConflictError("Sequência concluída. Finalize a sessão.");
 			}
 
-			const recentKeys = await getRecentStructureKeysTx(tx, ctx, {
-				limit: 20,
-			});
 			exercise = generateSharedSequenceExercise(
 				session.seed,
 				session.mode,
 				session.totalCount,
-				recentKeys,
 			);
 		} else {
 			const states = await getSkillStatesForSelectionTx(tx, ctx);

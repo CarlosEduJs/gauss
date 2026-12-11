@@ -108,8 +108,8 @@ function buildBasicProbability(
 
 	const statement =
 		ctx === "urna"
-			? `Uma urna contém ${formatNumber(possible)} bolas, das quais ${formatNumber(favorable)} são azuis. Sorteando uma bola ao acaso, qual é a probabilidade (em fração irredutível) de ela ser azul?`
-			: `Ao sortear um número inteiro de 1 a ${formatNumber(possible)}, um evento possui ${formatNumber(favorable)} resultados favoráveis. Qual é a probabilidade (em fração irredutível) de ocorrer esse evento?`;
+			? `Uma urna contém ${formatNumber(possible)} bolas, das quais ${formatNumber(favorable)} ${favorable === 1 ? "é azul" : "são azuis"}. Sorteando uma bola ao acaso, qual é a probabilidade (em fração irredutível) de ela ser azul?`
+			: `Ao sortear um número inteiro de 1 a ${formatNumber(possible)}, um evento possui ${formatNumber(favorable)} ${favorable === 1 ? "resultado favorável" : "resultados favoráveis"}. Qual é a probabilidade (em fração irredutível) de ocorrer esse evento?`;
 
 	const simplifyText =
 		divisor > 1
@@ -140,7 +140,7 @@ function buildBasicProbability(
 			"irredutivel",
 			rng,
 		).map(formatFraction),
-		explanation: `Há ${formatNumber(favorable)} casos favoráveis em um total de ${formatNumber(possible)} casos possíveis, formando a fração ${formatNumber(favorable)}/${formatNumber(possible)}.${simplifyText}`,
+		explanation: `Há ${formatNumber(favorable)} ${favorable === 1 ? "caso favorável" : "casos favoráveis"} em um total de ${formatNumber(possible)} ${possible === 1 ? "caso possível" : "casos possíveis"}, formando a fração ${formatNumber(favorable)}/${formatNumber(possible)}.${simplifyText}`,
 		seed: context.seed,
 		sequenceIndex: context.sequenceIndex,
 		structureKey: `est:prob:${ctx}:${favorable}:${possible}`,

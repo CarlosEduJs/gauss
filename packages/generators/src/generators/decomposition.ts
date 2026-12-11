@@ -68,9 +68,9 @@ const PROFILES: Record<Level, Profile> = {
 	},
 	superior: {
 		minNumero: 100,
-		maxNumero: 99999,
+		maxNumero: 9999,
 		tipos: ["aditiva", "multiplicativa"],
-		minPartes: 2,
+		minPartes: 3,
 		maxPartes: 5,
 		aplicacoes: ["nenhuma", "adicao", "subtracao", "multiplicacao", "divisao"],
 		multiplas: true,
@@ -131,9 +131,16 @@ function buildDecomposition(
 ): ExerciseInstance | null {
 	const { rng, level } = context;
 	const profile = PROFILES[level];
-	const type = rng.pick(profile.tipos);
 	const partCount = rng.int(profile.minPartes, profile.maxPartes);
 	const application = rng.pick(profile.aplicacoes);
+	const availableTypes = profile.tipos.filter(
+		(candidate) =>
+			candidate !== "multiplicativa" ||
+			(application !== "adicao" && application !== "subtracao"),
+	);
+	const type = rng.pick(
+		availableTypes.length > 0 ? availableTypes : profile.tipos,
+	);
 
 	let generated: { number: number; parts: number[] } | null = null;
 

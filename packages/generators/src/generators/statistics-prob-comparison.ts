@@ -15,7 +15,6 @@ type ComparisonSymbol = "<" | ">" | "=";
 interface Profile {
 	minPossible: number;
 	maxPossible: number;
-	equalChance: number;
 	maxDifference: number | null;
 }
 
@@ -23,31 +22,26 @@ const PROFILES: Record<Level, Profile> = {
 	inicial: {
 		minPossible: 4,
 		maxPossible: 12,
-		equalChance: 0.25,
 		maxDifference: null,
 	},
 	basico: {
 		minPossible: 5,
 		maxPossible: 20,
-		equalChance: 0.25,
 		maxDifference: null,
 	},
 	intermediario: {
 		minPossible: 6,
 		maxPossible: 35,
-		equalChance: 0.3,
 		maxDifference: 0.25,
 	},
 	avancado: {
 		minPossible: 8,
 		maxPossible: 60,
-		equalChance: 0.3,
 		maxDifference: 0.15,
 	},
 	superior: {
 		minPossible: 10,
 		maxPossible: 100,
-		equalChance: 0.3,
 		maxDifference: 0.08,
 	},
 };
@@ -74,7 +68,8 @@ function buildProbComparison(
 ): ExerciseInstance | null {
 	const { rng, level } = context;
 	const profile = PROFILES[level];
-	const wantEqual = rng.chance(profile.equalChance);
+	const targetRelation = rng.pick(["<", ">", "="] as const);
+	const wantEqual = targetRelation === "=";
 
 	let favA = 0;
 	let posA = 0;
@@ -127,6 +122,9 @@ function buildProbComparison(
 	const prodB = favB * posA;
 	const relation: ComparisonSymbol =
 		prodA === prodB ? "=" : prodA < prodB ? "<" : ">";
+	if (relation !== targetRelation) {
+		return null;
+	}
 	const distractors = (["<", ">", "="] as const).filter(
 		(sym) => sym !== relation,
 	);

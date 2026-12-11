@@ -141,6 +141,8 @@ function buildSubtraction(context: GenerationContext): ExerciseInstance | null {
 		compensation,
 	);
 
+	const place = 10 ** Math.floor(Math.log10(Math.max(1, difference)));
+
 	return makeExercise({
 		generatorId: "GER-ARI-002",
 		skillId: "ari.subtracao",
@@ -161,16 +163,24 @@ function buildSubtraction(context: GenerationContext): ExerciseInstance | null {
 		statement: `Quanto é ${formatNumber(minuendo)} − ${formatNumber(subtraendo)}?`,
 		answerType: "integer",
 		expectedAnswer: difference,
-		distractors: numericDistractors(
-			difference,
-			rng,
-			[1, -1, 10, -10, 2, -2, 9],
-		),
+		distractors: numericDistractors(difference, rng, [
+			1,
+			-1,
+			2,
+			-2,
+			place,
+			-place,
+			subtraendo,
+		]),
 		explanation,
 		seed: context.seed,
 		sequenceIndex: context.sequenceIndex,
 		structureKey: `subtracao:${minuendo}-${subtraendo}`,
 	});
+}
+
+function signed(value: number): string {
+	return `${value >= 0 ? "+" : "−"} ${formatNumber(Math.abs(value))}`;
 }
 
 function buildExplanation(
@@ -183,11 +193,11 @@ function buildExplanation(
 		if (compensation.target === "subtraendo") {
 			const delta = compensation.base - compensation.value;
 			const partial = minuendo - compensation.base;
-			return `Compense ${formatNumber(subtraendo)} para ${formatNumber(compensation.base)}: ${formatNumber(minuendo)} − ${formatNumber(compensation.base)} + ${formatNumber(delta)} = ${formatNumber(partial)} + ${formatNumber(delta)} = ${formatNumber(difference)}.`;
+			return `Compense ${formatNumber(subtraendo)} para ${formatNumber(compensation.base)}: ${formatNumber(minuendo)} − ${formatNumber(compensation.base)} ${signed(delta)} = ${formatNumber(partial)} ${signed(delta)} = ${formatNumber(difference)}.`;
 		}
 		const delta = compensation.value - compensation.base;
 		const partial = compensation.base - subtraendo;
-		return `Compense ${formatNumber(minuendo)} para ${formatNumber(compensation.base)}: ${formatNumber(compensation.base)} − ${formatNumber(subtraendo)} + ${formatNumber(delta)} = ${formatNumber(partial)} + ${formatNumber(delta)} = ${formatNumber(difference)}.`;
+		return `Compense ${formatNumber(minuendo)} para ${formatNumber(compensation.base)}: ${formatNumber(compensation.base)} − ${formatNumber(subtraendo)} ${signed(delta)} = ${formatNumber(partial)} ${signed(delta)} = ${formatNumber(difference)}.`;
 	}
 
 	if (subtraendo >= 10) {

@@ -349,7 +349,7 @@ function buildComparison(context: GenerationContext): ExerciseInstance | null {
 			max_casas_decimais: profile.maxScale,
 		},
 		dimensions: dimensionsFor(level, criterion, candidates),
-		statement: `Qual é o ${target} decimal: ${displayed.map(formatDecimal).join(", ")}?`,
+		statement: `Qual é o ${target} decimal: ${displayed.map(formatDecimal).join("; ")}?`,
 		answerType: "decimal",
 		expectedAnswer: decimalNumber(answer),
 		acceptedAnswers: [],
