@@ -3,18 +3,23 @@ import "server-only";
 import type { DbContext, Transaction } from "@gauss/db";
 import {
 	awardAchievementTx,
+	cosmeticItem,
 	countCompletedTracksTx,
 	countCorrectAttemptsByChallengeTypeTx,
 	countDailyChallengesCompletedTx,
 	countDuelWinsTx,
 	getBestEstimationAccuracyTx,
 	getSkillStatesForSelectionTx,
+	grantCosmeticItemTx,
 	listAchievementCatalogTx,
 	listEarnedAchievementCodesTx,
+	recordRewardTransactionTx,
 	withDbContext,
 } from "@gauss/db";
 import { SKILLS_BY_AREA, type SkillArea } from "@gauss/generators";
+import { and, eq, sql } from "drizzle-orm";
 import { db } from "../db";
+import { computeAchievementSparks } from "./gamification-rules";
 
 export interface AchievementEvaluationContext {
 	placementCompletedAt: Date | null;
@@ -115,6 +120,77 @@ export async function checkAndAwardAchievementsTx(
 	}
 
 	return unlocked;
+}
+
+export async function awardAchievementsAndCosmeticsTx(
+	tx: Transaction,
+	ctx: DbContext,
+	context: AchievementEvaluationContext,
+): Promise<{
+	unlockedAchievements: string[];
+	unlockedItems: string[];
+	sparksGained: number;
+}> {
+	const catalog = await listAchievementCatalogTx(tx);
+	const catalogByCode = new Map(catalog.map((item) => [item.code, item]));
+	const unlockedAchievements = await checkAndAwardAchievementsTx(
+		tx,
+		ctx,
+		context,
+	);
+
+	if (unlockedAchievements.length === 0) {
+		return {
+			unlockedAchievements: [],
+			unlockedItems: [],
+			sparksGained: 0,
+		};
+	}
+
+	const unlockedItems: string[] = [];
+	let sparksGained = 0;
+
+	for (const code of unlockedAchievements) {
+		const ach = catalogByCode.get(code);
+		const sparks = computeAchievementSparks(ach?.rarity ?? "common");
+		const recorded = await recordRewardTransactionTx(tx, ctx, {
+			currency: "sparks",
+			amount: sparks,
+			reason: "achievement",
+			referenceId: code,
+			metadata: { achievementCode: code },
+		});
+		if (recorded) {
+			sparksGained += sparks;
+		}
+
+		const linkedItems = await tx
+			.select({ code: cosmeticItem.code })
+			.from(cosmeticItem)
+			.where(
+				and(
+					eq(cosmeticItem.enabled, true),
+					sql`${cosmeticItem.unlockCriteria}->>'achievementCode' = ${code}`,
+				),
+			);
+
+		for (const item of linkedItems) {
+			const granted = await grantCosmeticItemTx(tx, ctx, {
+				itemCode: item.code,
+				source: "achievement",
+				metadata: { achievementCode: code },
+			});
+			if (granted) {
+				unlockedItems.push(item.code);
+			}
+		}
+	}
+
+	return {
+		unlockedAchievements,
+		unlockedItems,
+		sparksGained,
+	};
 }
 
 export async function listAchievements(ctx: DbContext) {

@@ -16,6 +16,7 @@ import {
 	incrementGameSessionProgressTx,
 	playerProfile,
 	recordAttemptTx,
+	recordRewardTransactionTx,
 	setPendingExerciseTx,
 	updateGeneratorStatTx,
 	upsertSkillStateTx,
@@ -44,8 +45,14 @@ import {
 	NotFoundError,
 	ValidationError,
 } from "../errors";
-import { checkAndAwardAchievementsTx } from "./achievements";
+import { awardAchievementsAndCosmeticsTx } from "./achievements";
 import { recordDailyChallengeResultTx } from "./daily-challenge";
+import {
+	computeExerciseXp,
+	recalculatePatentTx,
+	SPARKS_RULES,
+	XP_RULES,
+} from "./gamification";
 import { ensurePlayerInitialized } from "./onboarding";
 import {
 	buildPlayerModel,
@@ -276,6 +283,14 @@ export async function submitExerciseAnswer(
 
 		const exercise = pending.exercise;
 		const states = await getSkillStatesForSelectionTx(tx, ctx);
+		const previousSkillState = states.find(
+			(s) => s.skillId === exercise.skill_id,
+		);
+		const wasWeakSpot = previousSkillState?.weakSpot ?? false;
+		const isReview =
+			(previousSkillState?.roundsUntilReview ?? 1) === 0 || wasWeakSpot;
+		const isAboveLevel =
+			exercise.difficulty.score > (previousSkillState?.rating ?? 1.5) + 0.5;
 		const recentKeys = await getRecentStructureKeysTx(tx, ctx, { limit: 20 });
 		const model = buildPlayerModel(
 			ctx.userId ?? "",
@@ -368,6 +383,7 @@ export async function submitExerciseAnswer(
 		const [profileRow] = await tx
 			.select({
 				totalPoints: playerProfile.totalPoints,
+				patent: playerProfile.patent,
 				currentStreakDays: playerProfile.currentStreakDays,
 				longestStreakDays: playerProfile.longestStreakDays,
 				lastPlayedOn: playerProfile.lastPlayedOn,
@@ -400,22 +416,77 @@ export async function submitExerciseAnswer(
 			})
 			.where(eq(playerProfile.userId, ctx.userId ?? ""));
 
-		const unlockedAchievements = await checkAndAwardAchievementsTx(tx, ctx, {
+		const nextSkillState = result.model.skills[exercise.skill_id];
+		const weakSpotRecovered = wasWeakSpot && !nextSkillState.weakSpot;
+		const exerciseXp = computeExerciseXp({
+			correct: result.correct,
+			isReview,
+			isAboveLevel,
+		});
+		const recoveryXp = weakSpotRecovered ? XP_RULES.weakSpotRecovered : 0;
+		const totalExerciseXp = exerciseXp + recoveryXp;
+		let xpGained = 0;
+		let sparksGained = 0;
+
+		if (totalExerciseXp > 0) {
+			const recorded = await recordRewardTransactionTx(tx, ctx, {
+				currency: "xp",
+				amount: totalExerciseXp,
+				reason: weakSpotRecovered ? "weak_spot_recovered" : "exercise_correct",
+				referenceId: `attempt:${session.id}:${exercise.exercise_id}`,
+				metadata: {
+					skillId: exercise.skill_id,
+					exerciseXp,
+					recoveryXp,
+				},
+			});
+			if (recorded) {
+				xpGained += totalExerciseXp;
+			}
+		}
+
+		if (weakSpotRecovered) {
+			const recorded = await recordRewardTransactionTx(tx, ctx, {
+				currency: "sparks",
+				amount: SPARKS_RULES.weakSpotRecovered,
+				reason: "weak_spot_recovered",
+				referenceId: `recovery:${session.id}:${exercise.exercise_id}`,
+				metadata: { skillId: exercise.skill_id },
+			});
+			if (recorded) {
+				sparksGained += SPARKS_RULES.weakSpotRecovered;
+			}
+		}
+
+		const patentResult = await recalculatePatentTx(tx, ctx, profileRow.patent);
+
+		const achievementResult = await awardAchievementsAndCosmeticsTx(tx, ctx, {
 			placementCompletedAt: profileRow.placementCompletedAt,
 			currentStreakDays: streak.currentStreakDays,
 			league: profileRow.league,
 		});
+		sparksGained += achievementResult.sparksGained;
+
+		const unlockedItems = [
+			...(patentResult.unlockedRankItem ? [patentResult.unlockedRankItem] : []),
+			...achievementResult.unlockedItems,
+		];
 
 		return {
 			correct: result.correct,
 			accuracy: estimation?.accuracy ?? result.performance,
 			points: result.points,
+			xpGained,
+			sparksGained,
+			weakSpotRecovered,
+			newPatent: patentResult.promoted ? patentResult.patent : null,
 			explanation: exercise.explanation,
 			expectedAnswer: exercise.expected_answer,
 			newRating: result.newRating,
 			sessionScore: updatedSession.score,
 			sessionTotalCount: updatedSession.totalCount,
-			unlockedAchievements,
+			unlockedItems,
+			unlockedAchievements: achievementResult.unlockedAchievements,
 		};
 	});
 }
@@ -461,6 +532,41 @@ export async function finishTrainingSession(
 			});
 		}
 
+		let xpGained = 0;
+		let sparksGained = 0;
+
+		const practiceRecorded = await recordRewardTransactionTx(tx, ctx, {
+			currency: "xp",
+			amount: XP_RULES.practiceComplete,
+			reason: "practice_complete",
+			referenceId: `session:${session.id}`,
+			metadata: { mode: session.mode },
+		});
+		if (practiceRecorded) {
+			xpGained += XP_RULES.practiceComplete;
+		}
+
+		if (dailyResultRecorded) {
+			const dailyXpRecorded = await recordRewardTransactionTx(tx, ctx, {
+				currency: "xp",
+				amount: XP_RULES.dailyChallenge,
+				reason: "daily_challenge",
+				referenceId: `daily:${session.id}`,
+			});
+			if (dailyXpRecorded) {
+				xpGained += XP_RULES.dailyChallenge;
+			}
+			const dailySparksRecorded = await recordRewardTransactionTx(tx, ctx, {
+				currency: "sparks",
+				amount: SPARKS_RULES.dailyChallenge,
+				reason: "daily_challenge",
+				referenceId: `daily:${session.id}`,
+			});
+			if (dailySparksRecorded) {
+				sparksGained += SPARKS_RULES.dailyChallenge;
+			}
+		}
+
 		const [profileRow] = await tx
 			.select({
 				currentStreakDays: playerProfile.currentStreakDays,
@@ -471,19 +577,24 @@ export async function finishTrainingSession(
 			.where(eq(playerProfile.userId, ctx.userId ?? ""))
 			.limit(1);
 
-		const unlockedAchievements = profileRow
-			? await checkAndAwardAchievementsTx(tx, ctx, {
+		const achievementResult = profileRow
+			? await awardAchievementsAndCosmeticsTx(tx, ctx, {
 					placementCompletedAt: profileRow.placementCompletedAt,
 					currentStreakDays: profileRow.currentStreakDays,
 					league: profileRow.league,
 				})
-			: [];
+			: { unlockedAchievements: [], unlockedItems: [], sparksGained: 0 };
+
+		sparksGained += achievementResult.sparksGained;
 
 		return {
 			...finishedSession,
 			dailyResultRecorded,
 			duelFinalized,
-			unlockedAchievements,
+			xpGained,
+			sparksGained,
+			unlockedItems: achievementResult.unlockedItems,
+			unlockedAchievements: achievementResult.unlockedAchievements,
 		};
 	});
 }

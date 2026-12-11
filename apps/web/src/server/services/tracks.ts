@@ -15,6 +15,7 @@ import {
 	listUserTrackProgress,
 	type OffsetPageInput,
 	playerProfile,
+	recordRewardTransactionTx,
 	setPendingExerciseTx,
 	upsertUserTrackProgressTx,
 	withDbContext,
@@ -28,7 +29,8 @@ import {
 	NotFoundError,
 	ValidationError,
 } from "../errors";
-import { checkAndAwardAchievementsTx } from "./achievements";
+import { awardAchievementsAndCosmeticsTx } from "./achievements";
+import { SPARKS_RULES, XP_RULES } from "./gamification";
 import { ensurePlayerInitialized } from "./onboarding";
 import { randomSeed, readPendingSession } from "./shared";
 
@@ -156,10 +158,14 @@ export async function completeTrackStep(
 
 		let nextStepIndex = currentStepIndex;
 		let completedAt: Date | null = progress?.completedAt ?? null;
+		let justCompletedTrack = false;
 
 		if (passed) {
 			nextStepIndex = Math.max(currentStepIndex, step.stepIndex + 1);
-			completedAt = nextStepIndex >= track.stepCount ? new Date() : completedAt;
+			const nextCompletedAt =
+				nextStepIndex >= track.stepCount ? new Date() : completedAt;
+			justCompletedTrack = !completedAt && nextCompletedAt !== null;
+			completedAt = nextCompletedAt;
 			await upsertUserTrackProgressTx(tx, ctx, {
 				trackId: track.id,
 				currentStepIndex: nextStepIndex,
@@ -168,6 +174,31 @@ export async function completeTrackStep(
 		}
 
 		await finishGameSessionTx(tx, ctx, { sessionId: session.id });
+
+		let xpGained = 0;
+		let sparksGained = 0;
+		if (justCompletedTrack) {
+			const xpRecorded = await recordRewardTransactionTx(tx, ctx, {
+				currency: "xp",
+				amount: XP_RULES.trackComplete,
+				reason: "track_complete",
+				referenceId: `track:${track.id}`,
+				metadata: { trackId: track.id, slug: track.slug },
+			});
+			if (xpRecorded) {
+				xpGained += XP_RULES.trackComplete;
+			}
+			const sparksRecorded = await recordRewardTransactionTx(tx, ctx, {
+				currency: "sparks",
+				amount: SPARKS_RULES.trackComplete,
+				reason: "track_complete",
+				referenceId: `track:${track.id}`,
+				metadata: { trackId: track.id, slug: track.slug },
+			});
+			if (sparksRecorded) {
+				sparksGained += SPARKS_RULES.trackComplete;
+			}
+		}
 
 		const [profileRow] = await tx
 			.select({
@@ -183,18 +214,22 @@ export async function completeTrackStep(
 			throw new NotFoundError("Perfil não encontrado.");
 		}
 
-		const unlockedAchievements = await checkAndAwardAchievementsTx(tx, ctx, {
+		const achievementResult = await awardAchievementsAndCosmeticsTx(tx, ctx, {
 			placementCompletedAt: profileRow.placementCompletedAt,
 			currentStreakDays: profileRow.currentStreakDays,
 			league: profileRow.league,
 		});
+		sparksGained += achievementResult.sparksGained;
 
 		return {
 			passed,
 			accuracy,
 			currentStepIndex: nextStepIndex,
 			completedAt,
-			unlockedAchievements,
+			xpGained,
+			sparksGained,
+			unlockedItems: achievementResult.unlockedItems,
+			unlockedAchievements: achievementResult.unlockedAchievements,
 		};
 	});
 }
