@@ -1,7 +1,15 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
+import { passkey } from "@better-auth/passkey";
 import type { Database } from "@gauss/db";
 import * as schema from "@gauss/db/schema/auth";
 import { type BetterAuthPlugin, betterAuth } from "better-auth";
+import { anonymous, twoFactor } from "better-auth/plugins";
+
+export const ANONYMOUS_EMAIL_DOMAIN = "anonymous.gauss.invalid";
+
+export function isPlaceholderEmail(email: string): boolean {
+	return email.toLowerCase().endsWith(`@${ANONYMOUS_EMAIL_DOMAIN}`);
+}
 
 export type AuthConfig = {
 	BETTER_AUTH_URL: string;
@@ -31,6 +39,12 @@ export function createAuth(
 		emailAndPassword: { enabled: true },
 		secret: env.BETTER_AUTH_SECRET,
 		baseURL: env.BETTER_AUTH_URL,
+		session: {
+			expiresIn: 60 * 60 * 24 * 7,
+			updateAge: 60 * 60 * 24,
+			freshAge: 60 * 60,
+			cookieCache: { enabled: false },
+		},
 		user: {
 			additionalFields: {
 				role: {
@@ -44,6 +58,43 @@ export function createAuth(
 					required: false,
 					input: false,
 				},
+				emailIsPlaceholder: {
+					type: "boolean",
+					required: false,
+					defaultValue: false,
+					input: false,
+				},
+			},
+			changeEmail: {
+				enabled: true,
+				updateEmailWithoutVerification: true,
+			},
+			deleteUser: { enabled: true },
+		},
+		databaseHooks: {
+			user: {
+				create: {
+					before: async (newUser) => ({
+						data: {
+							...newUser,
+							emailIsPlaceholder: isPlaceholderEmail(newUser.email),
+						},
+					}),
+				},
+				update: {
+					before: async (updatedUser) => {
+						if (typeof updatedUser.email !== "string") {
+							return;
+						}
+
+						return {
+							data: {
+								...updatedUser,
+								emailIsPlaceholder: isPlaceholderEmail(updatedUser.email),
+							},
+						};
+					},
+				},
 			},
 		},
 		advanced: {
@@ -53,7 +104,12 @@ export function createAuth(
 				httpOnly: true,
 			},
 		},
-		plugins: options.plugins ?? [],
+		plugins: [
+			anonymous({ emailDomainName: ANONYMOUS_EMAIL_DOMAIN }),
+			passkey({ rpName: "Gauss" }),
+			twoFactor({ issuer: "Gauss", allowPasswordless: true }),
+			...(options.plugins ?? []),
+		],
 	});
 }
 

@@ -11,6 +11,7 @@
 		"env:generate": "varlock codegen"
 	},
 	"dependencies": {
+		"@better-auth/passkey": "1.7.29",
 		"@gauss/auth": "workspace:*",
 		"@gauss/db": "workspace:*",
 		"@gauss/generators": "workspace:*",
