@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Experiência</title>
+  <desc id="desc">Ícone de experiência recebida.</desc>
+  <path d="M32 6l7 15 16 2-12 11 3 17-14-8-14 8 3-17L9 23l16-2z" fill="#7C3AED" stroke="#172033" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="31" r="5" fill="#FFFFFF"/>
+</svg>
