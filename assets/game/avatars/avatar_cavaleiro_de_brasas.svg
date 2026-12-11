@@ -1,0 +1,171 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="256"
+  height="256"
+  viewBox="0 0 256 256"
+  preserveAspectRatio="xMidYMid meet"
+  role="img"
+  title="Cavaleiro de Brasas"
+  aria-label="Avatar Cavaleiro de Brasas"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id="avatar-bg-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b84c32"/>
+      <stop offset="1" stop-color="#522b2b"/>
+    </linearGradient>
+
+    <linearGradient id="avatar-metal-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4d1"/>
+      <stop offset=".4" stop-color="#ffcf8b"/>
+      <stop offset="1" stop-color="#522b2b"/>
+    </linearGradient>
+
+    <linearGradient id="avatar-skin-gradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2c9aa"/>
+      <stop offset="1" stop-color="#d99a72"/>
+    </linearGradient>
+
+    <clipPath id="avatar-clip">
+      <circle cx="128" cy="128" r="116"/>
+    </clipPath>
+  </defs>
+
+  <circle
+    cx="128"
+    cy="128"
+    r="122"
+    fill="#111827"
+  />
+
+  <circle
+    cx="128"
+    cy="128"
+    r="116"
+    fill="url(#avatar-bg-gradient)"
+    stroke="#ffcf8b"
+    stroke-width="7"
+  />
+
+  <g clip-path="url(#avatar-clip)">
+    <path
+      d="M10 226 Q38 180 83 177 L173 177 Q220 184 247 226 L260 270 H-4Z"
+      fill="#522b2b"
+      stroke="#ffcf8b"
+      stroke-width="5"
+    />
+
+    <path
+      d="M77 202 Q128 178 179 202 L202 260 H54Z"
+      fill="url(#avatar-metal-gradient)"
+      opacity=".8"
+    />
+
+    <path
+      d="M105 165 H151 V198 Q128 220 105 198Z"
+      fill="url(#avatar-skin-gradient)"
+    />
+
+    <path
+      d="M82 105 Q82 54 128 51 Q176 54 176 109 L168 156 Q159 182 128 184 Q97 182 88 156Z"
+      fill="url(#avatar-skin-gradient)"
+      stroke="#522b2b"
+      stroke-width="4"
+    />
+
+    <path
+      d="M91 118 Q103 103 119 114 M137 114 Q153 103 166 118"
+      fill="none"
+      stroke="#392b2b"
+      stroke-width="7"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M107 140 Q128 151 149 140"
+      fill="none"
+      stroke="#824e49"
+      stroke-width="4"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M112 125 Q116 121 120 125 M137 125 Q141 121 145 125"
+      fill="none"
+      stroke="#302b35"
+      stroke-width="4"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M128 126 L123 139 L131 140"
+      fill="none"
+      stroke="#a66d5d"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M72 104 L76 42 L128 18 L180 42 L184 104 L166 119 L90 119Z"
+      fill="url(#avatar-metal-gradient)"
+      stroke="#522b2b"
+      stroke-width="6"
+    />
+
+    <path
+      d="M82 89 L128 70 L174 89 L164 112 H92Z"
+      fill="#522b2b"
+      stroke="#ffcf8b"
+      stroke-width="4"
+    />
+
+    <path
+      d="M104 91 H152"
+      fill="none"
+      stroke="#ffcf8b"
+      stroke-width="6"
+      stroke-linecap="round"
+    />
+
+    <path
+      d="M128 19 V64"
+      fill="none"
+      stroke="#fff1c2"
+      stroke-width="5"
+    />
+
+    <path
+      d="M104 176 L128 195 L152 176"
+      fill="none"
+      stroke="#ffcf8b"
+      stroke-width="5"
+    />
+
+    <path
+      d="M40 226 Q128 196 216 226"
+      fill="none"
+      stroke="#ffcf8b"
+      stroke-width="4"
+      opacity=".75"
+    />
+  </g>
+
+  <circle
+    cx="128"
+    cy="128"
+    r="116"
+    fill="none"
+    stroke="#ffcf8b"
+    stroke-width="7"
+  />
+
+  <circle
+    cx="128"
+    cy="128"
+    r="108"
+    fill="none"
+    stroke="#ffffff"
+    stroke-opacity=".25"
+    stroke-width="2"
+  />
+</svg>

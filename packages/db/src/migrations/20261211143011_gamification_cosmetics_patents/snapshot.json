@@ -1,0 +1,1727 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "f257e14a-3a25-42ac-8522-0861e6c51179",
+  "prevIds": [
+    "204c911c-e9a6-4404-b057-ebe8aba28411"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "patent"
+      ],
+      "writes": [
+        "s|enum|public.patent",
+        "n|enum|public.patent",
+        "e|enum|public.patent",
+        "n|type|public.patent"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "cosmetic_item"
+      ],
+      "writes": [
+        "s|tbl|public.cosmetic_item",
+        "n|tbl|public.cosmetic_item",
+        "e|tbl|public.cosmetic_item",
+        "n|rel|public.cosmetic_item",
+        "n|type|public.cosmetic_item",
+        "n|rel|public.cosmetic_item_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "reward_transaction"
+      ],
+      "writes": [
+        "s|tbl|public.reward_transaction",
+        "n|tbl|public.reward_transaction",
+        "e|tbl|public.reward_transaction",
+        "n|rel|public.reward_transaction",
+        "n|type|public.reward_transaction",
+        "n|rel|public.reward_transaction_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_cosmetic_item"
+      ],
+      "writes": [
+        "s|tbl|public.user_cosmetic_item",
+        "n|tbl|public.user_cosmetic_item",
+        "e|tbl|public.user_cosmetic_item",
+        "n|rel|public.user_cosmetic_item",
+        "n|type|public.user_cosmetic_item",
+        "n|rel|public.user_cosmetic_item_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "achievement",
+        "category"
+      ],
+      "writes": [
+        "s|col|public.achievement.category",
+        "n|col|public.achievement.category",
+        "e|col|public.achievement.category"
+      ],
+      "reads": [
+        "n|tbl|public.achievement",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "achievement",
+        "tier"
+      ],
+      "writes": [
+        "s|col|public.achievement.tier",
+        "n|col|public.achievement.tier",
+        "e|col|public.achievement.tier"
+      ],
+      "reads": [
+        "n|tbl|public.achievement",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "achievement",
+        "icon_code"
+      ],
+      "writes": [
+        "s|col|public.achievement.icon_code",
+        "n|col|public.achievement.icon_code",
+        "e|col|public.achievement.icon_code"
+      ],
+      "reads": [
+        "n|tbl|public.achievement",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "achievement",
+        "rarity"
+      ],
+      "writes": [
+        "s|col|public.achievement.rarity",
+        "n|col|public.achievement.rarity",
+        "e|col|public.achievement.rarity"
+      ],
+      "reads": [
+        "n|tbl|public.achievement",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "achievement",
+        "hidden"
+      ],
+      "writes": [
+        "s|col|public.achievement.hidden",
+        "n|col|public.achievement.hidden",
+        "e|col|public.achievement.hidden"
+      ],
+      "reads": [
+        "n|tbl|public.achievement",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "player_profile",
+        "xp"
+      ],
+      "writes": [
+        "s|col|public.player_profile.xp",
+        "n|col|public.player_profile.xp",
+        "e|col|public.player_profile.xp"
+      ],
+      "reads": [
+        "n|tbl|public.player_profile",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "player_profile",
+        "patent"
+      ],
+      "writes": [
+        "s|col|public.player_profile.patent",
+        "n|col|public.player_profile.patent",
+        "e|col|public.player_profile.patent"
+      ],
+      "reads": [
+        "n|tbl|public.player_profile",
+        "n|sch|public",
+        "n|enum|public.patent"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "player_profile",
+        "sparks_balance"
+      ],
+      "writes": [
+        "s|col|public.player_profile.sparks_balance",
+        "n|col|public.player_profile.sparks_balance",
+        "e|col|public.player_profile.sparks_balance"
+      ],
+      "reads": [
+        "n|tbl|public.player_profile",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "player_profile",
+        "selected_avatar_code"
+      ],
+      "writes": [
+        "s|col|public.player_profile.selected_avatar_code",
+        "n|col|public.player_profile.selected_avatar_code",
+        "e|col|public.player_profile.selected_avatar_code"
+      ],
+      "reads": [
+        "n|tbl|public.player_profile",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "player_profile",
+        "selected_frame_code"
+      ],
+      "writes": [
+        "s|col|public.player_profile.selected_frame_code",
+        "n|col|public.player_profile.selected_frame_code",
+        "e|col|public.player_profile.selected_frame_code"
+      ],
+      "reads": [
+        "n|tbl|public.player_profile",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "player_profile",
+        "selected_title_code"
+      ],
+      "writes": [
+        "s|col|public.player_profile.selected_title_code",
+        "n|col|public.player_profile.selected_title_code",
+        "e|col|public.player_profile.selected_title_code"
+      ],
+      "reads": [
+        "n|tbl|public.player_profile",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "player_profile",
+        "pinned_badge_codes"
+      ],
+      "writes": [
+        "s|col|public.player_profile.pinned_badge_codes",
+        "n|col|public.player_profile.pinned_badge_codes",
+        "e|col|public.player_profile.pinned_badge_codes"
+      ],
+      "reads": [
+        "n|tbl|public.player_profile",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "cosmetic_item",
+        "cosmetic_item_kind_enabled_idx"
+      ],
+      "writes": [
+        "s|idx|public.cosmetic_item_kind_enabled_idx",
+        "n|idx|public.cosmetic_item_kind_enabled_idx",
+        "e|idx|public.cosmetic_item_kind_enabled_idx",
+        "n|rel|public.cosmetic_item_kind_enabled_idx"
+      ],
+      "reads": [
+        "n|tbl|public.cosmetic_item",
+        "n|sch|public",
+        "n|col|public.cosmetic_item.kind",
+        "n|col|public.cosmetic_item.enabled"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "reward_transaction",
+        "reward_transaction_userId_createdAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.reward_transaction_userId_createdAt_idx",
+        "n|idx|public.reward_transaction_userId_createdAt_idx",
+        "e|idx|public.reward_transaction_userId_createdAt_idx",
+        "n|rel|public.reward_transaction_userId_createdAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.reward_transaction",
+        "n|sch|public",
+        "n|col|public.reward_transaction.user_id",
+        "n|col|public.reward_transaction.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "reward_transaction",
+        "reward_transaction_idempotency_uq"
+      ],
+      "writes": [
+        "s|idx|public.reward_transaction_idempotency_uq",
+        "n|idx|public.reward_transaction_idempotency_uq",
+        "e|idx|public.reward_transaction_idempotency_uq",
+        "n|rel|public.reward_transaction_idempotency_uq"
+      ],
+      "reads": [
+        "n|tbl|public.reward_transaction",
+        "n|sch|public",
+        "n|col|public.reward_transaction.user_id",
+        "n|col|public.reward_transaction.currency",
+        "n|col|public.reward_transaction.reason",
+        "n|col|public.reward_transaction.reference_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "user_cosmetic_item",
+        "user_cosmetic_item_itemCode_idx"
+      ],
+      "writes": [
+        "s|idx|public.user_cosmetic_item_itemCode_idx",
+        "n|idx|public.user_cosmetic_item_itemCode_idx",
+        "e|idx|public.user_cosmetic_item_itemCode_idx",
+        "n|rel|public.user_cosmetic_item_itemCode_idx"
+      ],
+      "reads": [
+        "n|tbl|public.user_cosmetic_item",
+        "n|sch|public",
+        "n|col|public.user_cosmetic_item.item_code"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "player_profile",
+        "player_profile_xp_idx"
+      ],
+      "writes": [
+        "s|idx|public.player_profile_xp_idx",
+        "n|idx|public.player_profile_xp_idx",
+        "e|idx|public.player_profile_xp_idx",
+        "n|rel|public.player_profile_xp_idx"
+      ],
+      "reads": [
+        "n|tbl|public.player_profile",
+        "n|sch|public",
+        "n|col|public.player_profile.xp"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "achievement"
+      ],
+      "writes": [
+        "s|fk|public.achievement.achievement_icon_code_cosmetic_item_code_fkey",
+        "n|fk|public.achievement.achievement_icon_code_cosmetic_item_code_fkey",
+        "e|fk|public.achievement.achievement_icon_code_cosmetic_item_code_fkey",
+        "n|con|public.achievement.achievement_icon_code_cosmetic_item_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.achievement",
+        "n|sch|public",
+        "n|tbl|public.cosmetic_item",
+        "n|sch|public",
+        "n|col|public.achievement.icon_code",
+        "n|col|public.cosmetic_item.code",
+        "e|uniqueness|public.cosmetic_item.code"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reward_transaction"
+      ],
+      "writes": [
+        "s|fk|public.reward_transaction.reward_transaction_user_id_user_id_fkey",
+        "n|fk|public.reward_transaction.reward_transaction_user_id_user_id_fkey",
+        "e|fk|public.reward_transaction.reward_transaction_user_id_user_id_fkey",
+        "n|con|public.reward_transaction.reward_transaction_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reward_transaction",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.reward_transaction.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_cosmetic_item"
+      ],
+      "writes": [
+        "s|fk|public.user_cosmetic_item.user_cosmetic_item_user_id_user_id_fkey",
+        "n|fk|public.user_cosmetic_item.user_cosmetic_item_user_id_user_id_fkey",
+        "e|fk|public.user_cosmetic_item.user_cosmetic_item_user_id_user_id_fkey",
+        "n|con|public.user_cosmetic_item.user_cosmetic_item_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.user_cosmetic_item",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.user_cosmetic_item.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_cosmetic_item"
+      ],
+      "writes": [
+        "s|fk|public.user_cosmetic_item.user_cosmetic_item_item_code_cosmetic_item_code_fkey",
+        "n|fk|public.user_cosmetic_item.user_cosmetic_item_item_code_cosmetic_item_code_fkey",
+        "e|fk|public.user_cosmetic_item.user_cosmetic_item_item_code_cosmetic_item_code_fkey",
+        "n|con|public.user_cosmetic_item.user_cosmetic_item_item_code_cosmetic_item_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.user_cosmetic_item",
+        "n|sch|public",
+        "n|tbl|public.cosmetic_item",
+        "n|sch|public",
+        "n|col|public.user_cosmetic_item.item_code",
+        "n|col|public.cosmetic_item.code",
+        "e|uniqueness|public.cosmetic_item.code"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "player_profile"
+      ],
+      "writes": [
+        "s|fk|public.player_profile.player_profile_selected_avatar_code_cosmetic_item_code_fkey",
+        "n|fk|public.player_profile.player_profile_selected_avatar_code_cosmetic_item_code_fkey",
+        "e|fk|public.player_profile.player_profile_selected_avatar_code_cosmetic_item_code_fkey",
+        "n|con|public.player_profile.player_profile_selected_avatar_code_cosmetic_item_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.player_profile",
+        "n|sch|public",
+        "n|tbl|public.cosmetic_item",
+        "n|sch|public",
+        "n|col|public.player_profile.selected_avatar_code",
+        "n|col|public.cosmetic_item.code",
+        "e|uniqueness|public.cosmetic_item.code"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "player_profile"
+      ],
+      "writes": [
+        "s|fk|public.player_profile.player_profile_selected_frame_code_cosmetic_item_code_fkey",
+        "n|fk|public.player_profile.player_profile_selected_frame_code_cosmetic_item_code_fkey",
+        "e|fk|public.player_profile.player_profile_selected_frame_code_cosmetic_item_code_fkey",
+        "n|con|public.player_profile.player_profile_selected_frame_code_cosmetic_item_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.player_profile",
+        "n|sch|public",
+        "n|tbl|public.cosmetic_item",
+        "n|sch|public",
+        "n|col|public.player_profile.selected_frame_code",
+        "n|col|public.cosmetic_item.code",
+        "e|uniqueness|public.cosmetic_item.code"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "player_profile"
+      ],
+      "writes": [
+        "s|fk|public.player_profile.player_profile_selected_title_code_cosmetic_item_code_fkey",
+        "n|fk|public.player_profile.player_profile_selected_title_code_cosmetic_item_code_fkey",
+        "e|fk|public.player_profile.player_profile_selected_title_code_cosmetic_item_code_fkey",
+        "n|con|public.player_profile.player_profile_selected_title_code_cosmetic_item_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.player_profile",
+        "n|sch|public",
+        "n|tbl|public.cosmetic_item",
+        "n|sch|public",
+        "n|col|public.player_profile.selected_title_code",
+        "n|col|public.cosmetic_item.code",
+        "e|uniqueness|public.cosmetic_item.code"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "achievement"
+      ],
+      "writes": [
+        "s|ck|public.achievement.achievement_tier_check",
+        "n|ck|public.achievement.achievement_tier_check",
+        "e|ck|public.achievement.achievement_tier_check",
+        "n|con|public.achievement.achievement_tier_check"
+      ],
+      "reads": [
+        "n|tbl|public.achievement",
+        "n|sch|public",
+        "n|col|public.achievement.tier"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "achievement"
+      ],
+      "writes": [
+        "s|ck|public.achievement.achievement_rarity_check",
+        "n|ck|public.achievement.achievement_rarity_check",
+        "e|ck|public.achievement.achievement_rarity_check",
+        "n|con|public.achievement.achievement_rarity_check"
+      ],
+      "reads": [
+        "n|tbl|public.achievement",
+        "n|sch|public",
+        "n|col|public.achievement.rarity"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "player_profile"
+      ],
+      "writes": [
+        "s|ck|public.player_profile.player_profile_xp_check",
+        "n|ck|public.player_profile.player_profile_xp_check",
+        "e|ck|public.player_profile.player_profile_xp_check",
+        "n|con|public.player_profile.player_profile_xp_check"
+      ],
+      "reads": [
+        "n|tbl|public.player_profile",
+        "n|sch|public",
+        "n|col|public.player_profile.xp"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "player_profile"
+      ],
+      "writes": [
+        "s|ck|public.player_profile.player_profile_sparks_check",
+        "n|ck|public.player_profile.player_profile_sparks_check",
+        "e|ck|public.player_profile.player_profile_sparks_check",
+        "n|con|public.player_profile.player_profile_sparks_check"
+      ],
+      "reads": [
+        "n|tbl|public.player_profile",
+        "n|sch|public",
+        "n|col|public.player_profile.sparks_balance"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "player_profile"
+      ],
+      "writes": [
+        "s|ck|public.player_profile.player_profile_pinned_badges_len_check",
+        "n|ck|public.player_profile.player_profile_pinned_badges_len_check",
+        "e|ck|public.player_profile.player_profile_pinned_badges_len_check",
+        "n|con|public.player_profile.player_profile_pinned_badges_len_check"
+      ],
+      "reads": [
+        "n|tbl|public.player_profile",
+        "n|sch|public",
+        "n|col|public.player_profile.pinned_badge_codes"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "cosmetic_item",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "reward_transaction",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "user_cosmetic_item",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "patent",
+        "values": [
+          "observador",
+          "aprendiz_numerico",
+          "calculista",
+          "estrategista",
+          "analista",
+          "investigador",
+          "mestre_do_padrao",
+          "pensador_quantitativo",
+          "sabio_de_gauss"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "achievement",
+        "name": "category",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'progress'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "achievement",
+        "name": "tier",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "achievement",
+        "name": "icon_code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "achievement",
+        "name": "rarity",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'common'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "achievement",
+        "name": "hidden",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cosmetic_item",
+        "name": "code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cosmetic_item",
+        "name": "kind",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cosmetic_item",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cosmetic_item",
+        "name": "description",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cosmetic_item",
+        "name": "svg",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cosmetic_item",
+        "name": "rarity",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'common'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cosmetic_item",
+        "name": "price_sparks",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cosmetic_item",
+        "name": "unlock_criteria",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cosmetic_item",
+        "name": "metadata",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cosmetic_item",
+        "name": "enabled",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cosmetic_item",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reward_transaction",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reward_transaction",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reward_transaction",
+        "name": "currency",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'sparks'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reward_transaction",
+        "name": "amount",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reward_transaction",
+        "name": "reason",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reward_transaction",
+        "name": "reference_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reward_transaction",
+        "name": "metadata",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reward_transaction",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_cosmetic_item",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_cosmetic_item",
+        "name": "item_code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_cosmetic_item",
+        "name": "source",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_cosmetic_item",
+        "name": "metadata",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_cosmetic_item",
+        "name": "unlocked_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_profile",
+        "name": "xp",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_profile",
+        "name": "patent",
+        "type": "patent",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'observador'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_profile",
+        "name": "sparks_balance",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_profile",
+        "name": "selected_avatar_code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_profile",
+        "name": "selected_frame_code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_profile",
+        "name": "selected_title_code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_profile",
+        "name": "pinned_badge_codes",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'[]'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cosmetic_item",
+        "name": "cosmetic_item_kind_enabled_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "kind",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "enabled",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reward_transaction",
+        "name": "reward_transaction_userId_createdAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": false,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reward_transaction",
+        "name": "reward_transaction_idempotency_uq",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "currency",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "reason",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "reference_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"reference_id\" IS NOT NULL",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_cosmetic_item",
+        "name": "user_cosmetic_item_itemCode_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "item_code",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_profile",
+        "name": "player_profile_xp_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "xp",
+            "isExpression": false,
+            "asc": false,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "achievement",
+        "name": "achievement_icon_code_cosmetic_item_code_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "icon_code"
+        ],
+        "schemaTo": "public",
+        "tableTo": "cosmetic_item",
+        "columnsTo": [
+          "code"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reward_transaction",
+        "name": "reward_transaction_user_id_user_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "user",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_cosmetic_item",
+        "name": "user_cosmetic_item_user_id_user_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "user",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_cosmetic_item",
+        "name": "user_cosmetic_item_item_code_cosmetic_item_code_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "item_code"
+        ],
+        "schemaTo": "public",
+        "tableTo": "cosmetic_item",
+        "columnsTo": [
+          "code"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_profile",
+        "name": "player_profile_selected_avatar_code_cosmetic_item_code_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "selected_avatar_code"
+        ],
+        "schemaTo": "public",
+        "tableTo": "cosmetic_item",
+        "columnsTo": [
+          "code"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_profile",
+        "name": "player_profile_selected_frame_code_cosmetic_item_code_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "selected_frame_code"
+        ],
+        "schemaTo": "public",
+        "tableTo": "cosmetic_item",
+        "columnsTo": [
+          "code"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_profile",
+        "name": "player_profile_selected_title_code_cosmetic_item_code_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "selected_title_code"
+        ],
+        "schemaTo": "public",
+        "tableTo": "cosmetic_item",
+        "columnsTo": [
+          "code"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_cosmetic_item",
+        "name": "user_cosmetic_item_pkey",
+        "columns": [
+          "user_id",
+          "item_code"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cosmetic_item",
+        "name": "cosmetic_item_pkey",
+        "columns": [
+          "code"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reward_transaction",
+        "name": "reward_transaction_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "achievement",
+        "name": "achievement_tier_check",
+        "value": "\"tier\" IS NULL OR \"tier\" IN ('bronze', 'silver', 'gold')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "achievement",
+        "name": "achievement_rarity_check",
+        "value": "\"rarity\" IN ('common', 'uncommon', 'rare', 'epic', 'legendary')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cosmetic_item",
+        "name": "cosmetic_item_kind_check",
+        "value": "\"kind\" IN ('avatar', 'badge', 'medal', 'frame', 'title', 'reward_icon', 'profile_background', 'rank')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cosmetic_item",
+        "name": "cosmetic_item_rarity_check",
+        "value": "\"rarity\" IN ('common', 'uncommon', 'rare', 'epic', 'legendary')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cosmetic_item",
+        "name": "cosmetic_item_price_sparks_check",
+        "value": "\"price_sparks\" >= 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reward_transaction",
+        "name": "reward_transaction_currency_check",
+        "value": "\"currency\" IN ('sparks', 'xp')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reward_transaction",
+        "name": "reward_transaction_amount_check",
+        "value": "\"amount\" <> 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_cosmetic_item",
+        "name": "user_cosmetic_item_source_check",
+        "value": "\"source\" IN ('default', 'achievement', 'purchase', 'patent', 'admin', 'event')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_profile",
+        "name": "player_profile_xp_check",
+        "value": "\"xp\" >= 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_profile",
+        "name": "player_profile_sparks_check",
+        "value": "\"sparks_balance\" >= 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_profile",
+        "name": "player_profile_pinned_badges_len_check",
+        "value": "jsonb_typeof(\"pinned_badge_codes\") = 'array' AND jsonb_array_length(\"pinned_badge_codes\") <= 3",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import {
 } from "../index";
 import {
 	achievement,
+	cosmeticItem,
 	dailyChallengeResult,
 	duelParticipant,
 	exerciseAttempt,
@@ -20,6 +21,12 @@ export interface AchievementDTO {
 	code: string;
 	name: string;
 	description: string | null;
+	category: string;
+	tier: string | null;
+	iconCode: string | null;
+	iconSvg: string | null;
+	rarity: string;
+	hidden: boolean;
 	criteria: Record<string, unknown>;
 	points: number;
 	earnedAt: Date | null;
@@ -33,14 +40,22 @@ export async function listAchievementCatalogTx(
 			code: achievement.code,
 			name: achievement.name,
 			description: achievement.description,
+			category: achievement.category,
+			tier: achievement.tier,
+			iconCode: achievement.iconCode,
+			iconSvg: cosmeticItem.svg,
+			rarity: achievement.rarity,
+			hidden: achievement.hidden,
 			criteria: achievement.criteria,
 			points: achievement.points,
 		})
 		.from(achievement)
+		.leftJoin(cosmeticItem, eq(cosmeticItem.code, achievement.iconCode))
 		.orderBy(asc(achievement.points), asc(achievement.code));
 
 	return rows.map((row) => ({
 		...row,
+		iconSvg: row.iconSvg ?? null,
 		criteria: row.criteria ?? {},
 	}));
 }

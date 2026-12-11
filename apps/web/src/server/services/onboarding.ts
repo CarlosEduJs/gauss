@@ -8,6 +8,7 @@ import {
 	getPlayerProfile,
 	getRecentStructureKeysTx,
 	getSkillStatesForSelectionTx,
+	grantDefaultCosmeticsTx,
 	playerProfile,
 	recordAttemptTx,
 	skillState,
@@ -34,7 +35,8 @@ import { eq } from "drizzle-orm";
 
 import { db } from "../db";
 import { ConflictError, NotFoundError, ValidationError } from "../errors";
-import { checkAndAwardAchievementsTx } from "./achievements";
+import { awardAchievementsAndCosmeticsTx } from "./achievements";
+import { recalculatePatentTx } from "./gamification";
 import {
 	buildPlayerModel,
 	type PublicExercise,
@@ -85,6 +87,7 @@ async function ensurePlayerInitializedTx(
 	});
 
 	await tx.insert(skillState).values(initialStates).onConflictDoNothing();
+	await grantDefaultCosmeticsTx(tx, ctx);
 
 	const [profile] = await tx
 		.select()
@@ -94,6 +97,22 @@ async function ensurePlayerInitializedTx(
 
 	if (!profile) {
 		throw new NotFoundError("Perfil não encontrado.");
+	}
+
+	if (
+		!profile.selectedAvatarCode ||
+		!profile.selectedFrameCode ||
+		!profile.selectedTitleCode
+	) {
+		await tx
+			.update(playerProfile)
+			.set({
+				selectedAvatarCode:
+					profile.selectedAvatarCode ?? "avatar_cavaleiro_de_brasas",
+				selectedFrameCode: profile.selectedFrameCode ?? "frame_simple",
+				selectedTitleCode: profile.selectedTitleCode ?? "title_number_explorer",
+			})
+			.where(eq(playerProfile.userId, userId));
 	}
 
 	return profile;
@@ -271,16 +290,27 @@ export async function completePlacement(
 		});
 		await finishGameSessionTx(tx, ctx, { sessionId: session.id });
 
-		const unlockedAchievements = await checkAndAwardAchievementsTx(tx, ctx, {
+		const patentResult = await recalculatePatentTx(tx, ctx, profileRow.patent);
+
+		const achievementResult = await awardAchievementsAndCosmeticsTx(tx, ctx, {
 			placementCompletedAt,
 			currentStreakDays: profileRow.currentStreakDays,
 			league: profileRow.league,
 		});
 
+		const unlockedItems = [
+			...(patentResult.unlockedRankItem ? [patentResult.unlockedRankItem] : []),
+			...achievementResult.unlockedItems,
+		];
+
 		return {
 			correctCount,
 			totalCount: exercises.length,
-			unlockedAchievements,
+			patent: patentResult.patent,
+			newPatent: patentResult.promoted ? patentResult.patent : null,
+			sparksGained: achievementResult.sparksGained,
+			unlockedItems,
+			unlockedAchievements: achievementResult.unlockedAchievements,
 		};
 	});
 }

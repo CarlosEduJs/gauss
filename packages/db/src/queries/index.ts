@@ -1,5 +1,6 @@
 export * from "./achievements";
 export * from "./adaptive";
+export * from "./cosmetics";
 export * from "./daily-challenge";
 export * from "./duels";
 export * from "./groups";

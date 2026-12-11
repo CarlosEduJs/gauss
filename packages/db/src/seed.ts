@@ -1,22 +1,31 @@
 import { eq } from "drizzle-orm";
 
 import { createDbClient, type Database, withDbContext } from "./index";
-import { achievement, generatorStat, track, trackStep } from "./schema";
+import {
+	achievement,
+	cosmeticItem,
+	generatorStat,
+	track,
+	trackStep,
+} from "./schema";
 import {
 	ACHIEVEMENT_SEEDS,
 	buildGeneratorStatSeeds,
 	buildTrackSeeds,
+	loadCosmeticItemSeeds,
 } from "./seed-data";
 
 export interface SeedSummary {
 	tracks: number;
 	trackSteps: number;
+	cosmeticItems: number;
 	achievements: number;
 	generatorStats: number;
 }
 
 export async function seedGaussCatalog(db: Database): Promise<SeedSummary> {
 	const { tracks, steps } = buildTrackSeeds();
+	const cosmeticItems = loadCosmeticItemSeeds();
 	const statRows = buildGeneratorStatSeeds();
 
 	return withDbContext(db, { role: "admin" }, async (tx) => {
@@ -85,6 +94,37 @@ export async function seedGaussCatalog(db: Database): Promise<SeedSummary> {
 				});
 		}
 
+		for (const item of cosmeticItems) {
+			await tx
+				.insert(cosmeticItem)
+				.values({
+					code: item.code,
+					kind: item.kind,
+					name: item.name,
+					description: item.description,
+					svg: item.svg,
+					rarity: item.rarity,
+					priceSparks: item.priceSparks,
+					unlockCriteria: item.unlockCriteria,
+					metadata: item.metadata,
+					enabled: item.enabled,
+				})
+				.onConflictDoUpdate({
+					target: cosmeticItem.code,
+					set: {
+						kind: item.kind,
+						name: item.name,
+						description: item.description,
+						svg: item.svg,
+						rarity: item.rarity,
+						priceSparks: item.priceSparks,
+						unlockCriteria: item.unlockCriteria,
+						metadata: item.metadata,
+						enabled: item.enabled,
+					},
+				});
+		}
+
 		for (const item of ACHIEVEMENT_SEEDS) {
 			await tx
 				.insert(achievement)
@@ -92,6 +132,11 @@ export async function seedGaussCatalog(db: Database): Promise<SeedSummary> {
 					code: item.code,
 					name: item.name,
 					description: item.description,
+					category: item.category,
+					tier: item.tier,
+					iconCode: item.iconCode,
+					rarity: item.rarity,
+					hidden: item.hidden,
 					criteria: item.criteria,
 					points: item.points,
 				})
@@ -100,6 +145,11 @@ export async function seedGaussCatalog(db: Database): Promise<SeedSummary> {
 					set: {
 						name: item.name,
 						description: item.description,
+						category: item.category,
+						tier: item.tier,
+						iconCode: item.iconCode,
+						rarity: item.rarity,
+						hidden: item.hidden,
 						criteria: item.criteria,
 						points: item.points,
 					},
@@ -118,6 +168,7 @@ export async function seedGaussCatalog(db: Database): Promise<SeedSummary> {
 		return {
 			tracks: tracks.length,
 			trackSteps: steps.length,
+			cosmeticItems: cosmeticItems.length,
 			achievements: ACHIEVEMENT_SEEDS.length,
 			generatorStats: statRows.length,
 		};

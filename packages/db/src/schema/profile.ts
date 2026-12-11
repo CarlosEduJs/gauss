@@ -5,6 +5,7 @@ import {
 	date,
 	index,
 	integer,
+	jsonb,
 	pgTable,
 	primaryKey,
 	real,
@@ -13,7 +14,8 @@ import {
 } from "drizzle-orm/pg-core";
 
 import { user } from "./auth";
-import { leagueEnum } from "./enums";
+import { cosmeticItem } from "./cosmetics";
+import { leagueEnum, patentEnum } from "./enums";
 
 export const playerProfile = pgTable(
 	"player_profile",
@@ -22,6 +24,25 @@ export const playerProfile = pgTable(
 			.primaryKey()
 			.references(() => user.id, { onDelete: "cascade" }),
 		totalPoints: integer("total_points").default(0).notNull(),
+		xp: integer("xp").default(0).notNull(),
+		patent: patentEnum("patent").default("observador").notNull(),
+		sparksBalance: integer("sparks_balance").default(0).notNull(),
+		selectedAvatarCode: text("selected_avatar_code").references(
+			() => cosmeticItem.code,
+			{ onDelete: "set null" },
+		),
+		selectedFrameCode: text("selected_frame_code").references(
+			() => cosmeticItem.code,
+			{ onDelete: "set null" },
+		),
+		selectedTitleCode: text("selected_title_code").references(
+			() => cosmeticItem.code,
+			{ onDelete: "set null" },
+		),
+		pinnedBadgeCodes: jsonb("pinned_badge_codes")
+			.$type<string[]>()
+			.default(sql`'[]'::jsonb`)
+			.notNull(),
 		currentStreakDays: integer("current_streak_days").default(0).notNull(),
 		longestStreakDays: integer("longest_streak_days").default(0).notNull(),
 		lastPlayedOn: date("last_played_on"),
@@ -43,7 +64,14 @@ export const playerProfile = pgTable(
 			table.totalPoints.desc(),
 		),
 		index("player_profile_totalPoints_idx").on(table.totalPoints.desc()),
+		index("player_profile_xp_idx").on(table.xp.desc()),
 		check("player_profile_points_check", sql`${table.totalPoints} >= 0`),
+		check("player_profile_xp_check", sql`${table.xp} >= 0`),
+		check("player_profile_sparks_check", sql`${table.sparksBalance} >= 0`),
+		check(
+			"player_profile_pinned_badges_len_check",
+			sql`jsonb_typeof(${table.pinnedBadgeCodes}) = 'array' AND jsonb_array_length(${table.pinnedBadgeCodes}) <= 3`,
+		),
 		check(
 			"player_profile_current_streak_check",
 			sql`${table.currentStreakDays} >= 0`,

@@ -90,3 +90,14 @@ export const groupSearchSchema = z
 		offset: z.number().int().min(0).optional(),
 	})
 	.optional();
+
+export const equipCosmeticsSchema = z.object({
+	selectedAvatarCode: z.string().min(1).nullable().optional(),
+	selectedFrameCode: z.string().min(1).nullable().optional(),
+	selectedTitleCode: z.string().min(1).nullable().optional(),
+	pinnedBadgeCodes: z.array(z.string().min(1)).max(3).optional(),
+});
+
+export const purchaseCosmeticSchema = z.object({
+	itemCode: z.string().min(1),
+});

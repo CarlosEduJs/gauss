@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Item novo</title>
+  <desc id="desc">Ícone de item cosmético novo.</desc>
+  <path d="M13 22l19-9 19 9-19 9z" fill="#EA580C" stroke="#172033" stroke-width="3" stroke-linejoin="round"/><path d="M13 22v22l19 9 19-9V22" fill="#EFF6FF" stroke="#172033" stroke-width="3" stroke-linejoin="round"/><path d="M32 31v22M13 22l19 9 19-9" fill="none" stroke="#172033" stroke-width="3" stroke-linejoin="round"/>
+</svg>

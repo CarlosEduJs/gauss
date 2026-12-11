@@ -22,12 +22,30 @@ import {
 
 export type League = "bronze" | "prata" | "ouro";
 
+export type Patent =
+	| "observador"
+	| "aprendiz_numerico"
+	| "calculista"
+	| "estrategista"
+	| "analista"
+	| "investigador"
+	| "mestre_do_padrao"
+	| "pensador_quantitativo"
+	| "sabio_de_gauss";
+
 export interface PlayerProfileDTO {
 	userId: string;
 	name: string;
 	handle: string | null;
 	image: string | null;
 	totalPoints: number;
+	xp: number;
+	patent: Patent;
+	sparksBalance: number;
+	selectedAvatarCode: string | null;
+	selectedFrameCode: string | null;
+	selectedTitleCode: string | null;
+	pinnedBadgeCodes: string[];
 	currentStreakDays: number;
 	longestStreakDays: number;
 	lastPlayedOn: string | null;
@@ -60,6 +78,10 @@ export interface UserAchievementDTO {
 	code: string;
 	name: string;
 	description: string | null;
+	category: string;
+	tier: string | null;
+	iconCode: string | null;
+	rarity: string;
 	points: number;
 	earnedAt: Date;
 	metadata: Record<string, unknown>;
@@ -115,6 +137,13 @@ export async function getPlayerProfile(
 				handle: user.handle,
 				image: user.image,
 				totalPoints: playerProfile.totalPoints,
+				xp: playerProfile.xp,
+				patent: playerProfile.patent,
+				sparksBalance: playerProfile.sparksBalance,
+				selectedAvatarCode: playerProfile.selectedAvatarCode,
+				selectedFrameCode: playerProfile.selectedFrameCode,
+				selectedTitleCode: playerProfile.selectedTitleCode,
+				pinnedBadgeCodes: playerProfile.pinnedBadgeCodes,
 				currentStreakDays: playerProfile.currentStreakDays,
 				longestStreakDays: playerProfile.longestStreakDays,
 				lastPlayedOn: playerProfile.lastPlayedOn,
@@ -143,6 +172,13 @@ export async function getPlayerOverview(
 				handle: user.handle,
 				image: user.image,
 				totalPoints: playerProfile.totalPoints,
+				xp: playerProfile.xp,
+				patent: playerProfile.patent,
+				sparksBalance: playerProfile.sparksBalance,
+				selectedAvatarCode: playerProfile.selectedAvatarCode,
+				selectedFrameCode: playerProfile.selectedFrameCode,
+				selectedTitleCode: playerProfile.selectedTitleCode,
+				pinnedBadgeCodes: playerProfile.pinnedBadgeCodes,
 				currentStreakDays: playerProfile.currentStreakDays,
 				longestStreakDays: playerProfile.longestStreakDays,
 				lastPlayedOn: playerProfile.lastPlayedOn,
@@ -265,6 +301,10 @@ export async function listUserAchievements(
 				code: achievement.code,
 				name: achievement.name,
 				description: achievement.description,
+				category: achievement.category,
+				tier: achievement.tier,
+				iconCode: achievement.iconCode,
+				rarity: achievement.rarity,
 				points: achievement.points,
 				earnedAt: userAchievement.earnedAt,
 				metadata: userAchievement.metadata,
