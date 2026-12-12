@@ -1,0 +1,219 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "bfaa6fee-00a8-438c-88f3-cb9768675ae4",
+  "prevIds": [
+    "fe2213ae-93d6-4f0a-8291-655bf89c7f3c"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "recovery_code"
+      ],
+      "writes": [
+        "s|tbl|public.recovery_code",
+        "n|tbl|public.recovery_code",
+        "e|tbl|public.recovery_code",
+        "n|rel|public.recovery_code",
+        "n|type|public.recovery_code",
+        "n|rel|public.recovery_code_pkey",
+        "n|rel|public.recovery_code_code_hash_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "recovery_code",
+        "recovery_code_userId_idx"
+      ],
+      "writes": [
+        "s|idx|public.recovery_code_userId_idx",
+        "n|idx|public.recovery_code_userId_idx",
+        "e|idx|public.recovery_code_userId_idx",
+        "n|rel|public.recovery_code_userId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.recovery_code",
+        "n|sch|public",
+        "n|col|public.recovery_code.user_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "recovery_code"
+      ],
+      "writes": [
+        "s|fk|public.recovery_code.recovery_code_user_id_user_id_fkey",
+        "n|fk|public.recovery_code.recovery_code_user_id_user_id_fkey",
+        "e|fk|public.recovery_code.recovery_code_user_id_user_id_fkey",
+        "n|con|public.recovery_code.recovery_code_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.recovery_code",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.recovery_code.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "recovery_code",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recovery_code",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recovery_code",
+        "name": "code_hash",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recovery_code",
+        "name": "user_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recovery_code",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recovery_code",
+        "name": "recovery_code_userId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recovery_code",
+        "name": "recovery_code_user_id_user_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "user",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recovery_code",
+        "name": "recovery_code_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recovery_code",
+        "name": "recovery_code_code_hash_key",
+        "nameExplicit": false,
+        "columns": [
+          "code_hash"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
+}

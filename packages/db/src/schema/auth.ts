@@ -1,6 +1,7 @@
 import {
 	boolean,
 	index,
+	integer,
 	pgTable,
 	text,
 	timestamp,
@@ -17,6 +18,9 @@ export const user = pgTable("user", {
 	image: text("image"),
 	role: userRoleEnum("role").default("user").notNull(),
 	handle: text("handle").unique(),
+	isAnonymous: boolean("is_anonymous").default(false).notNull(),
+	emailIsPlaceholder: boolean("email_is_placeholder").default(false).notNull(),
+	twoFactorEnabled: boolean("two_factor_enabled").default(false).notNull(),
 	lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
 	deletedAt: timestamp("deleted_at", { withTimezone: true }),
 	createdAt: timestamp("created_at", { withTimezone: true })
@@ -43,6 +47,7 @@ export const session = pgTable(
 			.notNull(),
 		ipAddress: text("ip_address"),
 		userAgent: text("user_agent"),
+		stepUpAt: timestamp("step_up_at", { withTimezone: true }),
 		userId: text("user_id")
 			.notNull()
 			.references(() => user.id, { onDelete: "cascade" }),
@@ -106,4 +111,68 @@ export const verification = pgTable(
 			.notNull(),
 	},
 	(table) => [index("verification_identifier_idx").on(table.identifier)],
+);
+
+export const twoFactor = pgTable(
+	"two_factor",
+	{
+		id: text("id").primaryKey(),
+		secret: text("secret").notNull(),
+		backupCodes: text("backup_codes").notNull(),
+		userId: text("user_id")
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		verified: boolean("verified").default(true).notNull(),
+		failedVerificationCount: integer("failed_verification_count")
+			.default(0)
+			.notNull(),
+		lockedUntil: timestamp("locked_until", { withTimezone: true }),
+		createdAt: timestamp("created_at", { withTimezone: true })
+			.defaultNow()
+			.notNull(),
+	},
+	(table) => [
+		index("two_factor_userId_idx").on(table.userId),
+		index("two_factor_secret_idx").on(table.secret),
+	],
+);
+
+export const recoveryCode = pgTable(
+	"recovery_code",
+	{
+		id: text("id").primaryKey(),
+		codeHash: text("code_hash").notNull().unique(),
+		userId: text("user_id")
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		createdAt: timestamp("created_at", { withTimezone: true })
+			.defaultNow()
+			.notNull(),
+	},
+	(table) => [index("recovery_code_userId_idx").on(table.userId)],
+);
+
+export const passkey = pgTable(
+	"passkey",
+	{
+		id: text("id").primaryKey(),
+		name: text("name"),
+		publicKey: text("public_key").notNull(),
+		userId: text("user_id")
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		credentialID: text("credential_id").notNull(),
+		counter: integer("counter").default(0).notNull(),
+		deviceType: text("device_type").notNull(),
+		backedUp: boolean("backed_up").default(false).notNull(),
+		transports: text("transports"),
+		createdAt: timestamp("created_at", { withTimezone: true })
+			.defaultNow()
+			.notNull(),
+		aaguid: text("aaguid"),
+	},
+	(table) => [
+		index("passkey_userId_idx").on(table.userId),
+		index("passkey_credentialID_idx").on(table.credentialID),
+	],
 );

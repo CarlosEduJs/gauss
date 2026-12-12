@@ -12,6 +12,18 @@ export const relations = defineRelations(schema, (r) => ({
 			from: r.user.id,
 			to: r.account.userId,
 		}),
+		passkeys: r.many.passkey({
+			from: r.user.id,
+			to: r.passkey.userId,
+		}),
+		twoFactors: r.many.twoFactor({
+			from: r.user.id,
+			to: r.twoFactor.userId,
+		}),
+		recoveryCodes: r.many.recoveryCode({
+			from: r.user.id,
+			to: r.recoveryCode.userId,
+		}),
 		playerProfile: r.one.playerProfile({
 			from: r.user.id,
 			to: r.playerProfile.userId,
@@ -74,6 +86,24 @@ export const relations = defineRelations(schema, (r) => ({
 	account: {
 		user: r.one.user({
 			from: r.account.userId,
+			to: r.user.id,
+		}),
+	},
+	passkey: {
+		user: r.one.user({
+			from: r.passkey.userId,
+			to: r.user.id,
+		}),
+	},
+	twoFactor: {
+		user: r.one.user({
+			from: r.twoFactor.userId,
+			to: r.user.id,
+		}),
+	},
+	recoveryCode: {
+		user: r.one.user({
+			from: r.recoveryCode.userId,
 			to: r.user.id,
 		}),
 	},
