@@ -38,6 +38,7 @@ export function createAuth(
 		database: drizzleAdapter(database, {
 			provider: "pg",
 			schema,
+			transaction: true,
 		}),
 		trustedOrigins: [env.CORS_ORIGIN, ...(options.desktopOrigins ?? [])],
 		emailAndPassword: { enabled: false },

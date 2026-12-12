@@ -56,6 +56,30 @@ function headersWith(cookie: string): Headers {
 	return new Headers({ cookie });
 }
 
+async function authRequest(
+	auth: TestAuth,
+	path: string,
+	options: {
+		cookie?: string;
+		method?: string;
+		body?: unknown;
+	} = {},
+) {
+	const baseURL = "http://localhost:3001";
+	return auth.handler(
+		new Request(`${baseURL}/api/auth${path}`, {
+			method: options.method ?? "POST",
+			headers: {
+				...(options.cookie ? { cookie: options.cookie } : {}),
+				"content-type": "application/json",
+				origin: baseURL,
+			},
+			body:
+				options.body === undefined ? undefined : JSON.stringify(options.body),
+		}),
+	);
+}
+
 async function signInAnonymous(auth: TestAuth) {
 	const response = await auth.api.signInAnonymous({ asResponse: true });
 	const cookie = cookieFrom(response);
@@ -332,6 +356,45 @@ describe("endpoint step-up guards", () => {
 			}),
 		);
 		expect(error.body?.code).toBe("TOTP_URI_LOCKED");
+	});
+
+	test("direct HTTP recovery endpoints require step-up", async () => {
+		const auth = createTestAuth();
+		const created = await createPermanentUser(
+			auth,
+			"http-recovery@example.com",
+		);
+		const { cookie } = await enableTotpAndVerify(auth, created.cookie);
+		await clearStepUp(auth, cookie);
+
+		for (const path of ["/recovery-codes/generate", "/recovery-codes/revoke"]) {
+			const response = await authRequest(auth, path, { cookie });
+			expect(response.status).toBe(403);
+			const body = (await response.json()) as { code?: string };
+			expect(body.code).toBe("STEP_UP_REQUIRED");
+		}
+	});
+
+	test("direct HTTP TOTP setup routes never expose an active secret", async () => {
+		const auth = createTestAuth();
+		const created = await createPermanentUser(auth, "http-totp@example.com");
+		const { cookie } = await enableTotpAndVerify(auth, created.cookie);
+
+		const requests = [
+			{ path: "/two-factor/get-totp-uri", body: {} },
+			{ path: "/two-factor/enable", body: { method: "totp" } },
+		];
+
+		for (const request of requests) {
+			const response = await authRequest(auth, request.path, {
+				cookie,
+				body: request.body,
+			});
+			expect(response.status).toBe(403);
+			const body = (await response.json()) as { code?: string };
+			expect(body.code).toBe("TOTP_URI_LOCKED");
+			expect(JSON.stringify(body)).not.toContain("otpauth://");
+		}
 	});
 
 	test("sensitive endpoints reject requests without recent step-up", async () => {

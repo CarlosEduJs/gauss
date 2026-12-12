@@ -1,0 +1,8 @@
+[x] Step-up: concorrência no lockout — Garantir admissão atômica das tentativas e evitar verificações concorrentes após o limite.
+[x] Recovery codes: proteção dos endpoints — Testar chamadas HTTP diretas de generate e revoke, sem passar pelas Server Actions.
+[x] TOTP: exposição da semente — Verificar se get-totp-uri pode revelar o segredo de uma conta com TOTP ativo.
+[x] Recovery codes: atomicidade — Confirmar que exclusão e inserção acontecem na mesma transação Drizzle.
+[x] Step-up: renovação do timestamp — Garantir que verifyStepUpAction valide o código e renove stepUpAt mesmo quando existe uma autorização prestes a expirar.
+[x] Step-up: pool de conexões — Verificar se verifyTOTP e o controle de tentativas não provocam esgotamento do pool.
+[x] Auth tester: isolamento de estado — Conferir reset por usuário e descarte de respostas antigas.
+[x] Backup codes: estado antigo — Conferir se a interface descarta códigos anteriores após regeneração.

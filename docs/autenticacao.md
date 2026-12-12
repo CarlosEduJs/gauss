@@ -249,22 +249,23 @@ No servidor (`requireTotpStepUp`):
 2. Sem TOTP ativo, libera imediatamente.
 3. Com `stepUpAt` recente, libera sem pedir novo código.
 4. Valida se o código tem 6 dígitos.
-5. Verifica lockout de step-up.
-6. Executa `auth.api.verifyTOTP` **fora de qualquer transação**.
-7. Em caso de falha, registra a tentativa de forma atômica e retorna erro.
-8. Em caso de sucesso, limpa as tentativas e libera a operação.
+5. Adquire atomicamente uma licença de verificação (advisory lock + lease) e rejeita se o lockout já estiver ativo.
+6. Executa `auth.api.verifyTOTP` **fora de qualquer transação**, sem segurar conexão do pool durante a verificação.
+7. Em caso de falha, finaliza a licença e incrementa a tentativa de forma atômica.
+8. Em caso de sucesso, finaliza a licença e limpa as tentativas.
 
 Lockout de step-up:
 
 - Máximo: 5 falhas.
 - Bloqueio: 15 minutos.
-- Armazenamento: tabela `verification`, identificador `step-up-attempts:<userId>`, valor JSON `{ failed, lockedUntil }`.
+- Licença de verificação: 30 segundos; só existe uma verificação em andamento por usuário.
+- Armazenamento: tabela `verification`, identificador `step-up-attempts:<userId>`, valor JSON `{ failed, lockedUntil, pendingUntil, lease }`.
 - O lockout de step-up **não escreve** em `two_factor.failedVerificationCount`/`lockedUntil`; esses campos pertencem ao lockout do Better Auth em fluxos de sign-in. Isso evita dupla contagem e contenção na mesma linha.
 
 Na UI:
 
 - O card "Confirmação sensível" recebe o código TOTP.
-- O botão "Confirmar código" chama `verifyStepUpAction` e libera a sessão por 5 minutos.
+- O botão "Confirmar código" chama `verifyStepUpAction`, que força uma nova validação TOTP e renova o `stepUpAt` mesmo quando a autorização atual ainda está dentro dos 5 minutos.
 - As actions também aceitam o código diretamente, então o botão é conveniente para endpoints chamados direto pelo client (por exemplo, cadastro de passkey e backup codes).
 
 ### 6.8. Endpoints protegidos por step-up
@@ -385,7 +386,7 @@ As Server Actions retornam `{ ok: true, data }` ou `{ ok: false, error: { code, 
 | `convertAnonymousToPermanentAction` | Não | Exige passkey e marca `isAnonymous = false` |
 | `disableTotpAction` | Sim, com TOTP ativo | Desativa TOTP |
 | `generateBackupCodesAction` | Sim, com TOTP ativo | Regenera backup codes do Better Auth |
-| `verifyStepUpAction` | Sim, com TOTP ativo | Apenas confirma o código e grava `stepUpAt` |
+| `verifyStepUpAction` | Sim, com TOTP ativo | Força a validação do código e renova `stepUpAt` |
 | `deletePasskeyAction` | Sim, com TOTP ativo | Remove passkey via Better Auth |
 | `generateRecoveryCodesAction` | Sim, com TOTP ativo | Gera códigos de recuperação |
 | `getRecoveryCodeStatusAction` | Não | Consulta códigos restantes |
@@ -429,6 +430,8 @@ Os fluxos são cobertos por `apps/web/src/server/auth-flows.test.ts` usando `mem
 - enrollment de TOTP;
 - bloqueio de `get-totp-uri` e de novo `enable` com TOTP ativo;
 - step-up obrigatório em endpoints sensíveis;
+- chamadas HTTP diretas a `generate`/`revoke` de recuperação sem step-up;
+- `get-totp-uri` e novo `enable` via HTTP não expõem semente com TOTP ativo;
 - código TOTP errado **não** concede step-up;
 - verifyTOTP válido libera `disableTwoFactor`;
 - geração de recuperação exige step-up quando TOTP está ativo.
@@ -457,7 +460,8 @@ bun run check-types
 - **`stepUpAt` somente no servidor:** `input: false` impede gravação pelo client.
 - **After hook só em sucesso:** um código errado não pode liberar a sessão.
 - **Tentativas de step-up separadas de `two_factor`:** evita dupla contagem com o lockout do Better Auth e evita contenção na mesma linha.
-- **`verifyTOTP` fora da transação:** o lockout é atualizado depois da verificação, sem manter transação aberta durante chamadas do Better Auth.
+- **`verifyTOTP` fora da transação:** o lockout é atualizado depois da verificação, sem manter transação/conexão aberta durante chamadas do Better Auth.
+- **Admissão atômica:** o lockout e a licença de verificação são checados/gravados em transação curta com advisory lock; não há duas verificações concorrentes do mesmo usuário.
 - **Recuperação com hash + uso único:** o valor em texto claro nunca é persistido.
 - **E-mail placeholder reservado:** o domínio `anonymous.gauss.invalid` não pode ser escolhido como e-mail real.
 - **Auth tables sem RLS:** decisão intencional documentada na migration de RLS; o isolamento de dados de domínio continua via `withDbContext`.

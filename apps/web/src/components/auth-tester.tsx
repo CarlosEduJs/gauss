@@ -157,6 +157,9 @@ export function AuthTester() {
 		setRecoveryRemaining(null);
 		setStepUpCode("");
 		setTotpCode("");
+		setEmail("");
+		setPasskeyName("");
+		setRecoveryCode("");
 
 		if (!userId) {
 			return;

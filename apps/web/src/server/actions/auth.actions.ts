@@ -251,7 +251,7 @@ export async function verifyStepUpAction(
 			throw new ValidationError("Código TOTP inválido.");
 		}
 
-		await requireTotpStepUp(parsed.data?.totpCode);
+		await requireTotpStepUp(parsed.data?.totpCode, { force: true });
 		return { ok: true, data: { verified: true } };
 	} catch (error) {
 		return { ok: false, error: toActionError(error) };
