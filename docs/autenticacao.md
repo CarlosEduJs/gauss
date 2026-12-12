@@ -14,6 +14,18 @@ O Gauss usa **Better Auth** com uma autenticação **sem senha** e **anonymous-f
 4. Códigos de recuperação são uma alternativa de login e de recuperação de acesso.
 5. Não existe login por e-mail/senha: `emailAndPassword.enabled` é `false` e nenhum fluxo grava senha em `account.password`.
 
+```mermaid
+flowchart LR
+    Start(["Jogador chega"]) --> Anon["Sessão anônima"]
+    Anon --> Passkey["Cadastra passkey"]
+    Passkey --> Perm["Conta permanente<br/>(mesmo user.id)"]
+    Perm -. opcional .-> Totp["Ativa TOTP"]
+    Totp --> StepUp["Step-up em<br/>operações sensíveis"]
+    Perm -. opcional .-> Codes["Gera códigos<br/>de recuperação"]
+    Perm --> Login["Login com passkey"]
+    Codes --> RecLogin["Login com código<br/>de recuperação"]
+```
+
 Princípios de segurança adotados:
 
 - A conta anônima preserva o mesmo `user.id` após a conversão; o progresso não é migrado nem duplicado.
@@ -39,6 +51,46 @@ Princípios de segurança adotados:
 | Client | `apps/web/src/lib/auth-client.ts` | Plugins `anonymous`, `passkey`, `twoFactor` e inferência de campos |
 | Tela de teste | `apps/web/src/app/auth/page.tsx` + `auth-tester.tsx` | Exercita todos os fluxos em `/auth` |
 | Schema | `packages/db/src/schema/auth.ts` | Tabelas `user`, `session`, `account`, `verification`, `two_factor`, `recovery_code`, `passkey` |
+
+```mermaid
+flowchart TB
+    subgraph Browser["Navegador"]
+        UI["Tela /auth<br/>auth-tester.tsx"]
+        Client["authClient<br/>auth-client.ts"]
+    end
+
+    subgraph Web["apps/web (servidor)"]
+        Handler["Handler HTTP<br/>/api/auth/*"]
+        Actions["Server Actions<br/>auth.actions.ts"]
+        Session["session.ts<br/>requireSession"]
+        StepUp["step-up.ts<br/>requireTotpStepUp"]
+        Instance["auth.ts<br/>+ nextCookies"]
+    end
+
+    subgraph AuthPkg["packages/auth"]
+        Core["Better Auth<br/>index.ts"]
+        Guards["Guards<br/>anônimo e step-up"]
+        Recovery["Plugin<br/>recovery-codes"]
+    end
+
+    DB[("Neon via Drizzle<br/>packages/db")]
+
+    UI --> Client
+    UI --> Actions
+    Client --> Handler
+    Handler --> Instance
+    Actions --> Session
+    Actions --> StepUp
+    Actions --> Instance
+    Session --> Instance
+    StepUp --> Instance
+    StepUp --> DB
+    Instance --> Core
+    Core --> Guards
+    Core --> Recovery
+    Core --> DB
+    Recovery --> DB
+```
 
 ### 2.1. Ordem dos plugins
 
@@ -133,6 +185,41 @@ Sessão:
 
 As FKs de `session`, `passkey`, `two_factor` e `recovery_code` usam `ON DELETE CASCADE`.
 
+```mermaid
+erDiagram
+    user ||--o{ session : "tem"
+    user ||--o{ account : "tem"
+    user ||--o{ passkey : "tem"
+    user ||--o{ two_factor : "tem"
+    user ||--o{ recovery_code : "tem"
+
+    user {
+        string id PK
+        string email UK
+        string role
+        string handle UK
+        boolean isAnonymous
+        boolean emailIsPlaceholder
+        boolean twoFactorEnabled
+    }
+    session {
+        string token
+        date step_up_at
+    }
+    two_factor {
+        string backup_codes "criptografados"
+        int failedVerificationCount
+        date lockedUntil
+    }
+    recovery_code {
+        string code_hash UK "SHA-256"
+    }
+    verification {
+        string identifier "step-up-attempts:userId"
+        string value "JSON de tentativas"
+    }
+```
+
 ### 4.3. Migrations relacionadas
 
 - `20261212005024_recovery_codes`: cria `recovery_code`.
@@ -153,6 +240,21 @@ bun run db:migrate
 | Permanente sem TOTP | `false` | `false` | Sim | Sim | Sim |
 | Permanente com TOTP | `false` | `true` | Sim | Não (já ativo) | Sim, com step-up |
 
+```mermaid
+stateDiagram-v2
+    state "Anônima" as Anon
+    state "Permanente sem TOTP" as Perm
+    state "Permanente com TOTP" as Totp
+
+    [*] --> Anon : signIn.anonymous
+    Anon --> Perm : converter (exige passkey)
+    Perm --> Totp : enable + verifyTotp
+    Totp --> Perm : desativar (step-up)
+    Anon --> [*] : excluir conta
+    Perm --> [*] : excluir conta
+    Totp --> [*] : excluir conta (step-up)
+```
+
 E-mails:
 
 - Conta anônima: e-mail sintético `<algo>@anonymous.gauss.invalid`, `emailIsPlaceholder = true`.
@@ -172,6 +274,22 @@ E-mails:
    - não pode ativar TOTP (`ANONYMOUS_TOTP_NOT_ALLOWED`);
    - não pode gerar códigos de recuperação.
 
+```mermaid
+sequenceDiagram
+    actor J as Jogador
+    participant UI as UI / authClient
+    participant BA as Better Auth
+    participant DB as Banco
+
+    J->>UI: Começar a jogar
+    UI->>BA: signIn.anonymous()
+    BA->>BA: Gera e-mail sintético
+    BA->>BA: user.create.before define emailIsPlaceholder
+    BA->>DB: Cria user e session
+    BA-->>UI: Cookie de sessão
+    UI-->>J: Sessão anônima ativa
+```
+
 ### 6.2. Cadastrar passkey
 
 1. A UI chama `authClient.passkey.addPasskey()`.
@@ -181,6 +299,30 @@ E-mails:
 3. O endpoint de verificação grava a credencial em `passkey`.
 4. Quando TOTP já está ativo, `/passkey/verify-registration` exige step-up recente (`STEP_UP_REQUIRED`).
 5. Passkeys podem ter nome, ser listadas e removidas.
+
+```mermaid
+sequenceDiagram
+    actor J as Jogador
+    participant UI as UI / authClient
+    participant A as Autenticador
+    participant BA as Better Auth
+    participant DB as Banco
+
+    J->>UI: Cadastrar passkey
+    UI->>BA: generate-register-options
+    BA-->>UI: Challenge e opções
+    UI->>A: Cerimônia WebAuthn
+    A-->>J: Pede confirmação
+    J->>A: Confirma
+    A-->>UI: Credencial assinada
+    UI->>BA: POST /passkey/verify-registration
+    alt TOTP ativo sem step-up recente
+        BA-->>UI: 403 STEP_UP_REQUIRED
+    else Permitido
+        BA->>DB: Grava em passkey
+        BA-->>UI: Sucesso
+    end
+```
 
 ### 6.3. Converter conta anônima em permanente
 
@@ -193,12 +335,48 @@ E-mails:
 
 A passkey é obrigatória para impedir que uma conta sem nenhum fator de autenticação se torne permanente.
 
+```mermaid
+flowchart TD
+    A(["convertAnonymousToPermanentAction"]) --> B{"Há sessão?"}
+    B -- Não --> E1["401 unauthorized"]
+    B -- Sim --> C{"Conta anônima?"}
+    C -- Não --> OK1["Sucesso sem alterações"]
+    C -- Sim --> D{"Tem pelo menos<br/>uma passkey?"}
+    D -- Não --> E2["Erro: conversão recusada"]
+    D -- Sim --> F["isAnonymous = false<br/>mesmo user.id"]
+    F --> OK2["Conta permanente"]
+```
+
 ### 6.4. Login com passkey
 
 1. A UI chama `authClient.signIn.passkey()`.
 2. O Better Auth executa a cerimônia de autenticação WebAuthn.
 3. Em caso de sucesso, uma nova sessão é criada e o cookie é atualizado.
 4. O login é discoverable: não exige informar e-mail previamente.
+
+```mermaid
+sequenceDiagram
+    actor J as Jogador
+    participant UI as UI / authClient
+    participant A as Autenticador
+    participant BA as Better Auth
+    participant DB as Banco
+
+    J->>UI: Entrar com passkey
+    UI->>BA: signIn.passkey() pede opções
+    BA-->>UI: Challenge
+    UI->>A: Cerimônia WebAuthn (discoverable)
+    J->>A: Escolhe a passkey e confirma
+    A-->>UI: Asserção assinada
+    UI->>BA: Envia asserção
+    BA->>DB: Busca passkey e valida
+    alt Válida
+        BA->>DB: Cria nova session
+        BA-->>UI: Cookie atualizado
+    else Inválida
+        BA-->>UI: Erro
+    end
+```
 
 ### 6.5. Definir, alterar ou remover e-mail
 
@@ -222,6 +400,27 @@ Fluxo da UI: `updateEmailAction` / `removeEmailAction`.
 
 O endpoint nativo `/change-email` também está na lista de step-up; a UI prioriza as actions para manter validações e mensagens consistentes.
 
+```mermaid
+flowchart TD
+    U(["updateEmailAction"]) --> V{"E-mail válido?<br/>(Zod)"}
+    V -- Não --> E422["422 validation_error"]
+    V -- Sim --> S{"requireTotpStepUp"}
+    S -- Falha --> ES["Erro de step-up"]
+    S -- OK --> D{"Domínio reservado?"}
+    D -- Sim --> ER["Rejeita"]
+    D -- Não --> M{"E-mail mudou?"}
+    M -- Não --> OK["Sucesso"]
+    M -- Sim --> DUP{"Já está em uso?"}
+    DUP -- Sim --> E409["409 conflict"]
+    DUP -- Não --> UP["Atualiza email<br/>emailVerified = false<br/>emailIsPlaceholder = false"]
+    UP --> OK
+
+    R(["removeEmailAction"]) --> S2{"requireTotpStepUp"}
+    S2 -- Falha --> ES
+    S2 -- OK --> RM["E-mail placeholder removed-userId<br/>emailIsPlaceholder = true<br/>emailVerified = false"]
+    RM --> OK
+```
+
 ### 6.6. Ativar TOTP
 
 1. A conta precisa ser permanente.
@@ -239,6 +438,35 @@ Restrições:
 - TOTP já ativo: `/two-factor/enable` e `/two-factor/get-totp-uri` retornam `TOTP_URI_LOCKED`.
 - Para reconfigurar, é necessário desativar o TOTP atual primeiro.
 
+```mermaid
+sequenceDiagram
+    actor J as Jogador
+    participant UI as UI / authClient
+    participant BA as Better Auth + guards
+    participant DB as Banco
+
+    J->>UI: Ativar TOTP
+    UI->>BA: POST /two-factor/enable
+    alt Conta anônima
+        BA-->>UI: 400 ANONYMOUS_TOTP_NOT_ALLOWED
+    else TOTP já ativo
+        BA-->>UI: 403 TOTP_URI_LOCKED
+    else Permitido
+        BA->>DB: Grava segredo e backup codes criptografados
+        BA-->>UI: URI otpauth e backup codes
+        UI-->>J: QR code (qrcode.react)
+        J->>UI: Código de 6 dígitos
+        UI->>BA: verifyTotp(code)
+        alt Código válido
+            BA->>DB: verified = true e twoFactorEnabled = true
+            BA->>DB: after hook grava stepUpAt na sessão atual ou nova
+            BA-->>UI: TOTP ativo
+        else Código inválido
+            BA-->>UI: 401 INVALID_CODE (sem stepUpAt)
+        end
+    end
+```
+
 ### 6.7. Step-up (confirmação sensível)
 
 O step-up é exigido quando `user.twoFactorEnabled = true` e a sessão não tem `stepUpAt` recente (até 5 minutos).
@@ -253,6 +481,32 @@ No servidor (`requireTotpStepUp`):
 6. Executa `auth.api.verifyTOTP` **fora de qualquer transação**, sem segurar conexão do pool durante a verificação.
 7. Em caso de falha, finaliza a licença e incrementa a tentativa de forma atômica.
 8. Em caso de sucesso, finaliza a licença e limpa as tentativas.
+
+```mermaid
+flowchart TD
+    A(["requireTotpStepUp"]) --> B{"Sessão válida?"}
+    B -- Não --> E401["401 unauthorized"]
+    B -- Sim --> C{"TOTP ativo?"}
+    C -- Não --> OK(["Libera"])
+    C -- Sim --> D{"stepUpAt com<br/>até 5 minutos?"}
+    D -- Sim --> OK
+    D -- Não --> F{"Código com<br/>6 dígitos?"}
+    F -- Não --> E422["422 validation_error"]
+    F -- Sim --> G["Transação curta<br/>advisory lock + lease"]
+    G --> H{"Lockout ativo ou<br/>verificação em andamento?"}
+    H -- Sim --> E403["Rejeita"]
+    H -- Não --> I["auth.api.verifyTOTP<br/>fora de transação"]
+    I --> J{"Código válido?"}
+    J -- Não --> K["Finaliza licença<br/>incrementa tentativas"]
+    K --> L{"5 falhas?"}
+    L -- Sim --> M["Bloqueia por 15 minutos"]
+    L -- Não --> ERR["Erro"]
+    M --> ERR
+    J -- Sim --> N["Finaliza licença<br/>limpa tentativas"]
+    N --> OK
+```
+
+`verifyStepUpAction` é a exceção ao atalho dos 5 minutos: ela força uma nova validação do código.
 
 Lockout de step-up:
 
@@ -282,6 +536,19 @@ Na UI:
 | `POST /two-factor/generate-backup-codes` | Geração de novos backup codes |
 
 Sem `stepUpAt` recente, todos retornam `403 STEP_UP_REQUIRED`.
+
+```mermaid
+flowchart TD
+    A(["Requisição a /api/auth/*"]) --> B{"Rota na lista<br/>sensível?"}
+    B -- Não --> OK(["Segue para o endpoint"])
+    B -- Sim --> C{"TOTP ativo?"}
+    C -- Não --> OK
+    C -- Sim --> D{"stepUpAt recente?"}
+    D -- Sim --> OK
+    D -- Não --> E["403 STEP_UP_REQUIRED"]
+```
+
+O diagrama mostra apenas o guard de step-up; as demais regras de cada endpoint (sessão, conta anônima etc.) continuam valendo.
 
 ### 6.9. Backup codes do TOTP
 
@@ -313,6 +580,17 @@ Endpoints:
 
 O endpoint de verificação não exige sessão existente: ele é o mecanismo de login por recuperação. Um código já usado retorna erro.
 
+```mermaid
+flowchart TD
+    A(["POST /recovery-codes/generate"]) --> B{"Conta anônima?"}
+    B -- Sim --> E1["Bloqueado"]
+    B -- Não --> C{"TOTP ativo sem<br/>step-up recente?"}
+    C -- Sim --> E2["403 STEP_UP_REQUIRED"]
+    C -- Não --> D["Gera códigos XXXXX-XXXXX"]
+    D --> F["Transação: apaga antigos<br/>e grava hashes SHA-256"]
+    F --> G["Retorna os códigos ao jogador"]
+```
+
 ### 6.11. Login com código de recuperação
 
 1. Na tela `/auth`, o jogador informa o código.
@@ -323,6 +601,27 @@ O endpoint de verificação não exige sessão existente: ele é o mecanismo de 
 6. O cookie de sessão é atualizado.
 7. A UI chama `refetch`/`refreshLists` para carregar o estado autenticado.
 
+```mermaid
+sequenceDiagram
+    actor J as Jogador
+    participant UI as Tela /auth
+    participant P as Plugin recoveryCodes
+    participant DB as Banco
+
+    J->>UI: Informa o código
+    UI->>P: POST /recovery-codes/verify
+    P->>P: Normaliza e calcula SHA-256
+    P->>DB: consumeOne(hash)
+    alt Código encontrado
+        DB-->>P: Registro removido
+        P->>DB: Carrega user e cria session
+        P-->>UI: Cookie atualizado
+        UI->>UI: refetch e refreshLists
+    else Inválido ou já usado
+        P-->>UI: Erro
+    end
+```
+
 ### 6.12. Desativar TOTP
 
 1. A UI chama `disableTotpAction` com o código de step-up.
@@ -331,12 +630,47 @@ O endpoint de verificação não exige sessão existente: ele é o mecanismo de 
 4. O Better Auth remove o registro de `two_factor`, marca `user.twoFactorEnabled = false` e rotaciona a sessão.
 5. A UI limpa o setup local e recarrega a sessão.
 
+```mermaid
+sequenceDiagram
+    participant UI as UI
+    participant Ac as disableTotpAction
+    participant S as requireTotpStepUp
+    participant BA as Better Auth
+    participant DB as Banco
+
+    UI->>Ac: Código TOTP
+    Ac->>S: Verifica step-up
+    alt Negado
+        S-->>Ac: Erro
+        Ac-->>UI: ok false
+    else Liberado
+        S-->>Ac: OK
+        Ac->>BA: auth.api.disableTwoFactor
+        BA->>DB: Remove two_factor e twoFactorEnabled = false
+        BA->>DB: Rotaciona a sessão
+        Ac-->>UI: ok true
+        UI->>UI: Limpa setup e recarrega sessão
+    end
+```
+
 ### 6.13. Excluir conta
 
 1. A UI pede confirmação.
 2. `deleteAccountAction` executa `requireTotpStepUp`.
 3. Chama `auth.api.deleteUser`.
 4. O usuário é removido e as FKs em cascata limpam sessões, passkeys, TOTP e códigos de recuperação.
+
+```mermaid
+flowchart TD
+    A(["Excluir conta"]) --> B{"Jogador confirma?"}
+    B -- Não --> X["Cancela"]
+    B -- Sim --> C["deleteAccountAction"]
+    C --> D{"requireTotpStepUp"}
+    D -- Negado --> E["Erro"]
+    D -- Liberado --> F["auth.api.deleteUser"]
+    F --> G["Remove user"]
+    G --> H["CASCADE: session, passkey,<br/>two_factor, recovery_code"]
+```
 
 ### 6.14. Gerenciar sessões
 
@@ -500,7 +834,7 @@ A verificação de e-mail é independente da existência de uma passkey. São me
 
 A implementação dessa política ocorrerá após a integração com um provedor de envio de e-mails.
 
-## 13. Próximos passos sugeridos
+## 14. Próximos passos sugeridos
 
 1. Adicionar verificação de e-mail real quando houver provedor de envio.
 2. Avaliar rate limiting dedicado para `/recovery-codes/verify` e `/two-factor/verify-totp`.
