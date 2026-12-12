@@ -20,7 +20,7 @@ export type RecoveryCodesOptions = {
 };
 
 export function normalizeRecoveryCode(code: string): string {
-	return code.toUpperCase().replace(/[^2-9A-Z]/g, "");
+	return code.toUpperCase().replace(/[^2-9A-HJ-NP-Z]/g, "");
 }
 
 export function hashRecoveryCode(code: string): string {
