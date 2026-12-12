@@ -10,10 +10,12 @@ const STEP_UP_TTL_MS = 5 * 60 * 1000;
 const STEP_UP_PATHS = new Set([
 	"/change-email",
 	"/delete-user",
+	"/passkey/verify-registration",
 	"/passkey/delete-passkey",
 	"/recovery-codes/generate",
 	"/recovery-codes/revoke",
 	"/two-factor/disable",
+	"/two-factor/generate-backup-codes",
 ]);
 
 type GuardSession = {
@@ -30,7 +32,9 @@ type GuardSession = {
 export const STEP_UP_REQUIRED_MESSAGE =
 	"Confirme com um código TOTP antes de continuar.";
 
-function isRecentStepUp(value: Date | string | null | undefined): boolean {
+export function isRecentStepUp(
+	value: Date | string | null | undefined,
+): boolean {
 	if (!value) {
 		return false;
 	}
@@ -44,7 +48,9 @@ export function stepUpGuards() {
 		hooks: {
 			before: [
 				{
-					matcher: (ctx) => ctx.path === "/two-factor/get-totp-uri",
+					matcher: (ctx) =>
+						ctx.path === "/two-factor/get-totp-uri" ||
+						ctx.path === "/two-factor/enable",
 					handler: createAuthMiddleware(async (ctx) => {
 						const session = (await getSessionFromCtx(ctx, {
 							disableRefresh: true,
@@ -83,6 +89,13 @@ export function stepUpGuards() {
 				{
 					matcher: (ctx) => ctx.path === "/two-factor/verify-totp",
 					handler: createAuthMiddleware(async (ctx) => {
+						if (
+							!ctx.context.returned ||
+							ctx.context.returned instanceof APIError
+						) {
+							return;
+						}
+
 						const session = (await getSessionFromCtx(ctx, {
 							disableRefresh: true,
 						})) as GuardSession | null;
@@ -91,27 +104,11 @@ export function stepUpGuards() {
 							return;
 						}
 
-						const sessions = await ctx.context.internalAdapter.listSessions(
-							session.user.id,
-							{ onlyActiveSessions: true },
-						);
-						const target =
-							sessions.find(
-								(candidate) => candidate.token === session.session.token,
-							) ??
-							sessions
-								.sort((a, b) => {
-									const aTime = new Date(a.createdAt).getTime();
-									const bTime = new Date(b.createdAt).getTime();
-									return aTime - bTime;
-								})
-								.at(-1);
+						const target = ctx.context.newSession?.session ?? session.session;
 
-						if (target) {
-							await ctx.context.internalAdapter.updateSession(target.token, {
-								stepUpAt: new Date(),
-							});
-						}
+						await ctx.context.internalAdapter.updateSession(target.token, {
+							stepUpAt: new Date(),
+						});
 					}),
 				},
 			],

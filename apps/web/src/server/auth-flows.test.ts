@@ -320,6 +320,20 @@ describe("endpoint step-up guards", () => {
 		expect(error.body?.code).toBe("TOTP_URI_LOCKED");
 	});
 
+	test("enabling TOTP is blocked when it is already active", async () => {
+		const auth = createTestAuth();
+		const created = await createPermanentUser(auth, "enable-again@example.com");
+		const { cookie } = await enableTotpAndVerify(auth, created.cookie);
+
+		const error = await captureApiError(
+			auth.api.enableTwoFactor({
+				headers: headersWith(cookie),
+				body: { method: "totp" },
+			}),
+		);
+		expect(error.body?.code).toBe("TOTP_URI_LOCKED");
+	});
+
 	test("sensitive endpoints reject requests without recent step-up", async () => {
 		const auth = createTestAuth();
 		const created = await createPermanentUser(auth, "guard@example.com");
@@ -351,6 +365,32 @@ describe("endpoint step-up guards", () => {
 			const error = await captureApiError(attempt());
 			expect(error.body?.code).toBe("STEP_UP_REQUIRED");
 		}
+	});
+
+	test("wrong TOTP code does not grant step-up for disabling", async () => {
+		const auth = createTestAuth();
+		const created = await createPermanentUser(auth, "wrong-stepup@example.com");
+		const { secret, cookie } = await enableTotpAndVerify(auth, created.cookie);
+		await clearStepUp(auth, cookie);
+
+		const { code } = await auth.api.generateTOTP({ body: { secret } });
+		const wrongCode = `${code[0] === "0" ? "1" : "0"}${code.slice(1)}`;
+
+		const invalid = await captureApiError(
+			auth.api.verifyTOTP({
+				headers: headersWith(cookie),
+				body: { code: wrongCode },
+			}),
+		);
+		expect(invalid.body?.code).toBe("INVALID_CODE");
+
+		const denied = await captureApiError(
+			auth.api.disableTwoFactor({
+				headers: headersWith(cookie),
+				body: {},
+			}),
+		);
+		expect(denied.body?.code).toBe("STEP_UP_REQUIRED");
 	});
 
 	test("verifying TOTP admits disabling TOTP", async () => {

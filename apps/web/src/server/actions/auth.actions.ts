@@ -215,6 +215,49 @@ export async function disableTotpAction(
 	}
 }
 
+export async function generateBackupCodesAction(
+	input?: unknown,
+): Promise<ActionResult<{ backupCodes: string[] }>> {
+	try {
+		const parsed = recoveryCodesSchema.safeParse(input);
+		if (!parsed.success) {
+			throw new ValidationError("Código TOTP inválido.");
+		}
+
+		await requireTotpStepUp(parsed.data?.totpCode);
+
+		try {
+			const result = await auth.api.generateBackupCodes({
+				headers: await headers(),
+				body: {},
+			});
+			return { ok: true, data: { backupCodes: result.backupCodes } };
+		} catch (error) {
+			throw new ValidationError(
+				apiErrorMessage(error, "Falha ao gerar códigos de recuperação."),
+			);
+		}
+	} catch (error) {
+		return { ok: false, error: toActionError(error) };
+	}
+}
+
+export async function verifyStepUpAction(
+	input?: unknown,
+): Promise<ActionResult<{ verified: true }>> {
+	try {
+		const parsed = recoveryCodesSchema.safeParse(input);
+		if (!parsed.success) {
+			throw new ValidationError("Código TOTP inválido.");
+		}
+
+		await requireTotpStepUp(parsed.data?.totpCode);
+		return { ok: true, data: { verified: true } };
+	} catch (error) {
+		return { ok: false, error: toActionError(error) };
+	}
+}
+
 export async function deletePasskeyAction(
 	input: unknown,
 ): Promise<ActionResult<{ id: string }>> {

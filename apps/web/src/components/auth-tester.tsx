@@ -20,11 +20,13 @@ import {
 	deleteAccountAction,
 	deletePasskeyAction,
 	disableTotpAction,
+	generateBackupCodesAction,
 	generateRecoveryCodesAction,
 	getRecoveryCodeStatusAction,
 	removeEmailAction,
 	revokeRecoveryCodesAction,
 	updateEmailAction,
+	verifyStepUpAction,
 } from "@/server/actions/auth.actions";
 
 type PasskeyItem = {
@@ -289,18 +291,30 @@ export function AuthTester() {
 
 	async function generateBackupCodes() {
 		await run("backup-codes", async () => {
-			const { data, error } = await authClient.twoFactor.generateBackupCodes(
-				{},
-			);
-			if (error) {
-				throw new Error(error.message ?? "Falha ao gerar códigos.");
+			const result = await generateBackupCodesAction({
+				totpCode: stepUpCode,
+			});
+			if (!result.ok) {
+				throw new Error(result.error.message);
 			}
-			const nextBackupCodes = data?.backupCodes ?? [];
+			setStepUpCode("");
+			const nextBackupCodes = result.data.backupCodes;
 			setBackupCodes(nextBackupCodes);
 			setTotpSetup((current) =>
 				current ? { ...current, backupCodes: nextBackupCodes } : current,
 			);
 			toast.success("Novos códigos de recuperação gerados.");
+		});
+	}
+
+	async function confirmStepUp() {
+		await run("step-up", async () => {
+			const result = await verifyStepUpAction({ totpCode: stepUpCode });
+			if (!result.ok) {
+				throw new Error(result.error.message);
+			}
+			setStepUpCode("");
+			toast.success("Confirmação válida por alguns minutos.");
 		});
 	}
 
@@ -536,9 +550,12 @@ export function AuthTester() {
 										autoComplete="one-time-code"
 									/>
 								</div>
+								<Button onClick={confirmStepUp} disabled={busy === "step-up"}>
+									Confirmar código
+								</Button>
 								<p className="text-muted-foreground pb-1 text-xs">
-									Usado ao alterar/remover e-mail, remover passkey e excluir a
-									conta.
+									Vale por 5 minutos para alterar/remover e-mail, gerenciar
+									passkeys, desativar TOTP e gerar códigos de recuperação.
 								</p>
 							</CardContent>
 						</Card>
@@ -628,7 +645,11 @@ export function AuthTester() {
 							<div className="flex flex-wrap gap-2">
 								<Button
 									onClick={enableTotp}
-									disabled={busy === "enable-totp" || user.isAnonymous === true}
+									disabled={
+										busy === "enable-totp" ||
+										user.isAnonymous === true ||
+										user.twoFactorEnabled === true
+									}
 								>
 									Habilitar TOTP
 								</Button>
