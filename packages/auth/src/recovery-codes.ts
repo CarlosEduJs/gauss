@@ -82,23 +82,27 @@ export function recoveryCodes(options: RecoveryCodesOptions = {}) {
 						});
 					}
 
-					await ctx.context.adapter.deleteMany({
-						model: "recoveryCode",
-						where: [{ field: "userId", value: session.user.id }],
-					});
-
 					const codes: string[] = [];
 					for (let index = 0; index < count; index += 1) {
-						const code = generateRecoveryCode();
-						await ctx.context.adapter.create({
-							model: "recoveryCode",
-							data: {
-								codeHash: hashRecoveryCode(code),
-								userId: session.user.id,
-							},
-						});
-						codes.push(code);
+						codes.push(generateRecoveryCode());
 					}
+
+					await ctx.context.adapter.transaction(async (trx) => {
+						await trx.deleteMany({
+							model: "recoveryCode",
+							where: [{ field: "userId", value: session.user.id }],
+						});
+
+						for (const code of codes) {
+							await trx.create({
+								model: "recoveryCode",
+								data: {
+									codeHash: hashRecoveryCode(code),
+									userId: session.user.id,
+								},
+							});
+						}
+					});
 
 					return ctx.json({ codes });
 				},

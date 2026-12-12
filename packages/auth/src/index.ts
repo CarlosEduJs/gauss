@@ -7,6 +7,7 @@ import { anonymous, twoFactor } from "better-auth/plugins";
 
 import { anonymousAccountGuards } from "./anonymous-guards";
 import { recoveryCodes } from "./recovery-codes";
+import { stepUpGuards } from "./step-up-guards";
 
 export const ANONYMOUS_EMAIL_DOMAIN = "anonymous.gauss.invalid";
 
@@ -47,6 +48,13 @@ export function createAuth(
 			updateAge: 60 * 60 * 24,
 			freshAge: 60 * 60,
 			cookieCache: { enabled: false },
+			additionalFields: {
+				stepUpAt: {
+					type: "date",
+					required: false,
+					input: false,
+				},
+			},
 		},
 		user: {
 			additionalFields: {
@@ -112,6 +120,7 @@ export function createAuth(
 			anonymousAccountGuards(),
 			passkey({ rpName: "Gauss" }),
 			twoFactor({ issuer: "Gauss", allowPasswordless: true }),
+			stepUpGuards(),
 			recoveryCodes(),
 			...(options.plugins ?? []),
 		],

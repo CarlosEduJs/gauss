@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { randomBytes } from "node:crypto";
+import { passkey } from "@better-auth/passkey";
 import { isPlaceholderEmail } from "@gauss/auth";
 import { anonymousAccountGuards } from "@gauss/auth/anonymous-guards";
 import {
@@ -7,6 +8,7 @@ import {
 	normalizeRecoveryCode,
 	recoveryCodes,
 } from "@gauss/auth/recovery-codes";
+import { stepUpGuards } from "@gauss/auth/step-up-guards";
 import { betterAuth } from "better-auth";
 import { memoryAdapter } from "better-auth/adapters/memory";
 import { anonymous, twoFactor } from "better-auth/plugins";
@@ -24,10 +26,21 @@ function createTestAuth() {
 		}),
 		secret: randomBytes(32).toString("hex"),
 		baseURL: "http://localhost:3001",
+		session: {
+			additionalFields: {
+				stepUpAt: {
+					type: "date",
+					required: false,
+					input: false,
+				},
+			},
+		},
 		plugins: [
 			anonymous(),
 			anonymousAccountGuards(),
 			twoFactor({ issuer: "Gauss", allowPasswordless: true }),
+			passkey(),
+			stepUpGuards(),
 			recoveryCodes(),
 		],
 	});
@@ -61,6 +74,72 @@ async function createPermanentUser(auth: TestAuth, email: string) {
 		isAnonymous: false,
 	});
 	return { cookie, session };
+}
+
+const BASE32_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+
+function decodeBase32(input: string): string {
+	let bits = 0;
+	let value = 0;
+	const bytes: number[] = [];
+	for (const char of input.replace(/=+$/, "").toUpperCase()) {
+		const index = BASE32_ALPHABET.indexOf(char);
+		if (index === -1) {
+			throw new Error(`Invalid base32 character: ${char}`);
+		}
+		value = (value << 5) | index;
+		bits += 5;
+		if (bits >= 8) {
+			bits -= 8;
+			bytes.push((value >>> bits) & 0xff);
+		}
+	}
+	return new TextDecoder().decode(new Uint8Array(bytes));
+}
+
+async function enableTotpAndVerify(auth: TestAuth, cookie: string) {
+	const setup = await auth.api.enableTwoFactor({
+		headers: headersWith(cookie),
+		body: { method: "totp" },
+	});
+	if (setup.method !== "totp") {
+		throw new Error("Expected TOTP setup");
+	}
+	const encodedSecret = new URL(setup.totpURI).searchParams.get("secret");
+	if (!encodedSecret) {
+		throw new Error("TOTP secret not found");
+	}
+	const secret = decodeBase32(encodedSecret);
+	const nextCookie = await verifyTotp(auth, cookie, secret);
+	return { secret, cookie: nextCookie };
+}
+
+async function verifyTotp(
+	auth: TestAuth,
+	cookie: string,
+	secret: string,
+): Promise<string> {
+	const { code } = await auth.api.generateTOTP({ body: { secret } });
+	const response = await auth.api.verifyTOTP({
+		headers: headersWith(cookie),
+		body: { code },
+		asResponse: true,
+	});
+	if (!response.ok) {
+		throw new Error(`TOTP verification failed: ${response.status}`);
+	}
+	return cookieFrom(response) || cookie;
+}
+
+async function clearStepUp(auth: TestAuth, cookie: string) {
+	const session = await auth.api.getSession({ headers: headersWith(cookie) });
+	if (!session) {
+		throw new Error("Session not found");
+	}
+	const context = await auth.$context;
+	await context.internalAdapter.updateSession(session.session.token, {
+		stepUpAt: null,
+	});
 }
 
 async function captureApiError(promise: Promise<unknown>) {
@@ -226,6 +305,95 @@ describe("anonymous account guards", () => {
 		}
 		expect(result.totpURI).toContain("otpauth://totp/");
 		expect(result.backupCodes.length).toBeGreaterThan(0);
+	});
+});
+
+describe("endpoint step-up guards", () => {
+	test("get-totp-uri is blocked after enrollment", async () => {
+		const auth = createTestAuth();
+		const created = await createPermanentUser(auth, "uri@example.com");
+		const { cookie } = await enableTotpAndVerify(auth, created.cookie);
+
+		const error = await captureApiError(
+			auth.api.getTOTPURI({ headers: headersWith(cookie), body: {} }),
+		);
+		expect(error.body?.code).toBe("TOTP_URI_LOCKED");
+	});
+
+	test("sensitive endpoints reject requests without recent step-up", async () => {
+		const auth = createTestAuth();
+		const created = await createPermanentUser(auth, "guard@example.com");
+		const { cookie } = await enableTotpAndVerify(auth, created.cookie);
+		await clearStepUp(auth, cookie);
+
+		const attempts = [
+			() =>
+				auth.api.changeEmail({
+					headers: headersWith(cookie),
+					body: { newEmail: "new@example.com" },
+				}),
+			() => auth.api.deleteUser({ headers: headersWith(cookie), body: {} }),
+			() =>
+				auth.api.deletePasskey({
+					headers: headersWith(cookie),
+					body: { id: "missing" },
+				}),
+			() => auth.api.generateRecoveryCodes({ headers: headersWith(cookie) }),
+			() => auth.api.revokeRecoveryCodes({ headers: headersWith(cookie) }),
+			() =>
+				auth.api.disableTwoFactor({
+					headers: headersWith(cookie),
+					body: {},
+				}),
+		];
+
+		for (const attempt of attempts) {
+			const error = await captureApiError(attempt());
+			expect(error.body?.code).toBe("STEP_UP_REQUIRED");
+		}
+	});
+
+	test("verifying TOTP admits disabling TOTP", async () => {
+		const auth = createTestAuth();
+		const created = await createPermanentUser(auth, "disable@example.com");
+		const { secret, cookie } = await enableTotpAndVerify(auth, created.cookie);
+		await clearStepUp(auth, cookie);
+
+		const denied = await captureApiError(
+			auth.api.disableTwoFactor({
+				headers: headersWith(cookie),
+				body: {},
+			}),
+		);
+		expect(denied.body?.code).toBe("STEP_UP_REQUIRED");
+
+		const refreshedCookie = await verifyTotp(auth, cookie, secret);
+		const result = await auth.api.disableTwoFactor({
+			headers: headersWith(refreshedCookie),
+			body: {},
+		});
+		expect(result.status).toBe(true);
+	});
+
+	test("recovery generation requires step-up when TOTP is active", async () => {
+		const auth = createTestAuth();
+		const created = await createPermanentUser(
+			auth,
+			"recovery-stepup@example.com",
+		);
+		const { secret, cookie } = await enableTotpAndVerify(auth, created.cookie);
+		await clearStepUp(auth, cookie);
+
+		const denied = await captureApiError(
+			auth.api.generateRecoveryCodes({ headers: headersWith(cookie) }),
+		);
+		expect(denied.body?.code).toBe("STEP_UP_REQUIRED");
+
+		const refreshedCookie = await verifyTotp(auth, cookie, secret);
+		const { codes } = await auth.api.generateRecoveryCodes({
+			headers: headersWith(refreshedCookie),
+		});
+		expect(codes).toHaveLength(10);
 	});
 });
 

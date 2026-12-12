@@ -11,7 +11,7 @@ import {
 import { Input } from "@gauss/ui/components/input";
 import { Label } from "@gauss/ui/components/label";
 import { QRCodeSVG } from "qrcode.react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { authClient } from "@/lib/auth-client";
@@ -19,6 +19,7 @@ import {
 	convertAnonymousToPermanentAction,
 	deleteAccountAction,
 	deletePasskeyAction,
+	disableTotpAction,
 	generateRecoveryCodesAction,
 	getRecoveryCodeStatusAction,
 	removeEmailAction,
@@ -81,6 +82,8 @@ export function AuthTester() {
 		null,
 	);
 
+	const requestEpoch = useRef(0);
+
 	const userId = sessionData?.user.id;
 	const isAnonymous = sessionData?.user.isAnonymous ?? false;
 
@@ -103,7 +106,11 @@ export function AuthTester() {
 	);
 
 	const loadPasskeys = useCallback(async () => {
+		const epoch = requestEpoch.current;
 		const { data, error } = await authClient.passkey.listUserPasskeys();
+		if (requestEpoch.current !== epoch) {
+			return;
+		}
 		if (error) {
 			throw new Error(error.message ?? "Falha ao listar passkeys.");
 		}
@@ -111,7 +118,11 @@ export function AuthTester() {
 	}, []);
 
 	const loadSessions = useCallback(async () => {
+		const epoch = requestEpoch.current;
 		const { data, error } = await authClient.listSessions();
+		if (requestEpoch.current !== epoch) {
+			return;
+		}
 		if (error) {
 			throw new Error(error.message ?? "Falha ao listar sessões.");
 		}
@@ -119,7 +130,11 @@ export function AuthTester() {
 	}, []);
 
 	const loadRecoveryStatus = useCallback(async () => {
+		const epoch = requestEpoch.current;
 		const result = await getRecoveryCodeStatusAction();
+		if (requestEpoch.current !== epoch) {
+			return;
+		}
 		if (!result.ok) {
 			throw new Error(result.error.message);
 		}
@@ -131,21 +146,25 @@ export function AuthTester() {
 	}, [loadPasskeys, loadSessions]);
 
 	useEffect(() => {
-		if (!userId) {
-			setPasskeys([]);
-			setSessions([]);
-			return;
-		}
-		void refreshLists().catch((error) => toast.error(messageOf(error)));
-	}, [userId, refreshLists]);
+		requestEpoch.current += 1;
+		setPasskeys([]);
+		setSessions([]);
+		setTotpSetup(null);
+		setBackupCodes(null);
+		setRecoveryCodes(null);
+		setRecoveryRemaining(null);
+		setStepUpCode("");
+		setTotpCode("");
 
-	useEffect(() => {
-		if (!userId || isAnonymous) {
-			setRecoveryRemaining(null);
+		if (!userId) {
 			return;
 		}
-		void loadRecoveryStatus().catch(() => setRecoveryRemaining(null));
-	}, [userId, isAnonymous, loadRecoveryStatus]);
+
+		void refreshLists().catch((error) => toast.error(messageOf(error)));
+		if (!isAnonymous) {
+			void loadRecoveryStatus().catch(() => setRecoveryRemaining(null));
+		}
+	}, [userId, isAnonymous, refreshLists, loadRecoveryStatus]);
 
 	async function refreshSession() {
 		await refetch();
@@ -229,6 +248,7 @@ export function AuthTester() {
 				throw new Error(error.message ?? "Falha ao habilitar TOTP.");
 			}
 			if (data?.method === "totp") {
+				setBackupCodes(null);
 				setTotpSetup({
 					totpURI: data.totpURI,
 					backupCodes: data.backupCodes,
@@ -254,10 +274,14 @@ export function AuthTester() {
 
 	async function disableTotp() {
 		await run("disable-totp", async () => {
-			const { error } = await authClient.twoFactor.disable({});
-			if (error) {
-				throw new Error(error.message ?? "Falha ao desativar TOTP.");
+			const result = await disableTotpAction({ totpCode: stepUpCode });
+			if (!result.ok) {
+				throw new Error(result.error.message);
 			}
+			setStepUpCode("");
+			setTotpCode("");
+			setTotpSetup(null);
+			setBackupCodes(null);
 			await refreshSession();
 			toast.success("TOTP desativado.");
 		});
@@ -271,7 +295,11 @@ export function AuthTester() {
 			if (error) {
 				throw new Error(error.message ?? "Falha ao gerar códigos.");
 			}
-			setBackupCodes(data?.backupCodes ?? []);
+			const nextBackupCodes = data?.backupCodes ?? [];
+			setBackupCodes(nextBackupCodes);
+			setTotpSetup((current) =>
+				current ? { ...current, backupCodes: nextBackupCodes } : current,
+			);
 			toast.success("Novos códigos de recuperação gerados.");
 		});
 	}
@@ -521,7 +549,7 @@ export function AuthTester() {
 							<CardHeader>
 								<CardTitle>Converter conta anônima</CardTitle>
 								<CardDescription>
-									Adicione uma passkey (ou e-mail) antes de converter.
+									Adicione uma passkey antes de converter.
 								</CardDescription>
 							</CardHeader>
 							<CardContent>

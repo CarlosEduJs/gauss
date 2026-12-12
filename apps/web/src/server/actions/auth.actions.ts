@@ -52,6 +52,24 @@ function placeholderEmailForUser(userId: string): string {
 	return `removed-${userId}@${ANONYMOUS_EMAIL_DOMAIN}`;
 }
 
+function isUniqueViolation(error: unknown): boolean {
+	if (!error || typeof error !== "object") {
+		return false;
+	}
+
+	const direct = error as { code?: unknown; cause?: unknown };
+	if (direct.code === "23505") {
+		return true;
+	}
+
+	const cause = direct.cause;
+	return (
+		!!cause &&
+		typeof cause === "object" &&
+		(cause as { code?: unknown }).code === "23505"
+	);
+}
+
 function apiErrorMessage(error: unknown, fallback: string): string {
 	if (error && typeof error === "object" && "message" in error) {
 		const message = String((error as { message: unknown }).message);
@@ -90,10 +108,17 @@ export async function updateEmailAction(
 			throw new ConflictError("Este e-mail já está em uso.");
 		}
 
-		await db
-			.update(user)
-			.set({ email, emailVerified: false, emailIsPlaceholder: false })
-			.where(eq(user.id, session.user.id));
+		try {
+			await db
+				.update(user)
+				.set({ email, emailVerified: false, emailIsPlaceholder: false })
+				.where(eq(user.id, session.user.id));
+		} catch (error) {
+			if (isUniqueViolation(error)) {
+				throw new ConflictError("Este e-mail já está em uso.");
+			}
+			throw error;
+		}
 
 		return { ok: true, data: { email } };
 	} catch (error) {
@@ -140,12 +165,9 @@ export async function convertAnonymousToPermanentAction(): Promise<
 			.where(eq(passkey.userId, session.user.id))
 			.limit(1);
 
-		const hasPasskey = passkeys.length > 0;
-		const hasRealEmail = !session.user.emailIsPlaceholder;
-
-		if (!hasPasskey && !hasRealEmail) {
+		if (passkeys.length === 0) {
 			throw new ValidationError(
-				"Adicione uma passkey ou um e-mail antes de converter a conta.",
+				"Adicione uma passkey antes de converter a conta.",
 			);
 		}
 
@@ -160,6 +182,34 @@ export async function convertAnonymousToPermanentAction(): Promise<
 		}
 
 		return { ok: true, data: { isAnonymous: false } };
+	} catch (error) {
+		return { ok: false, error: toActionError(error) };
+	}
+}
+
+export async function disableTotpAction(
+	input?: unknown,
+): Promise<ActionResult<{ disabled: true }>> {
+	try {
+		const parsed = recoveryCodesSchema.safeParse(input);
+		if (!parsed.success) {
+			throw new ValidationError("Código TOTP inválido.");
+		}
+
+		await requireTotpStepUp(parsed.data?.totpCode);
+
+		try {
+			await auth.api.disableTwoFactor({
+				headers: await headers(),
+				body: {},
+			});
+		} catch (error) {
+			throw new ValidationError(
+				apiErrorMessage(error, "Falha ao desativar o TOTP."),
+			);
+		}
+
+		return { ok: true, data: { disabled: true } };
 	} catch (error) {
 		return { ok: false, error: toActionError(error) };
 	}
