@@ -598,24 +598,35 @@ export function AuthTester() {
 						</CardHeader>
 						<CardContent className="flex flex-col gap-3">
 							<div className="flex flex-wrap gap-2">
-								<Button onClick={enableTotp} disabled={busy === "enable-totp"}>
+								<Button
+									onClick={enableTotp}
+									disabled={busy === "enable-totp" || user.isAnonymous === true}
+								>
 									Habilitar TOTP
 								</Button>
-								<Button
-									variant="outline"
-									onClick={disableTotp}
-									disabled={busy === "disable-totp"}
-								>
-									Desativar TOTP
-								</Button>
+								{user.twoFactorEnabled ? (
+									<Button
+										variant="outline"
+										onClick={disableTotp}
+										disabled={busy === "disable-totp"}
+									>
+										Desativar TOTP
+									</Button>
+								) : null}
 								<Button
 									variant="outline"
 									onClick={generateBackupCodes}
-									disabled={busy === "backup-codes"}
+									disabled={busy === "backup-codes" || !user.twoFactorEnabled}
 								>
 									Gerar códigos de recuperação
 								</Button>
 							</div>
+							{user.isAnonymous ? (
+								<p className="text-muted-foreground text-xs">
+									Contas anônimas não podem ativar TOTP. Converta a conta em
+									permanente primeiro.
+								</p>
+							) : null}
 
 							{totpSetup ? (
 								<div className="flex flex-col gap-2 border p-2">

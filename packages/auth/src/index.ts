@@ -5,6 +5,7 @@ import * as schema from "@gauss/db/schema/auth";
 import { type BetterAuthPlugin, betterAuth } from "better-auth";
 import { anonymous, twoFactor } from "better-auth/plugins";
 
+import { anonymousAccountGuards } from "./anonymous-guards";
 import { recoveryCodes } from "./recovery-codes";
 
 export const ANONYMOUS_EMAIL_DOMAIN = "anonymous.gauss.invalid";
@@ -108,6 +109,7 @@ export function createAuth(
 		},
 		plugins: [
 			anonymous({ emailDomainName: ANONYMOUS_EMAIL_DOMAIN }),
+			anonymousAccountGuards(),
 			passkey({ rpName: "Gauss" }),
 			twoFactor({ issuer: "Gauss", allowPasswordless: true }),
 			recoveryCodes(),
