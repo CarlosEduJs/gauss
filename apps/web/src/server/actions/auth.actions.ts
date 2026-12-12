@@ -3,8 +3,10 @@
 import { ANONYMOUS_EMAIL_DOMAIN, isPlaceholderEmail } from "@gauss/auth";
 import { passkey, user } from "@gauss/db";
 import { and, eq, ne } from "drizzle-orm";
+import { headers } from "next/headers";
 import { z } from "zod";
 
+import { auth } from "../auth";
 import { db } from "../db";
 import {
 	ConflictError,
@@ -13,26 +15,61 @@ import {
 	ValidationError,
 } from "../errors";
 import { requireSession } from "../session";
+import { requireTotpStepUp } from "../step-up";
 import type { ActionResult } from "../types";
 
-const emailSchema = z.object({
+const totpCodeSchema = z.string().trim().optional();
+
+const updateEmailSchema = z.object({
 	email: z.email("E-mail inválido.").trim().toLowerCase(),
+	totpCode: totpCodeSchema,
 });
+
+const removeEmailSchema = z
+	.object({
+		totpCode: totpCodeSchema,
+	})
+	.optional();
+
+const deletePasskeySchema = z.object({
+	id: z.string().min(1),
+	totpCode: totpCodeSchema,
+});
+
+const deleteAccountSchema = z
+	.object({
+		totpCode: totpCodeSchema,
+	})
+	.optional();
+
+const recoveryCodesSchema = z
+	.object({
+		totpCode: totpCodeSchema,
+	})
+	.optional();
 
 function placeholderEmailForUser(userId: string): string {
 	return `removed-${userId}@${ANONYMOUS_EMAIL_DOMAIN}`;
+}
+
+function apiErrorMessage(error: unknown, fallback: string): string {
+	if (error && typeof error === "object" && "message" in error) {
+		const message = String((error as { message: unknown }).message);
+		return message === "" ? fallback : message;
+	}
+	return fallback;
 }
 
 export async function updateEmailAction(
 	input: unknown,
 ): Promise<ActionResult<{ email: string }>> {
 	try {
-		const parsed = emailSchema.safeParse(input);
+		const parsed = updateEmailSchema.safeParse(input);
 		if (!parsed.success) {
 			throw new ValidationError("E-mail inválido.");
 		}
 
-		const session = await requireSession();
+		const session = await requireTotpStepUp(parsed.data.totpCode);
 		const email = parsed.data.email;
 
 		if (isPlaceholderEmail(email)) {
@@ -64,11 +101,16 @@ export async function updateEmailAction(
 	}
 }
 
-export async function removeEmailAction(): Promise<
-	ActionResult<{ email: string }>
-> {
+export async function removeEmailAction(
+	input?: unknown,
+): Promise<ActionResult<{ email: string }>> {
 	try {
-		const session = await requireSession();
+		const parsed = removeEmailSchema.safeParse(input);
+		if (!parsed.success) {
+			throw new ValidationError("Código TOTP inválido.");
+		}
+
+		const session = await requireTotpStepUp(parsed.data?.totpCode);
 		const email = placeholderEmailForUser(session.user.id);
 
 		await db
@@ -118,6 +160,118 @@ export async function convertAnonymousToPermanentAction(): Promise<
 		}
 
 		return { ok: true, data: { isAnonymous: false } };
+	} catch (error) {
+		return { ok: false, error: toActionError(error) };
+	}
+}
+
+export async function deletePasskeyAction(
+	input: unknown,
+): Promise<ActionResult<{ id: string }>> {
+	try {
+		const parsed = deletePasskeySchema.safeParse(input);
+		if (!parsed.success) {
+			throw new ValidationError("Passkey inválida.");
+		}
+
+		await requireTotpStepUp(parsed.data.totpCode);
+
+		try {
+			await auth.api.deletePasskey({
+				headers: await headers(),
+				body: { id: parsed.data.id },
+			});
+		} catch (error) {
+			throw new ValidationError(
+				apiErrorMessage(error, "Falha ao remover passkey."),
+			);
+		}
+
+		return { ok: true, data: { id: parsed.data.id } };
+	} catch (error) {
+		return { ok: false, error: toActionError(error) };
+	}
+}
+
+export async function generateRecoveryCodesAction(
+	input?: unknown,
+): Promise<ActionResult<{ codes: string[] }>> {
+	try {
+		const parsed = recoveryCodesSchema.safeParse(input);
+		if (!parsed.success) {
+			throw new ValidationError("Código TOTP inválido.");
+		}
+
+		await requireTotpStepUp(parsed.data?.totpCode);
+
+		const { codes } = await auth.api.generateRecoveryCodes({
+			headers: await headers(),
+		});
+
+		return { ok: true, data: { codes } };
+	} catch (error) {
+		return { ok: false, error: toActionError(error) };
+	}
+}
+
+export async function getRecoveryCodeStatusAction(): Promise<
+	ActionResult<{ remaining: number }>
+> {
+	try {
+		const { remaining } = await auth.api.getRecoveryCodeStatus({
+			headers: await headers(),
+		});
+
+		return { ok: true, data: { remaining } };
+	} catch (error) {
+		return { ok: false, error: toActionError(error) };
+	}
+}
+
+export async function revokeRecoveryCodesAction(
+	input?: unknown,
+): Promise<ActionResult<{ remaining: number }>> {
+	try {
+		const parsed = recoveryCodesSchema.safeParse(input);
+		if (!parsed.success) {
+			throw new ValidationError("Código TOTP inválido.");
+		}
+
+		await requireTotpStepUp(parsed.data?.totpCode);
+
+		const { remaining } = await auth.api.revokeRecoveryCodes({
+			headers: await headers(),
+		});
+
+		return { ok: true, data: { remaining } };
+	} catch (error) {
+		return { ok: false, error: toActionError(error) };
+	}
+}
+
+export async function deleteAccountAction(
+	input?: unknown,
+): Promise<ActionResult<{ deleted: true }>> {
+	try {
+		const parsed = deleteAccountSchema.safeParse(input);
+		if (!parsed.success) {
+			throw new ValidationError("Código TOTP inválido.");
+		}
+
+		await requireTotpStepUp(parsed.data?.totpCode);
+
+		try {
+			await auth.api.deleteUser({
+				headers: await headers(),
+				body: {},
+			});
+		} catch (error) {
+			throw new ValidationError(
+				apiErrorMessage(error, "Falha ao excluir a conta."),
+			);
+		}
+
+		return { ok: true, data: { deleted: true } };
 	} catch (error) {
 		return { ok: false, error: toActionError(error) };
 	}

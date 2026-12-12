@@ -136,6 +136,21 @@ export const twoFactor = pgTable(
 	],
 );
 
+export const recoveryCode = pgTable(
+	"recovery_code",
+	{
+		id: text("id").primaryKey(),
+		codeHash: text("code_hash").notNull().unique(),
+		userId: text("user_id")
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		createdAt: timestamp("created_at", { withTimezone: true })
+			.defaultNow()
+			.notNull(),
+	},
+	(table) => [index("recovery_code_userId_idx").on(table.userId)],
+);
+
 export const passkey = pgTable(
 	"passkey",
 	{

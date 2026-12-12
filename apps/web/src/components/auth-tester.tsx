@@ -10,13 +10,19 @@ import {
 } from "@gauss/ui/components/card";
 import { Input } from "@gauss/ui/components/input";
 import { Label } from "@gauss/ui/components/label";
+import { QRCodeSVG } from "qrcode.react";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { authClient } from "@/lib/auth-client";
 import {
 	convertAnonymousToPermanentAction,
+	deleteAccountAction,
+	deletePasskeyAction,
+	generateRecoveryCodesAction,
+	getRecoveryCodeStatusAction,
 	removeEmailAction,
+	revokeRecoveryCodesAction,
 	updateEmailAction,
 } from "@/server/actions/auth.actions";
 
@@ -65,12 +71,18 @@ export function AuthTester() {
 	const [sessions, setSessions] = useState<SessionItem[]>([]);
 	const [passkeyName, setPasskeyName] = useState("");
 	const [email, setEmail] = useState("");
-	const [password, setPassword] = useState("");
 	const [totpCode, setTotpCode] = useState("");
+	const [stepUpCode, setStepUpCode] = useState("");
 	const [totpSetup, setTotpSetup] = useState<TotpSetup | null>(null);
 	const [backupCodes, setBackupCodes] = useState<string[] | null>(null);
+	const [recoveryCode, setRecoveryCode] = useState("");
+	const [recoveryCodes, setRecoveryCodes] = useState<string[] | null>(null);
+	const [recoveryRemaining, setRecoveryRemaining] = useState<number | null>(
+		null,
+	);
 
 	const userId = sessionData?.user.id;
+	const isAnonymous = sessionData?.user.isAnonymous ?? false;
 
 	const run = useCallback(
 		async <T,>(
@@ -106,6 +118,14 @@ export function AuthTester() {
 		setSessions((data as SessionItem[] | null) ?? []);
 	}, []);
 
+	const loadRecoveryStatus = useCallback(async () => {
+		const result = await getRecoveryCodeStatusAction();
+		if (!result.ok) {
+			throw new Error(result.error.message);
+		}
+		setRecoveryRemaining(result.data.remaining);
+	}, []);
+
 	const refreshLists = useCallback(async () => {
 		await Promise.all([loadPasskeys(), loadSessions()]);
 	}, [loadPasskeys, loadSessions]);
@@ -118,6 +138,14 @@ export function AuthTester() {
 		}
 		void refreshLists().catch((error) => toast.error(messageOf(error)));
 	}, [userId, refreshLists]);
+
+	useEffect(() => {
+		if (!userId || isAnonymous) {
+			setRecoveryRemaining(null);
+			return;
+		}
+		void loadRecoveryStatus().catch(() => setRecoveryRemaining(null));
+	}, [userId, isAnonymous, loadRecoveryStatus]);
 
 	async function refreshSession() {
 		await refetch();
@@ -146,6 +174,23 @@ export function AuthTester() {
 		});
 	}
 
+	async function signInWithRecoveryCode() {
+		await run("signin-recovery", async () => {
+			const { error } = await authClient.$fetch("/recovery-codes/verify", {
+				method: "POST",
+				body: { code: recoveryCode.trim() },
+			});
+			if (error) {
+				throw new Error(
+					error.message ?? "Código de recuperação inválido ou já utilizado.",
+				);
+			}
+			setRecoveryCode("");
+			await refreshSession();
+			toast.success("Login com código de recuperação concluído.");
+		});
+	}
+
 	async function addPasskey() {
 		await run("add-passkey", async () => {
 			const { error } = await authClient.passkey.addPasskey({
@@ -162,10 +207,14 @@ export function AuthTester() {
 
 	async function deletePasskey(id: string) {
 		await run(`delete-passkey-${id}`, async () => {
-			const { error } = await authClient.passkey.deletePasskey({ id });
-			if (error) {
-				throw new Error(error.message ?? "Falha ao remover passkey.");
+			const result = await deletePasskeyAction({
+				id,
+				totpCode: stepUpCode,
+			});
+			if (!result.ok) {
+				throw new Error(result.error.message);
 			}
+			setStepUpCode("");
 			await refreshLists();
 			toast.success("Passkey removida.");
 		});
@@ -175,7 +224,6 @@ export function AuthTester() {
 		await run("enable-totp", async () => {
 			const { data, error } = await authClient.twoFactor.enable({
 				method: "totp",
-				password,
 			});
 			if (error) {
 				throw new Error(error.message ?? "Falha ao habilitar TOTP.");
@@ -206,7 +254,7 @@ export function AuthTester() {
 
 	async function disableTotp() {
 		await run("disable-totp", async () => {
-			const { error } = await authClient.twoFactor.disable({ password });
+			const { error } = await authClient.twoFactor.disable({});
 			if (error) {
 				throw new Error(error.message ?? "Falha ao desativar TOTP.");
 			}
@@ -217,9 +265,9 @@ export function AuthTester() {
 
 	async function generateBackupCodes() {
 		await run("backup-codes", async () => {
-			const { data, error } = await authClient.twoFactor.generateBackupCodes({
-				password,
-			});
+			const { data, error } = await authClient.twoFactor.generateBackupCodes(
+				{},
+			);
 			if (error) {
 				throw new Error(error.message ?? "Falha ao gerar códigos.");
 			}
@@ -228,13 +276,51 @@ export function AuthTester() {
 		});
 	}
 
+	async function generateRecoveryCodes() {
+		await run("generate-recovery", async () => {
+			const result = await generateRecoveryCodesAction({
+				totpCode: stepUpCode,
+			});
+			if (!result.ok) {
+				throw new Error(result.error.message);
+			}
+			setStepUpCode("");
+			setRecoveryCodes(result.data.codes);
+			setRecoveryRemaining(result.data.codes.length);
+			toast.success("Códigos de recuperação gerados. Guarde-os agora.");
+		});
+	}
+
+	async function revokeRecoveryCodes() {
+		if (
+			!window.confirm(
+				"Isso invalida todos os códigos de recuperação. Deseja continuar?",
+			)
+		) {
+			return;
+		}
+		await run("revoke-recovery", async () => {
+			const result = await revokeRecoveryCodesAction({
+				totpCode: stepUpCode,
+			});
+			if (!result.ok) {
+				throw new Error(result.error.message);
+			}
+			setStepUpCode("");
+			setRecoveryCodes(null);
+			setRecoveryRemaining(result.data.remaining);
+			toast.success("Códigos de recuperação revogados.");
+		});
+	}
+
 	async function saveEmail() {
 		await run("save-email", async () => {
-			const result = await updateEmailAction({ email });
+			const result = await updateEmailAction({ email, totpCode: stepUpCode });
 			if (!result.ok) {
 				throw new Error(result.error.message);
 			}
 			setEmail("");
+			setStepUpCode("");
 			await refreshSession();
 			toast.success("E-mail atualizado.");
 		});
@@ -242,10 +328,11 @@ export function AuthTester() {
 
 	async function removeEmail() {
 		await run("remove-email", async () => {
-			const result = await removeEmailAction();
+			const result = await removeEmailAction({ totpCode: stepUpCode });
 			if (!result.ok) {
 				throw new Error(result.error.message);
 			}
+			setStepUpCode("");
 			await refreshSession();
 			toast.success("E-mail removido.");
 		});
@@ -302,10 +389,11 @@ export function AuthTester() {
 			return;
 		}
 		await run("delete-account", async () => {
-			const { error } = await authClient.deleteUser();
-			if (error) {
-				throw new Error(error.message ?? "Falha ao excluir a conta.");
+			const result = await deleteAccountAction({ totpCode: stepUpCode });
+			if (!result.ok) {
+				throw new Error(result.error.message);
 			}
+			setStepUpCode("");
 			await refreshSession();
 			toast.success("Conta excluída.");
 		});
@@ -334,17 +422,38 @@ export function AuthTester() {
 							Sem sessão ativa. Comece anonimamente ou use uma passkey.
 						</CardDescription>
 					</CardHeader>
-					<CardContent className="flex flex-wrap gap-2">
-						<Button onClick={signInAnonymous} disabled={busy === "anonymous"}>
-							Entrar anonimamente
-						</Button>
-						<Button
-							variant="outline"
-							onClick={signInPasskey}
-							disabled={busy === "signin-passkey"}
-						>
-							Entrar com passkey
-						</Button>
+					<CardContent className="flex flex-col gap-3">
+						<div className="flex flex-wrap gap-2">
+							<Button onClick={signInAnonymous} disabled={busy === "anonymous"}>
+								Entrar anonimamente
+							</Button>
+							<Button
+								variant="outline"
+								onClick={signInPasskey}
+								disabled={busy === "signin-passkey"}
+							>
+								Entrar com passkey
+							</Button>
+						</div>
+						<div className="flex flex-wrap items-end gap-2 border-t pt-3">
+							<div className="flex min-w-48 flex-1 flex-col gap-1">
+								<Label htmlFor="recovery-code">Código de recuperação</Label>
+								<Input
+									id="recovery-code"
+									value={recoveryCode}
+									onChange={(event) => setRecoveryCode(event.target.value)}
+									placeholder="XXXXX-XXXXX"
+									autoComplete="one-time-code"
+								/>
+							</div>
+							<Button
+								variant="outline"
+								onClick={signInWithRecoveryCode}
+								disabled={busy === "signin-recovery" || !recoveryCode.trim()}
+							>
+								Entrar com código
+							</Button>
+						</div>
 					</CardContent>
 				</Card>
 			) : (
@@ -378,6 +487,34 @@ export function AuthTester() {
 							</p>
 						</CardContent>
 					</Card>
+
+					{user.twoFactorEnabled ? (
+						<Card>
+							<CardHeader>
+								<CardTitle>Confirmação sensível</CardTitle>
+								<CardDescription>
+									Operações sensíveis exigem um código TOTP válido.
+								</CardDescription>
+							</CardHeader>
+							<CardContent className="flex items-end gap-2">
+								<div className="flex w-40 flex-col gap-1">
+									<Label htmlFor="step-up-code">Código TOTP</Label>
+									<Input
+										id="step-up-code"
+										inputMode="numeric"
+										value={stepUpCode}
+										onChange={(event) => setStepUpCode(event.target.value)}
+										placeholder="123456"
+										autoComplete="one-time-code"
+									/>
+								</div>
+								<p className="text-muted-foreground pb-1 text-xs">
+									Usado ao alterar/remover e-mail, remover passkey e excluir a
+									conta.
+								</p>
+							</CardContent>
+						</Card>
+					) : null}
 
 					{user.isAnonymous ? (
 						<Card>
@@ -460,19 +597,6 @@ export function AuthTester() {
 							</CardDescription>
 						</CardHeader>
 						<CardContent className="flex flex-col gap-3">
-							<div className="flex flex-col gap-1">
-								<Label htmlFor="password">
-									Senha (somente se houver conta com senha)
-								</Label>
-								<Input
-									id="password"
-									type="password"
-									value={password}
-									onChange={(event) => setPassword(event.target.value)}
-									autoComplete="current-password"
-								/>
-							</div>
-
 							<div className="flex flex-wrap gap-2">
 								<Button onClick={enableTotp} disabled={busy === "enable-totp"}>
 									Habilitar TOTP
@@ -496,7 +620,24 @@ export function AuthTester() {
 							{totpSetup ? (
 								<div className="flex flex-col gap-2 border p-2">
 									<p className="font-medium">1. Configure no autenticador</p>
-									<code className="text-xs break-all">{totpSetup.totpURI}</code>
+									<div className="flex flex-wrap items-center gap-4">
+										<div className="w-fit rounded-md bg-white p-3">
+											<QRCodeSVG
+												value={totpSetup.totpURI}
+												size={192}
+												marginSize={2}
+												level="M"
+											/>
+										</div>
+										<div className="flex min-w-48 flex-1 flex-col gap-1">
+											<p className="text-muted-foreground text-xs">
+												Escaneie o QR code ou use o URI abaixo.
+											</p>
+											<code className="text-xs break-all">
+												{totpSetup.totpURI}
+											</code>
+										</div>
+									</div>
 									<p className="font-medium">2. Códigos de recuperação</p>
 									<code className="text-xs break-all">
 										{totpSetup.backupCodes.join(" · ")}
@@ -532,6 +673,70 @@ export function AuthTester() {
 							) : null}
 						</CardContent>
 					</Card>
+
+					{!user.isAnonymous ? (
+						<Card>
+							<CardHeader>
+								<CardTitle>Recuperação de conta</CardTitle>
+								<CardDescription>
+									Códigos de uso único para entrar sem passkey e sem e-mail.
+									Guarde-os fora do dispositivo.
+								</CardDescription>
+							</CardHeader>
+							<CardContent className="flex flex-col gap-3">
+								<p className="text-muted-foreground text-xs">
+									Códigos restantes:{" "}
+									{recoveryRemaining === null ? "—" : recoveryRemaining}
+								</p>
+								<div className="flex flex-wrap gap-2">
+									<Button
+										onClick={generateRecoveryCodes}
+										disabled={busy === "generate-recovery"}
+									>
+										Gerar códigos
+									</Button>
+									<Button
+										variant="outline"
+										onClick={revokeRecoveryCodes}
+										disabled={
+											busy === "revoke-recovery" ||
+											recoveryRemaining === null ||
+											recoveryRemaining === 0
+										}
+									>
+										Revogar todos
+									</Button>
+								</div>
+								{user.twoFactorEnabled ? (
+									<p className="text-muted-foreground text-xs">
+										Exige o código TOTP de “Confirmação sensível”.
+									</p>
+								) : null}
+								{recoveryCodes ? (
+									<div className="flex flex-col gap-2 border p-2">
+										<p className="font-medium">
+											Códigos novos (exibidos uma única vez)
+										</p>
+										<div className="grid grid-cols-2 gap-1">
+											{recoveryCodes.map((code) => (
+												<code key={code} className="text-xs">
+													{code}
+												</code>
+											))}
+										</div>
+										<Button
+											variant="outline"
+											size="sm"
+											className="w-fit"
+											onClick={() => setRecoveryCodes(null)}
+										>
+											Ocultar
+										</Button>
+									</div>
+								) : null}
+							</CardContent>
+						</Card>
+					) : null}
 
 					<Card>
 						<CardHeader>

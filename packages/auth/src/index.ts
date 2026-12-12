@@ -5,6 +5,8 @@ import * as schema from "@gauss/db/schema/auth";
 import { type BetterAuthPlugin, betterAuth } from "better-auth";
 import { anonymous, twoFactor } from "better-auth/plugins";
 
+import { recoveryCodes } from "./recovery-codes";
+
 export const ANONYMOUS_EMAIL_DOMAIN = "anonymous.gauss.invalid";
 
 export function isPlaceholderEmail(email: string): boolean {
@@ -36,7 +38,7 @@ export function createAuth(
 			schema,
 		}),
 		trustedOrigins: [env.CORS_ORIGIN, ...(options.desktopOrigins ?? [])],
-		emailAndPassword: { enabled: true },
+		emailAndPassword: { enabled: false },
 		secret: env.BETTER_AUTH_SECRET,
 		baseURL: env.BETTER_AUTH_URL,
 		session: {
@@ -108,6 +110,7 @@ export function createAuth(
 			anonymous({ emailDomainName: ANONYMOUS_EMAIL_DOMAIN }),
 			passkey({ rpName: "Gauss" }),
 			twoFactor({ issuer: "Gauss", allowPasswordless: true }),
+			recoveryCodes(),
 			...(options.plugins ?? []),
 		],
 	});

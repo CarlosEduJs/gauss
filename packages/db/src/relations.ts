@@ -20,6 +20,10 @@ export const relations = defineRelations(schema, (r) => ({
 			from: r.user.id,
 			to: r.twoFactor.userId,
 		}),
+		recoveryCodes: r.many.recoveryCode({
+			from: r.user.id,
+			to: r.recoveryCode.userId,
+		}),
 		playerProfile: r.one.playerProfile({
 			from: r.user.id,
 			to: r.playerProfile.userId,
@@ -94,6 +98,12 @@ export const relations = defineRelations(schema, (r) => ({
 	twoFactor: {
 		user: r.one.user({
 			from: r.twoFactor.userId,
+			to: r.user.id,
+		}),
+	},
+	recoveryCode: {
+		user: r.one.user({
+			from: r.recoveryCode.userId,
 			to: r.user.id,
 		}),
 	},
